@@ -4,6 +4,7 @@
   "mode": "local-first, deploy after the checklist passes",
   "report_dir": ".qa/reports",
   "commands": [
+    { "name": "wrangler configs", "cmd": "python scripts/check_configs.py", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
     { "name": "thai text", "cmd": "python scripts/check_thai.py", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
     { "name": "unit", "cmd": "npm run test:unit", "expect_exit": 0, "expect_stdout": "fail 0" },
     { "name": "ui", "cmd": "node scripts/ui_test.mjs", "expect_exit": 0, "expect_stdout": "22/22" },

@@ -1,0 +1,56 @@
+# Build config for Cloudflare Workers Builds (Git integration).
+#
+# The runtime values are deliberately NOT in this file. EVENT_NAMES, EVENT_TITLE,
+# EVENT_DATE, EVENT_CODE, EXPIRES_AT, UPLOAD_UNTIL, the size caps, the auth caps and
+# the Drive settings live in the Cloudflare dashboard under Settings > Variables &
+# Secrets. keep_vars tells Wrangler to leave those dashboard values alone on deploy,
+# so this file can be public while the event values stay out of Git.
+#
+# Deploy command for Workers Builds:
+#   npx wrangler deploy -c wrangler.ci.toml
+#
+# Local development still uses wrangler.toml (demo values) or .dev.vars.
+# Manual production deploy for this fork uses wrangler.prod.toml (gitignored).
+
+name = "shared-album"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+# Keep variables and secrets that were set in the dashboard.
+keep_vars = true
+
+# Static files (index.html, app.js, ...) are served first.
+# Anything else ( /api/* , /i/* ) falls through to the Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "shared-album-media"
+
+# Atomic lock for the Drive archive (one run at a time). SQLite-backed, which is
+# the only backend available on the free plan.
+[[durable_objects.bindings]]
+name = "SYNC_LOCK"
+class_name = "SyncLock"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SyncLock"]
+
+# Upload guard: coarse per-IP rate limit and the daily read counter (fail-open).
+[[durable_objects.bindings]]
+name = "UPLOAD_GUARD"
+class_name = "UploadGuard"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["UploadGuard"]
+
+# Drive archive wakes every 15 minutes; it does nothing while DRIVE_FOLDER_ID is empty.
+[triggers]
+crons = ["*/15 * * * *"]
+
+[observability]
+enabled = true
