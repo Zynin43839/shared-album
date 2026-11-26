@@ -113,7 +113,7 @@ Legend — **Cause**: `O` = our logic, `P` = platform/tool limit (documented, ca
 
 ## 8. Local gate before deploy (must all pass here first)
 
-1. `npm run test:unit` 29/29
+1. `npm run test:unit` 30/30
 2. `node scripts/ui_test.mjs` 22/22
 3. `node scripts/card_test.mjs` 20/20 against the local host
 4. `node scripts/narrow_screen_test.mjs` PASS at 320 px

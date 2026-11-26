@@ -347,7 +347,7 @@ x-key: m/1730000000005-b2c3d4e5-t.jpg
 | Header ที่บังคับ | `x-sync-token: <SYNC_TOKEN>` |
 | โหมด | ดูตารางโหมดด้านล่าง |
 | Cache | `no-store` |
-| งบต่อรอบ | 24 ไฟล์ (`SYNC_MAX_PER_RUN`), 2,304 ไฟล์ต่อวันเมื่อ cron ทำงานทุก 15 นาที |
+| งบต่อรอบ | สูงสุด 24 ไฟล์ (`SYNC_MAX_PER_RUN`) และไม่เกินงบ subrequest ของแผน: 10 ไฟล์บน free (เพดาน 50 ครั้ง) หรือ 24 ไฟล์บน paid (`SYNC_SUBREQUEST_BUDGET=10000`) คิดเป็น 960 หรือ 2,304 ไฟล์ต่อวัน |
 
 โหมดของ `/api/sync`
 | Query | ทำอะไร | ตอบสำเร็จ |
@@ -525,8 +525,8 @@ accept-ranges: bytes
 | อ่านต่อวัน (ทั้งอัลบั้ม) | 40,000 | ครั้ง | `UploadGuard` (`readRoom`) | 429 `too_busy` | E5 |
 | อัปโหลดต่อ IP | 2,000 | ครั้ง / 5 นาที | `UploadGuard` | 429 `too_fast` | E5, E8 |
 | รหัสหรือ token ผิดต่อ IP | 30 | ครั้ง / 5 นาที | ตัวนับใน isolate (`AUTH_FAIL_MAX`) | 429 `too_many_attempts` และบล็อก 300 วินาที | E17, ASVS 2.4.1 |
-| ไฟล์ต่อ archive run | 24 | ไฟล์ | `SYNC_MAX_PER_RUN` | ตัดที่ 24 | E17 |
-| Archive ต่อวัน | 2,304 | ไฟล์ | 24 ไฟล์ x 96 รอบ (cron ทุก 15 นาที) | ไม่มีผลข้างเคียง | E17 |
+| ไฟล์ต่อ archive run | 10 (free) / 24 (paid) | ไฟล์ | `syncBatchLimit()` | ตัดที่งบ subrequest | E17 |
+| Archive ต่อวัน | 960 (free) / 2,304 (paid) | ไฟล์ | 10 หรือ 24 ไฟล์ x 96 รอบ (cron ทุก 15 นาที) | ไม่มีผลข้างเคียง | E17 |
 | ลบต่อคำขอ purge | 900 | key | `handlePurge` | ตัดที่ 900 | E17 |
 | ลบไฟล์ Drive ต่อคำขอ | 100 สำหรับ `deleteIds`, 25 สำหรับ `cleanup` | id / ไฟล์ | `handleSync` | ตัดที่เพดาน | E17 |
 | งบ subrequest ต่อ invocation | 50 | ครั้ง | แพลตฟอร์ม (วัดด้วย `/api/limits`) | Google ปฏิเสธ | E10, E17 |

@@ -532,7 +532,7 @@ Testing followed risk, not symmetry. The camera path and the quota path carry th
 ## 9.2 Numbers from the recorded runs
 | Suite | Count | Result | Evidence |
 |---|---|---|---|
-| Unit | 29 cases | all pass | [E6] |
+| Unit | 30 cases | all pass | [E6] |
 | UI end to end | 22 checks | 22/22 | [E0] |
 | Thank-you card | 20 checks | 20/20 | [E0] |
 | Security | 42 cases, 4 phases | all pass | [E6] |
@@ -571,7 +571,7 @@ All three are recorded as risks rather than smoothed over with "should work" [E1
 ## 9.5 The gate before deploy
 | Order | Gate | Criterion |
 |---|---|---|
-| 1 | Unit | 29/29 |
+| 1 | Unit | 30/30 |
 | 2 | UI | 22/22, no console error |
 | 3 | Card | 20/20 |
 | 4 | Narrow screen | passes at 320 px |

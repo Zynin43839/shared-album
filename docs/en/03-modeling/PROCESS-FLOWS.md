@@ -294,7 +294,7 @@ flowchart TD
 | Drive folder or secret not yet set | The cron run ends immediately, no external request | Nothing happens | No request | E17, E18 |
 | The previous run still holds the lock | Skips this run, no overlapping work | `skipped: locked` with the seconds remaining | 200 | E17 |
 | Lock cannot be read | Continues fail-open | Archiving proceeds as normal | 200 | E17, NFR-04 |
-| More files per run than the ceiling | Takes 24 files, because one file uses 2 subrequests of the 50 ceiling | `pushed` and `left` report the outstanding work | 200 | E17 |
+| More files per run than the ceiling | Takes at most 24 files and never past the subrequest budget (Free: 10, because one file uses 4 subrequests of the 50 ceiling) | `pushed` and `left` report the outstanding work | 200 | E17 |
 | Token expires mid run | Cannot get a token, every file in the run fails and no marker is written | `pending` grows and `failed` climbs until the token is renewed | 200 with a `failed` count | E14, E17 |
 | One file upload fails | Writes `failed/<key>` when `SYNC_ON_FAIL=skip` and records `state/last-failed.json` | `failed` and `errors` with the first five entries | 200 | E17 |
 | Operator token not sent | Does nothing at all | `forbidden` | 403 | E5, E17 |
@@ -327,7 +327,7 @@ placeholder values (2027-02-21 and 2027-03-31) so that the real event dates are 
 | PF-02 | Re-open | 1 | list only | E11 |
 | PF-02 | A page of 15 photos | 4 | list 1, bundle 3 | E11, E8 |
 | PF-03 | One day of cron | 96 | Every 15 minutes | E11, E18 |
-| PF-03 | Files archived per day | 2,304 | 24 files times 96 runs | E17 |
+| PF-03 | Files archived per day | 960 (Free) / 2,304 (Paid) | 10 or 24 files times 96 runs | E17 |
 
 The locked capacity figures shared with the other documents are 650 guests opening 3 pages each,
 which is 57,750 requests or 58% of the 100,000 requests per day, per NFR-03 (E11, E8).

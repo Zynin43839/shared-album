@@ -51,7 +51,7 @@ The ornament SVGs are unchanged on purpose: they are content, not theme.
   and were not rewritten.
 - Google Drive archive is optional; leave `DRIVE_FOLDER_ID` empty and the cron does
   nothing.
-- Evidence available in this copy: **26 Nov 2026** — unit 29/29, UI 22/22, security
+- Evidence available in this copy: **26 Nov 2026** — unit 30/30, UI 22/22, security
   S-series 25/25 (5/5 suites); **24 Nov 2026** — fonts 9/9, text-200 6/6, and the
   document-set gate PASS; older figures below are from the
   previous round: `npm run test:unit` 22/22, text property tests 9/9,
@@ -167,6 +167,27 @@ in PowerPoint because the full Mermaid diagrams are unreadable at slide scale.
 The deck states four unproven items on its own slide: real-person UAT, five real handsets,
 650 guests on venue wifi, and the disabled Drive archive.
 
+## Session 2026-11-26 (third pass): Cloudflare deploy audit
+
+Scanned the Worker and the front end against the Workers Free limits (live docs fetched 2026-11-26) and
+the reference library. Full report: `.qa/reports/cloudflare_deploy_audit_20261126.md`.
+
+One real defect, fixed:
+
+| Item | Before | After |
+|---|---|---|
+| Archive batch | 24 files, on the assumption that one object costs 2 subrequests | `syncBatchLimit()` derives it from `SYNC_SUBREQUEST_BUDGET` (default 50) and the real cost of 4 (R2 get, Drive session, Drive PUT, marker): 10 files on Free, 24 on Paid |
+
+The assumption mattered because 24 x 4 = 96 against a 50-subrequest ceiling, so a free-plan cron would
+have pushed about 12 files and failed the rest every 15 minutes. The archive is still disabled
+(`DRIVE_FOLDER_ID` empty), so nothing was lost in production. Documents that quote the batch or the daily
+throughput now state both plans; unit tests are 30.
+
+Open findings, not fixed: `public/app.js` is a 3,398-line module (126 functions); CPU headroom on the
+bundle endpoint is 2 ms (8 ms p90 vs 10 ms); 24 silent catches; the auth throttle is per isolate.
+An empty `EVENT_CODE` still opens the album, which makes the post-deploy probe (`prod_test.py`) the
+first step after any Git-based deploy.
+
 ## Deploy 2026-11-26 (version 92968027)
 
 `npx wrangler deploy -c wrangler.prod.toml` → version `92968027-ceb9-4af0-9c2e-db0c2f3a3daa`.
@@ -275,7 +296,7 @@ Verification (26 Nov 2026, local workerd):
 
 | Check | Result |
 |---|---|
-| `npm run test:unit` | 29/29 (24 existing + 5 new) |
+| `npm run test:unit` | 30/30 (24 existing + 6 new) |
 | `npm run test:ui` | 22/22, exit 0, no browser errors |
 | `SEC_ONLY=a npm run test:security` | S-series 25/25, XSS1 pass |
 | `SEC_ONLY=b npm run test:security` | 6/6 |

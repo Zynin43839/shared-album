@@ -52,7 +52,7 @@
 - `prod_test --skip-upload`: **31/31**
 - Header/CSP/cache: **12/12** (CSP `base-uri 'none'`, ฟอนต์ self-host, ไม่มีคำขอไป Google)
 - ฟอนต์ในเบราว์เซอร์จริง: **9/9**, CSP violation 0
-- Local: unit 29/29, security 5/5 suites, UI 22/22, device matrix 11/11, venue 11/11
+- Local: unit 30/30, security 5/5 suites, UI 22/22, device matrix 11/11, venue 11/11
 
 ## สิ่งที่ยังไม่พิสูจน์
 

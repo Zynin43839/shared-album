@@ -106,7 +106,7 @@
 | Worker request | คำขอที่เข้าโค้ด Worker นับรวม cache hit แต่ไม่นับ static asset | [QUOTA-OPTIONS](../../docs/QUOTA-OPTIONS.md) | cache ไม่ช่วยลดจำนวนคำขอ เพราะ Worker รันก่อน cache |
 | static asset | ไฟล์ใน `public/` ที่ Cloudflare เสิร์ฟเองโดยไม่เข้า Worker | [C4-ARCHITECTURE](../03-modeling/C4-ARCHITECTURE.md) | ใช้เก็บภาพที่แขกอัปโหลดไม่ได้ และไม่รองรับ Range |
 | Durable Object | ออบเจ็กต์ที่มี state และประมวลผลทีละคำขอ ใช้เป็น mutex และตัวนับ | [C4-ARCHITECTURE](../03-modeling/C4-ARCHITECTURE.md) | มีสองตัวคือ `SyncLock` และ `UploadGuard` |
-| subrequest | คำขอที่ Worker ยิงออกไปข้างนอกในการทำงานหนึ่งครั้ง | [C4-ARCHITECTURE](../03-modeling/C4-ARCHITECTURE.md) | เพดาน 50 ครั้งต่อ invocation เป็นเหตุที่ archive จำกัด 24 ไฟล์ต่อรอบ |
+| subrequest | คำขอที่ Worker ยิงออกไปข้างนอกในการทำงานหนึ่งครั้ง | [C4-ARCHITECTURE](../03-modeling/C4-ARCHITECTURE.md) | เพดาน 50 ครั้งต่อ invocation เป็นเหตุที่ archive ได้ 10 ไฟล์ต่อรอบบน free (หนึ่งไฟล์ใช้ 4 subrequest) |
 | bundle read | การรวมภาพย่อหลายภาพไว้ในคำตอบ HTTP เดียวด้วย `multipart/mixed` | [ADR-03](../04-design/ADR.md), [API-CONTRACT](../04-design/API-CONTRACT.md) | เพดาน 8 ภาพ 200 KB ต่อส่วน และ 620 KB ต่อคำตอบ |
 | create-only | การเขียนที่ล้มเหลวเมื่อ key มีอยู่แล้ว ใช้ `If-None-Match: *` | [ADR-05](../04-design/ADR.md), [SECURITY](../../docs/SECURITY.md) | ป้องกันการเขียนทับ ไม่ได้ป้องกันการอ่าน |
 | fail-open | เมื่อตัวป้องกันล้ม ให้ผ่านคำขอต่อไปแทนการบล็อก | [ADR-06](../04-design/ADR.md), [SECURITY](../../docs/SECURITY.md) | เลือกเพราะแขกทั้งห้องอยู่หลัง IP เดียว |

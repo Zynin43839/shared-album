@@ -520,7 +520,7 @@ Cloudflare Worker: /api/config, /api/upload, /api/list, /api/page, /i/<key>
 กลยุทธ์คือทดสอบให้ตรงกับสิ่งที่เสี่ยงที่สุด ไม่ใช่ทดสอบให้ครบทุกฟังก์ชันเท่ากัน
 | ชั้น | ชุดทดสอบ | พิสูจน์อะไร | ต้องมี |
 |---|---|---|---|
-| 1 | unit tests 29 เคส | ตรรกะบริสุทธิ์: parse key, range, URL, วันที่ไทย, ตัวนับ guard | ไม่ต้องมีอะไร |
+| 1 | unit tests 30 เคส | ตรรกะบริสุทธิ์: parse key, range, URL, วันที่ไทย, ตัวนับ guard | ไม่ต้องมีอะไร |
 | 2 | zip test + unzip ตรวจสอบ | ไฟล์ ZIP เปิดได้จริง CRC ถูก ชื่อไฟล์ UTF-8 | ไม่ต้องมีอะไร |
 | 3 | a11y test | axe ไม่พบ violation บนสามแท็บ | Chromium |
 | 4 | device matrix 11 โปรไฟล์ | ไม่มี scroll แนวนอน เป้าแตะ 40 px ตัวอักษร 11 px | Chromium |
@@ -532,7 +532,7 @@ Cloudflare Worker: /api/config, /api/upload, /api/list, /api/page, /i/<key>
 ## 9.2 ตัวเลขจากรอบทดสอบ
 | ชุด | จำนวน | ผล | หลักฐาน |
 |---|---|---|---|
-| unit | 29 เคส | ผ่านทั้งหมด | [E6] |
+| unit | 30 เคส | ผ่านทั้งหมด | [E6] |
 | UI end to end | 22 เคส | 22/22 | [E0] |
 | การ์ดขอบคุณ | 20 เคส | 20/20 | [E0] |
 | security | 42 เคส 4 เฟส | ผ่านทั้งหมด | [E6] |
@@ -571,7 +571,7 @@ Cloudflare Worker: /api/config, /api/upload, /api/list, /api/page, /i/<key>
 ## 9.5 ด่านก่อน deploy
 | ลำดับ | สิ่งที่ต้องผ่าน | เกณฑ์ |
 |---|---|---|
-| 1 | unit tests | 29/29 |
+| 1 | unit tests | 30/30 |
 | 2 | UI test | 22/22 และไม่มี console error |
 | 3 | card test | 20/20 |
 | 4 | narrow screen | ผ่านที่ 320 px |

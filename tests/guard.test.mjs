@@ -7,7 +7,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { UploadGuard } from '../src/worker.js';
+import { UploadGuard, syncBatchLimit } from '../src/worker.js';
 
 const call = (guard, body) =>
   guard.fetch(new Request('https://guard/check', { method: 'POST', body: JSON.stringify(body) }));
@@ -88,4 +88,14 @@ test('allowed reads keep counting up to max', async () => {
     used.push((await (await call(g, { op: 'readRoom', max: 3 })).json()).used);
   }
   assert.deepEqual(used, [1, 2, 3]);
+});
+
+test('the archive batch stays inside the subrequest budget', () => {
+  // Free plan: 50 subrequests, 4 per archived object, 10 reserved for the scan
+  // and the Google token, so 10 objects fit and 24 does not.
+  assert.equal(syncBatchLimit({}), 10);
+  assert.equal(syncBatchLimit({ SYNC_BATCH: '24' }), 10);
+  assert.equal(syncBatchLimit({ SYNC_SUBREQUEST_BUDGET: '10000' }), 24);
+  assert.equal(syncBatchLimit({ SYNC_SUBREQUEST_BUDGET: '30' }), 5);
+  assert.equal(syncBatchLimit({ SYNC_SUBREQUEST_BUDGET: '1' }), 1);
 });

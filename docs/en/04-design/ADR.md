@@ -284,7 +284,7 @@ Decision: use the Google Drive API with the `drive.file` scope, which counts as 
 therefore needs no strict OAuth verification, and which sees only files the app itself created.
 Uploads use resumable upload, streamed per file, so an 80 MB clip never sits in memory whole. State
 is kept as a `synced/<key>` marker in R2, so it survives a redeploy, and the marker is written only
-after Drive confirms. Each round moves 24 files every 15 minutes (2,304 files per day), and
+after Drive confirms. Each round moves at most 24 files (10 on Free) every 15 minutes (960 or 2,304 files per day), and
 `SyncLock` prevents overlapping rounds.
 
 Alternatives considered: (a) Google Photos, which the host knows best, (b) let the host download a ZIP
