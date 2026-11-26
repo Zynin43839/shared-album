@@ -1,0 +1,12 @@
+flowchart LR
+  G["แขก 650 คน<br/>(SH-02)"]
+  H["เจ้าภาพและผู้ดูแล<br/>(SH-01, SH-03)"]
+  SYS["shared-album<br/>Worker · R2 · Durable Objects"]
+  DR["Google Drive<br/>(SH-06)"]
+  CF["Cloudflare platform<br/>(SH-05)"]
+
+  G -->|"เปิดลิงก์ ถ่าย อัปโหลด ดูภาพ"| SYS
+  H -->|"ตั้งค่า ตรวจ archive ล้างข้อมูล"| SYS
+  SYS -->|"สำเนาต้นฉบับด้วย drive.file"| DR
+  H -->|"ถือโฟลเดอร์ปลายทาง"| DR
+  CF -->|"runtime, R2, DO, cron"| SYS

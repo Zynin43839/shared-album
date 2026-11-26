@@ -1,0 +1,1792 @@
+/* ============================================================
+   Shared Album — PHILATELY × EDITORIAL CONTEMPORÂNEO
+   Palette sampled from the couple's invitation card.
+   See docs/DESIGN.md for the rules (contrast, type scale, do-nots).
+   ============================================================ */
+
+:root {
+  /* ---- colour: portfolio fork. cool slate + copper ---- */
+  --paper: #f5f6f8;        /* page                       */
+  --paper-hi: #ffffff;     /* cards                      */
+  --paper-deep: #e4e8ee;   /* backing                    */
+  --wash: #dbe4f0;         /* cool wash                  */
+  --wash-deep: #c3d1e4;    /* wash shadow                */
+  --ink: #1f2a33;          /* body text                  */
+  --ink-soft: #4a5a67;     /* secondary text (AA)        */
+  --green: #2f5d62;        /* accent text: deep teal     */
+  --seal: #b45a3c;         /* copper decoration          */
+  --seal-ink: #9d4c31;     /* button fill (4.5:1)        */
+  --gold: #b98a4b;         /* hairlines only             */
+  --rule: #dfe3e8;
+
+  /* ---- geometry (Philately: 4 / 8 / 16) ---- */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 16px;
+
+  --serif: "Fraunces", "Noto Serif Thai", Georgia, serif;
+  --sans: "IBM Plex Sans Thai", "Noto Sans Thai", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+
+  --shadow-soft: 0 1px 2px rgba(63, 82, 51, .05), 0 8px 20px -12px rgba(63, 82, 51, .25);
+  --shadow-stamp: 0 1px 1px rgba(63, 82, 51, .10), 0 6px 14px -8px rgba(63, 82, 51, .35);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+/* class rules like `display:grid` would otherwise beat the UA [hidden] rule */
+[hidden] { display: none !important; }
+
+html {
+  min-height: 100%;
+  background:
+    /* faint album ruling */
+    repeating-linear-gradient(0deg, rgba(99, 127, 79, .045) 0 1px, transparent 1px 26px),
+    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
+    var(--paper);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: transparent;
+}
+
+/* ── album cover ────────────────────────────────────────── */
+.cover {
+  position: relative;
+  padding: calc(26px + env(safe-area-inset-top)) 22px 18px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.coverWash {
+  position: absolute;
+  inset: 0;
+  background: url("/art/wash.webp") center / cover no-repeat;
+  opacity: .75;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sprig {
+  position: absolute;
+  top: 2px;
+  width: 46px;
+  height: auto;
+  opacity: .95;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* both sprigs sit fully inside the cover: the artwork is already cropped tight,
+   so any negative offset cuts the rose head off */
+.sprig.left { left: 2px; }
+.sprig.right { right: 2px; transform: scaleX(-1); }
+
+/* keep the copy above the artwork */
+.cover > :not(.coverWash):not(.sprig):not(.fontCtl) {
+  position: relative;
+  z-index: 2;
+}
+
+.divider {
+  display: block;
+  width: clamp(170px, 54%, 245px);
+  height: auto;
+  margin: 12px auto 2px;
+  mix-blend-mode: multiply;
+  opacity: .95;
+}
+
+/* the site logo (bouquet with the background cut out) */
+.emblem {
+  display: block;
+  width: clamp(58px, 16vw, 82px);
+  height: auto;
+  margin: 0 auto 4px;
+  filter: drop-shadow(0 3px 6px rgba(63, 82, 51, .12));
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.names {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 8.4vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  color: var(--green);
+  /* the names arrive with the config; this holds the line so the cover does
+     not jump, and so no placeholder name ever takes their place */
+  min-height: 1.15em;
+}
+
+/* text-size control, top right of the cover */
+.fontCtl {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  right: 10px;
+  z-index: 5;
+  width: max-content;
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid rgba(192, 160, 98, .45);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, .92);
+  box-shadow: 0 2px 8px rgba(63, 82, 51, .10);
+}
+
+.fontBtn {
+  /* px, not rem: the control must not grow with the text it is controlling */
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--green);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fontBtn:active { background: rgba(192, 160, 98, .18); }
+
+.fontBtn:disabled {
+  color: var(--ink-soft);
+  opacity: .45;
+  cursor: default;
+}
+
+.fontBtn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media print {
+  .fontCtl { display: none; }
+}
+
+.coverThanks {
+  /* the couple's invitation: long enough that it needs the full column and a
+     smaller size than the old one-line thanks */
+  margin: 12px auto 6px;
+  max-width: 100%;
+  padding: 0 6px;
+  font-family: var(--sans);
+  font-size: .8rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  /* measured at 360-393px: `pretty` left a 11-24% last line and split words
+     (แบ่ง/ปัน, มุม/มอง); `balance` gives three even lines and breaks between words */
+  text-wrap: balance;
+}
+
+@media (max-width: 430px) {
+  .coverThanks { font-size: .76rem; line-height: 1.6; }
+}
+
+.coverMeta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.hair {
+  height: 1px;
+  width: clamp(18px, 9vw, 44px);
+  background: var(--gold);
+  opacity: .8;
+}
+
+.date {
+  font-family: var(--sans);
+  font-size: .8rem;
+  letter-spacing: .01em;
+  color: var(--ink-soft);
+  text-align: center;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+/* ── index tabs (editorial) ─────────────────────────────── */
+/* ─────────── how to use (top of the page) ─────────── */
+.howto {
+  max-width: 780px;
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--paper-hi);
+}
+
+.howtoWarn {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-left: 2px solid var(--seal);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: rgba(192, 85, 76, .07);
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.6;
+  /* --seal is decoration (3.2:1); this darker red clears WCAG AA on the tint */
+  color: #a8453d;
+}
+
+.howtoTitle {
+  margin: 0 0 10px;
+  font-size: .92rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+.howtoList {
+  margin: 0;
+  padding-left: 1.25em;
+  display: grid;
+  gap: 7px;
+}
+.howtoList li {
+  font-size: .84rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.howtoList b { color: var(--ink); font-weight: 600; }
+@media (max-width: 430px) {
+  .howto { margin: 0 0 16px; }
+  .howtoList li { font-size: .8rem; }
+}
+
+.tabsBar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 0 22px;
+  /* opaque on purpose: a translucent bar picked up the photos scrolling under it
+     on the album tab, so the two tabs looked like different pages */
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.tabs {
+  display: flex;
+  gap: 26px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.tab {
+  position: relative;
+  /* equal, shrinkable columns: a long tab name wraps inside its own column
+     instead of pushing the whole page wider than the phone */
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 13px 2px 12px;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: .84rem;
+  text-align: center;
+  line-height: 1.3;
+  white-space: normal;
+  font-weight: 500;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transition: transform .2s ease-out;
+}
+
+.tab.active { color: var(--ink); font-weight: 600; }
+.tab.active::after { transform: scaleX(1); }
+
+@media (max-width: 430px) {
+  .tabs { gap: 12px; }
+  .tab { font-size: .74rem; letter-spacing: 0; }
+}
+
+/* ── layout ─────────────────────────────────────────────── */
+main { padding: 20px 20px 56px; }
+
+.card {
+  background: var(--paper-hi);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(192, 160, 98, .16);
+}
+.field:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 4px; }
+.field > span { display: block; }
+.field .hint { margin: 0; }
+
+.field span {
+  display: block;
+  font-family: var(--sans);
+  font-size: .66rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 7px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+input[type="text"]::placeholder { color: #a9b09c; }
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(99, 127, 79, .14);
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: .74rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* fallback note under the three action buttons */
+.hint.note {
+  margin: -4px 2px 16px;
+  padding: 8px 11px;
+  border-left: 2px solid var(--gold);
+  background: rgba(192, 160, 98, .07);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: .7rem;
+  line-height: 1.6;
+}
+
+/* ── buttons ────────────────────────────────────────────── */
+.actions { display: grid; gap: 9px; margin-bottom: 16px; }
+/* A locked action must still answer a tap: it focuses the name field and says
+   why. pointer-events:none made the button feel broken on a real phone. */
+.actions .btn.is-locked { opacity: .5; cursor: not-allowed; }
+
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.shake { animation: nudge .28s ease-in-out; }
+
+/* the name gate: what has to be fixed before anything can be shot */
+.gate {
+  margin: 8px 0 0;
+  padding: 9px 12px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: rgba(192, 160, 98, .10);
+  font-size: .78rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.dupe {
+  margin-top: 10px;
+  padding: 11px 12px;
+  border: 1px solid rgba(192, 160, 98, .45);
+  border-radius: var(--r-sm);
+  background: #fffdf8;
+}
+.dupe p { margin: 0 0 8px; font-size: .78rem; line-height: 1.6; color: var(--ink); }
+.dupe .btn { width: 100%; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 13px 16px;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--paper-hi);
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s, border-color .18s, transform .08s;
+}
+
+.btn svg { width: 17px; height: 17px; flex: 0 0 auto; stroke-width: 1.6; }
+
+/* a button that carries a second, smaller line (the 60 s video limit) */
+.btnText {
+  display: grid;
+  gap: 1px;
+  text-align: left;
+  line-height: 1.3;
+}
+
+.btnSub {
+  font-size: .64rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn.primary {
+  background: var(--seal-ink);
+  border-color: var(--seal-ink);
+  color: #fff;
+}
+
+.btn.primary:active { background: #a94840; border-color: #a94840; }
+
+.btn.sm {
+  min-height: 38px;
+  padding: 8px 13px;
+  font-size: .8rem;
+  gap: 6px;
+}
+
+.btn.sm svg { width: 14px; height: 14px; }
+
+.btn[disabled] { opacity: .45; pointer-events: none; }
+
+@media (hover: hover) {
+  .btn:hover { background: var(--wash); border-color: var(--wash-deep); }
+  .btn.primary:hover { background: #b04f46; border-color: #b04f46; }
+  .tab:hover { color: var(--green); }
+}
+
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--seal-ink);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ── upload queue ───────────────────────────────────────── */
+.queueHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.queueHead strong {
+  font-family: var(--sans);
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.queue { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+
+/* ── "sent" confirmation ─────────────────────────────────── */
+.doneBanner {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--green);
+  border-radius: var(--r-sm);
+  background: rgba(99, 127, 79, .07);
+}
+
+.doneIcon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+}
+
+.doneIcon svg { width: 17px; height: 17px; }
+
+.doneText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.doneText strong {
+  font-size: .84rem;
+  color: var(--ink);
+}
+
+.doneText span {
+  font-family: var(--sans);
+  font-size: .66rem;
+  color: var(--ink-soft);
+}
+
+#doneAlbum {
+  white-space: nowrap;
+}
+
+.doneClose {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.doneBanner.warn {
+  border-color: var(--gold);
+  background: rgba(192, 160, 98, .1);
+}
+
+.doneBanner.warn .doneIcon {
+  background: var(--gold);
+}
+
+/* quick tips, above the three capture buttons */
+.tips {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--gold);
+  border-radius: var(--r-md);
+  background: rgba(192, 160, 98, .07);
+  display: grid;
+  gap: 7px;
+  font-size: .74rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.tips li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.tips li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.tips b {
+  font-weight: 600;
+}
+
+/* ── review before upload ───────────────────────────────── */
+.review {
+  border-color: var(--seal);
+  background: var(--paper-hi);
+  box-shadow: var(--shadow-soft);
+}
+
+.reviewList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 9px;
+}
+
+.rItem {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--wash);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.rThumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rPh {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+}
+
+.rPh svg { width: 26px; height: 26px; }
+
+.rSize {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(30, 34, 28, .62);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: .54rem;
+  letter-spacing: .02em;
+}
+
+.rKind {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .88);
+  color: var(--ink);
+}
+
+.rKind svg { width: 9px; height: 9px; }
+
+.rDel {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--seal-ink);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .22);
+}
+
+.rDel:active { transform: scale(.92); }
+
+.reviewWarn {
+  margin: 0 0 10px;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #a8453d;
+}
+
+.reviewFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.reviewFoot .btn { flex: 0 0 auto; }
+
+/* ── frame picker (guest chooses the stamp frame before uploading) ── */
+.framePick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.framePick::-webkit-scrollbar { display: none; }
+
+.framePickLabel {
+  flex: 0 0 auto;
+  font-family: var(--sans);
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.swatches {
+  display: flex;
+  gap: 5px;
+  padding: 2px;
+}
+
+.swatch {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.swatch .tile {
+  width: 28px;
+  height: 28px;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 3px;
+  border-radius: 2px;
+  pointer-events: none;
+  transform: none;
+  box-shadow: 0 1px 3px rgba(63, 82, 51, .18);
+  /* white paper, like the perforated stamp frame: the photo reads clear against
+     the dark lightbox and the coloured matte no longer hides the frame */
+  background: #fff;
+  background-size: cover;
+  background-position: center;
+}
+
+.swatch .tile::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background:
+    linear-gradient(135deg, var(--wash) 0%, var(--paper-deep) 100%);
+  border-radius: 1px;
+}
+
+.swatch .tile.hasPhoto::before {
+  /* the real photo is already on the tile background */
+  background: none;
+}
+
+.swatch .tile.auto::before {
+  inset: 3px;
+  background:
+    conic-gradient(from 45deg, var(--wash) 0 25%, var(--paper-deep) 0 50%, var(--wash) 0 75%, var(--paper-deep) 0);
+}
+
+.swatch[aria-checked="true"] {
+  box-shadow: inset 0 0 0 2px var(--seal);
+}
+
+.qDel {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qDel:hover { border-color: var(--seal); color: var(--seal); }
+.qDel[disabled] { opacity: .3; cursor: default; }
+
+/* ── in-page video recorder ─────────────────────────────── */
+.rec {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(30, 34, 28, .72);
+  backdrop-filter: blur(2px);
+}
+
+.recCard {
+  width: 100%;
+  max-width: 420px;
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: var(--paper-hi);
+  box-shadow: var(--shadow-soft);
+}
+
+.recHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.recHead strong {
+  font-family: var(--sans);
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+#recPreview {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 56vh;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  background: #1e221c;
+  border: 1px solid var(--rule);
+}
+
+.recFallback {
+  padding: 6px 2px 2px;
+}
+.recFallback p {
+  margin: 0 0 12px;
+  font-size: .86rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.recFallback .recBar {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.recBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.recBar .btn { flex: 0 0 auto; }
+
+.qItem {
+  display: grid;
+  grid-template-columns: 44px 1fr auto auto;
+  gap: 11px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  max-width: 100%;
+}
+
+/* A grid track defaults to min-width:auto, so a long unbreakable filename
+   (IMG_2026…_ที่โต๊ะเจ้าสาว.jpg) widened the 1fr column and pushed the row
+   outside the card. Constrain the text cell, then the ellipsis can work. */
+.qItem > * { min-width: 0; }
+
+.qMid {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.qThumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+}
+
+.qName {
+  font-size: .76rem;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.qState { font-size: .68rem; color: var(--ink-soft); }
+.qState.ok { color: var(--green); font-weight: 600; }
+.qState.bad { color: var(--seal-ink); font-weight: 600; }
+
+.qPct {
+  font-family: var(--sans);
+  font-size: .68rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  height: 3px;
+  margin-top: 7px;
+  border-radius: 99px;
+  background: var(--rule);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.progressFill {
+  height: 100%;
+  width: 0;
+  background: var(--seal);
+  transition: width .2s;
+}
+
+/* ── page heading (แผ่นที่ N) ───────────────────────────── */
+.pageHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 4px;
+}
+
+.pageHead h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: -.01em;
+  /* the full sentence now lives in the title */
+  text-wrap: balance;
+}
+
+@media (max-width: 430px) {
+  .pageHead h2 { font-size: 1.16rem; line-height: 1.35; }
+}
+
+.pageHead .count {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding-top: 3px;
+  font-family: var(--sans);
+  font-size: .7rem;
+  letter-spacing: .06em;
+  color: var(--ink-soft);
+}
+
+.pageHead + .bar { margin-top: 10px; }
+
+/* ── album bar ──────────────────────────────────────────── */
+.bar {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.barActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.barActions .btn { width: 100%; }
+
+/* ── stamp grid ─────────────────────────────────────────── */
+/* Masonry: columns pack by each photo's own height, so a portrait 3:4, a square
+   crop and a landscape 4:3 all show uncropped and no row is left with a hole. */
+.grid {
+  columns: 3 92px;
+  column-gap: 10px;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 10px;
+  break-inside: avoid;
+  padding: 7px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--paper-hi);
+  box-shadow: var(--shadow-stamp);
+  cursor: pointer;
+  transform: rotate(var(--r, 0deg));
+  transition: transform .22s ease-out, box-shadow .22s ease-out;
+  /* perforated edge — four masks intersect, holes only on their own edge */
+  -webkit-mask:
+    radial-gradient(circle 3.4px at 50% 0, #0000 96%, #000) 0 0 / 12px 100% repeat-x,
+    radial-gradient(circle 3.4px at 50% 100%, #0000 96%, #000) 0 0 / 12px 100% repeat-x,
+    radial-gradient(circle 3.4px at 0 50%, #0000 96%, #000) 0 0 / 100% 12px repeat-y,
+    radial-gradient(circle 3.4px at 100% 50%, #0000 96%, #000) 0 0 / 100% 12px repeat-y;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.tile img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ar, 3 / 4);
+  object-fit: cover;
+  display: block;
+  border-radius: 1px;
+  background: var(--paper-deep);
+}
+
+.tile .ph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: var(--ar, 3 / 4);
+  border-radius: 1px;
+  background: var(--wash);
+  color: var(--green);
+}
+
+.tile .ph svg { width: 22px; height: 22px; }
+
+.tile .badge {
+  position: absolute;
+  left: 9px;
+  bottom: 9px;
+  max-width: calc(100% - 46px);
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .9);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: .56rem;
+  letter-spacing: .02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile .vbadge {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: var(--seal-ink);
+}
+
+.tile .vbadge svg { width: 10px; height: 10px; }
+
+.tile .check {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1.5px solid var(--paper-hi);
+  background: rgba(63, 82, 51, .18);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .18);
+}
+
+.tile.sel { box-shadow: 0 0 0 2px var(--seal), var(--shadow-stamp); }
+.tile.sel .check { background: var(--seal); }
+
+/* hero plate: full-width, keeps the photo's own ratio so nothing is cropped */
+.tile.hero {
+  column-span: all;
+  margin-bottom: 14px;
+  padding: 9px;
+  background: var(--paper-hi);
+}
+
+.tile.hero .badge { font-size: .62rem; }
+
+.grid { grid-auto-flow: dense; }
+
+/* size variety — only shapes that respect the photo's own ratio */
+.tile.wide {
+  grid-column: span 2;
+}
+
+/* ── six more stamp frames, cycled by index (see renderTile) ──────────
+   v0 = the perforated default. The rest change the frame only: the photo
+   area, the badge positions and the tilt stay identical, so a mixed album
+   still reads as one collection. */
+.tile .badge,
+.tile .vbadge,
+.tile .check,
+.tile .postmark { z-index: 3; }
+
+.tile::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* v1 — souvenir sheet: outer hairline + inner gold rule */
+.tile.v1 {
+  -webkit-mask: none;
+  mask: none;
+  box-shadow: 0 0 0 1px var(--rule), var(--shadow-stamp);
+}
+
+.tile.v1::after {
+  inset: 3px;
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 3px var(--paper-hi), inset 0 0 0 4px var(--rule);
+}
+
+/* v2 — corner ticks: four gold L marks in the margin */
+.tile.v2 {
+  -webkit-mask: none;
+  mask: none;
+  box-shadow: 0 0 0 1px var(--rule), var(--shadow-stamp);
+}
+
+.tile.v2::after {
+  inset: 0;
+  background:
+    linear-gradient(var(--gold), var(--gold)) left 3px top 3px / 9px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left 3px top 3px / 1px 9px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right 3px top 3px / 9px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right 3px top 3px / 1px 9px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left 3px bottom 3px / 9px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left 3px bottom 3px / 1px 9px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right 3px bottom 3px / 9px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right 3px bottom 3px / 1px 9px no-repeat;
+}
+
+/* v3 — polaroid: the deep bottom margin is the whole idea of the frame */
+.tile.v3 {
+  -webkit-mask: none;
+  mask: none;
+  padding: 7px 7px 26px;
+  border-radius: 1px;
+  box-shadow: var(--shadow-stamp);
+}
+
+/* v4 — double rule: soft blush outside, gold hairline inside */
+.tile.v4 {
+  -webkit-mask: none;
+  mask: none;
+  box-shadow: 0 0 0 1px #e3bcb9, var(--shadow-stamp);
+}
+
+.tile.v4::after {
+  inset: 4px;
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 2px var(--paper-hi);
+}
+
+/* v5 — coil stamp: soft radius, thin gold outline */
+.tile.v5 {
+  -webkit-mask: none;
+  mask: none;
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px var(--gold), var(--shadow-stamp);
+}
+
+.tile.v5 img {
+  border-radius: 7px;
+}
+
+.tile.v5::after {
+  inset: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+/* v6 was removed at the owner's request (a cancel mark with no meaning) */
+
+/* postmark: a light cancellation mark on about one photo in seven */
+.postmark {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  transform: rotate(-9deg);
+  pointer-events: none;
+  opacity: .55;
+}
+
+.postmark svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.postmark span {
+  position: relative;
+  font-family: var(--sans);
+  font-size: 5.5px;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .tile:hover { transform: rotate(0deg) translateY(-2px); box-shadow: 0 10px 22px -12px rgba(63, 82, 51, .45); }
+}
+
+/* >120 items: drop masks, keep the paper card (perf budget) */
+.grid.simple .tile {
+  -webkit-mask: none;
+  mask: none;
+  border-radius: 3px;
+  padding: 5px;
+  transform: none;
+}
+
+.grid.simple .tile:hover { transform: none; }
+
+.moreWrap { display: grid; justify-items: center; gap: 12px; margin-top: 22px; }
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 30ch;
+  color: var(--ink-soft);
+  font-size: .82rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.empty img {
+  width: 88px;
+  height: 88px;
+  mix-blend-mode: multiply;
+  opacity: .92;
+}
+
+.empty p { margin: 0; }
+
+.footNoteDate { margin-top: -6px; font-size: .68rem; opacity: .85; }
+
+.footNote {
+  margin: 20px 4px 0;
+  text-align: center;
+  font-size: .72rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  opacity: .9;
+}
+.footNote + .footNoteSub { margin-top: 10px; }
+
+/* the thank-you card's download button sits in the middle of the panel */
+#cardDownload {
+  display: block;
+  margin: 18px auto 4px;
+  min-width: 240px;
+}
+
+/* a field label that carries its own explanation must still read as a label */
+.withHint {
+  display: block;
+  font-size: .78rem !important;
+  line-height: 1.6;
+  color: var(--ink-soft) !important;
+}
+.withHint b {
+  display: block;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.langLabel {
+  font-size: .74rem;
+  color: var(--ink-soft);
+  margin-right: 2px;
+}
+/* breathing room between the frame picker and the blessing section */
+#cardMessages { margin-top: 10px; }
+
+/* the album note: stands out without shouting */
+.albumNote {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(192, 160, 98, .55);
+  border-left-width: 4px;
+  border-radius: var(--r-sm);
+  background: #fffdf8;
+}
+.albumNoteIcon { color: var(--gold); font-size: .95rem; line-height: 1.5; }
+.albumNote p { margin: 0; font-size: .8rem; line-height: 1.7; color: var(--ink); }
+.albumNote b { color: var(--ink); font-weight: 600; }
+
+/* 30% larger text inside every tab (the cover header stays as it is) */
+.pane .field > span { font-size: .86rem; }
+.pane .hint { font-size: .96rem; }
+.pane .howtoList li { font-size: 1.04rem; }
+.pane .howtoTitle { font-size: 1.1rem; }
+.pane .barLabel { font-size: .95rem; }
+.pane .barLabel b { font-size: 1.02rem; }
+.pane .cardMsg { font-size: 1.05rem; }
+.pane .footNote { font-size: .9rem; }
+.pane .count { font-size: .95rem; }
+.pane .btn { font-size: 1.05rem; }
+.pane .btn.sm { font-size: .9rem; }
+.pane .cardTpl span { font-size: .86rem; }
+.pane .tips li { font-size: .95rem; }
+
+/* album view controls: sort, mine, search — all client-side */
+.barSort { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.sortLab { font-size: .74rem; color: var(--ink-soft); }
+.sortSel, .sortSearch {
+  font: inherit;
+  font-size: .82rem;
+  color: var(--ink);
+  padding: 9px 11px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background: #fffdf8;
+}
+.barSearch { margin-top: 8px; display: flex; gap: 8px; align-items: center; }
+
+/* same reading hierarchy as the card tab: bold label, small explanation */
+.barLabel {
+  margin: 0 0 2px;
+  font-size: .78rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.barLabel b {
+  display: block;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.sortSearch { width: 100%; flex: 1 1 auto; min-width: 0; }
+.barSearch .btn { flex: 0 0 auto; }
+
+/* the name callout inside the how-to box */
+.howtoName {
+  display: grid;
+  gap: 3px;
+  margin: 4px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(192, 160, 98, .45);
+  border-radius: var(--r-sm);
+  background: #fffdf8;
+}
+.howtoNameLabel { font-size: .82rem; font-weight: 600; color: var(--ink); }
+.howtoNameHint { font-size: .74rem; line-height: 1.6; color: var(--ink-soft); }
+.sortSel:focus, .sortSearch:focus { outline: 2px solid rgba(192, 160, 98, .45); outline-offset: 1px; }
+
+.footNote::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin: 0 auto 12px;
+  background: var(--gold);
+}
+
+/* ── zip panel ──────────────────────────────────────────── */
+.zipPanel { margin-top: 20px; }
+
+.zipHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 9px;
+  font-size: .8rem;
+}
+
+.zipHead span {
+  font-family: var(--sans);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── lightbox ───────────────────────────────────────────── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: radial-gradient(120% 90% at 50% 40%, rgba(46, 56, 38, .93), rgba(18, 22, 15, .98));
+  backdrop-filter: blur(3px);
+}
+
+/* The image must never slide under the download bar. A percentage max-height
+   does not resolve against an auto-sized grid row, which is why a landscape
+   phone showed the photo running 161px past the bar. Flex + min-height:0 gives
+   the row a definite height, so max-height:100% actually clamps. */
+.lbBody {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.lbBody img,
+.lbBody video {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  padding: 8px;
+  border-radius: 2px;
+  background: var(--paper-hi);
+  border: 1px solid var(--gold);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .55);
+}
+
+@media (max-height: 520px) {
+  .lbBody { padding: 6px; }
+  .lbBody img,
+  .lbBody video { padding: 4px; }
+}
+
+.lbClose {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 14px;
+  z-index: 51;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.lbClose svg { width: 15px; height: 15px; }
+
+.lbBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--gold);
+  font-family: var(--sans);
+  font-size: .72rem;
+  color: var(--ink-soft);
+}
+
+/* On a 360 px phone the guest name, the seven swatches and the download button
+   cannot share one row: the grid refused to shrink (min-width:auto) and the
+   name slid underneath the swatches. Two rows below 430 px. */
+@media (max-width: 430px) {
+  .lbBar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "frames download"
+      "meta meta";
+    row-gap: 6px;
+  }
+
+  .lbCenter { grid-area: frames; justify-self: start; }
+  #lbDownload { grid-area: download; }
+  #lbMeta { grid-area: meta; white-space: normal; }
+}
+
+#lbMeta {
+  justify-self: start;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lbCenter {
+  justify-self: center;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.lbNote {
+  font-size: .6rem;
+  letter-spacing: .02em;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+#lbDownload {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+/* a framed preview brings its own paper margin and perforation */
+.lbBody img.framed {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .5);
+}
+
+.lbSwatches {
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 56vw;
+}
+
+.lbSwatches::-webkit-scrollbar { display: none; }
+
+.lbSwatches .swatch .tile {
+  width: 26px;
+}
+
+/* "no frame" swatch reads as stripped artwork */
+.swatch .tile.none::before {
+  inset: 3px;
+  background:
+    repeating-linear-gradient(45deg, var(--rule) 0 3px, var(--paper-hi) 3px 6px);
+}
+
+/* ── toast ──────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  left: 50%;
+  /* clear of the two date lines at the foot of the shoot tab */
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: min(92vw, 440px);
+  padding: 11px 18px;
+  border-radius: 99px;
+  border: 1px solid var(--gold);
+  background: var(--paper-hi);
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(63, 82, 51, .2);
+}
+
+/* ── desktop ────────────────────────────────────────────── */
+@media (min-width: 720px) {
+  main { max-width: 780px; margin: 0 auto; padding-top: 26px; }
+
+  .cover,
+  .tabs,
+  .pageHead { max-width: 780px; margin-left: auto; margin-right: auto; }
+
+  .inAppNotice { max-width: 740px; margin-left: auto; margin-right: auto; }
+
+  .actions { grid-template-columns: repeat(3, 1fr); }
+
+  .grid { columns: 5 140px; column-gap: 14px; }
+
+  .bar { grid-template-columns: 1fr auto; align-items: center; }
+  .barActions { width: auto; grid-template-columns: auto auto; }
+
+  .cover { padding-top: 40px; padding-bottom: 24px; overflow: visible; }
+  .coverWash {
+    width: 100vw;
+    left: 50%;
+    margin-left: -50vw;
+  }
+  .sprig { width: 62px; top: 4px; }
+  .sprig.left { left: 8px; }
+  .sprig.right { right: 8px; }
+  .names { font-size: clamp(2.6rem, 5vw, 3.4rem); }
+  .tile.hero { grid-column: span 2; grid-row: span 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ─────────── thank-you card tab ─────────── */
+.cardPick { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.cardPick .btn { cursor: pointer; }
+.cardPicker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 4px; }
+.cardPickItem { padding: 0; border: 1px solid rgba(192, 160, 98, 0.45); border-radius: 10px; overflow: hidden; background: #fff; cursor: pointer; aspect-ratio: 1; }
+.cardPickItem img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cardPickItem:hover { border-color: var(--gold); }
+.cardPreview { margin: 16px 0 18px; display: flex; justify-content: center; }
+.cardPreview canvas {
+  width: 100%; max-width: 340px; height: auto; display: block;
+  border-radius: 14px; background: #fbf8f3;
+  box-shadow: 0 12px 30px rgba(63, 82, 51, 0.16);
+}
+
+/* ─────────── pending-upload banner ─────────── */
+/* A guest who opens the link inside LINE or Messenger gets a WebView without the
+   service worker and without a share sheet. Say it before they tap the camera. */
+.inAppNotice {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 20px 16px;
+  padding: 14px;
+  border: 1px solid var(--gold);
+  border-radius: var(--r-md);
+  background: var(--paper-hi);
+  font-family: var(--sans);
+  color: var(--ink);
+  position: relative;
+}
+
+.inAppNoticeText { display: grid; gap: 4px; flex: 1 1 auto; min-width: 0; }
+.inAppNoticeMain { font-size: .82rem; line-height: 1.55; color: var(--ink); }
+.inAppNoticeAlt { font-size: .74rem; line-height: 1.55; color: var(--ink-soft); }
+
+.inAppClose {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 430px) {
+  .inAppNotice { flex-wrap: wrap; }
+  .inAppNoticeText { flex-basis: 100%; }
+}
+
+.offlineNote {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background: rgba(192, 160, 98, .12);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: .76rem;
+  text-align: center;
+}
+
+.pendingBanner {
+  /* sticky under the tab bar: the guest is usually scrolled down to the queue,
+     and a banner that sits above the fold is a banner nobody sees */
+  position: sticky; top: 56px; z-index: 19;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 0 auto 10px; max-width: 720px; padding: 10px 14px;
+  background: #fff8e8; border: 1px solid rgba(192, 160, 98, 0.55);
+  border-radius: 12px; font-size: 0.88rem; color: var(--ink);
+  box-shadow: 0 6px 18px rgba(63, 82, 51, 0.10);
+}
+.pendingBanner[hidden] { display: none; }
+.pendingDot {
+  width: 9px; height: 9px; border-radius: 50%; background: #c8873f;
+  box-shadow: 0 0 0 4px rgba(200, 135, 63, 0.18); flex: 0 0 auto;
+}
+#pendingText { flex: 1 1 auto; }
+.btn.xs { padding: 4px 10px; font-size: 0.8rem; }
+
+/* shooting controls frozen when uploading cannot work */
+.actions.isLocked { opacity: 0.45; pointer-events: none; filter: grayscale(0.4); }
+
+
+/* ─────────── six ready-made cards ─────────── */
+.cardTemplates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cardTpl {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 6px 6px 8px; border: 1px solid rgba(192,160,98,.35); border-radius: 12px;
+  background: #fff; cursor: pointer; transition: transform .12s, box-shadow .12s, border-color .12s;
+}
+.cardTpl canvas { width: 100%; height: auto; display: block; border-radius: 8px; }
+.cardTpl span { font-size: .72rem; color: var(--ink-soft); letter-spacing: .02em; }
+.cardTpl:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(63,82,51,.12); }
+.cardTpl[aria-checked="true"] {
+  border-color: var(--gold); box-shadow: 0 0 0 2px rgba(192,160,98,.35);
+  background: #fffdf8;
+}
+.btn.sm[aria-pressed="true"] {
+  border-color: var(--gold); background: #fffdf8;
+  box-shadow: 0 0 0 2px rgba(192,160,98,.30);
+}
+.cardMsgs { display: grid; gap: 8px; }
+.cardMsg {
+  text-align: left; padding: 11px 14px; border-radius: 10px; cursor: pointer;
+  border: 1px solid rgba(192,160,98,.35); background: #fff;
+  font: 400 .92rem/1.45 var(--sans); color: var(--ink);
+  transition: border-color .12s, background .12s, box-shadow .12s;
+}
+.cardMsg:hover { border-color: var(--gold); }
+.cardMsg[aria-checked="true"] {
+  border-color: var(--gold); background: #fffdf8;
+  box-shadow: 0 0 0 2px rgba(192,160,98,.30);
+}

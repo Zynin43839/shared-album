@@ -1,0 +1,22 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Leelawadee UI, Segoe UI, sans-serif",
+    "fontSize": "16px",
+    "primaryColor": "#ffffff",
+    "primaryTextColor": "#1c2428",
+    "primaryBorderColor": "#23474b",
+    "secondaryColor": "#edf2f3",
+    "tertiaryColor": "#faf7f4",
+    "lineColor": "#2f5d62",
+    "edgeLabelBackground": "#ffffff",
+    "clusterBkg": "#faf7f4",
+    "clusterBorder": "#d9e2e4"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "nodeSpacing": 55,
+    "rankSpacing": 70,
+    "htmlLabels": true
+  }
+}

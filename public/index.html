@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6F8">
+<meta name="description" content="อัลบั้มรวมภาพความทรงจำงานอีเวนต์ สแกน QR แล้วถ่ายรูปได้เลย">
+<title>The Shared Album</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/art/logo-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/art/logo-192.png">
+<link rel="apple-touch-icon" href="/art/logo-192.png">
+<meta property="og:title" content="The Shared Album">
+<meta property="og:image" content="/art/logo-512.png">
+<meta name="theme-color" content="#F5F6F8">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- ─────────── album cover ─────────── -->
+<header class="cover">
+  <div class="coverWash" aria-hidden="true"></div>
+
+  <img class="sprig left" src="/art/sprig.webp" alt="" aria-hidden="true">
+  <img class="sprig right" src="/art/sprig.webp" alt="" aria-hidden="true">
+
+  <div class="fontCtl" role="group" aria-label="ขนาดตัวอักษร">
+    <button id="fontDown" type="button" class="fontBtn" aria-label="ลดขนาดตัวอักษร">A−</button>
+    <button id="fontReset" type="button" class="fontBtn" aria-label="ขนาดตัวอักษรปกติ">A</button>
+    <button id="fontUp" type="button" class="fontBtn" aria-label="เพิ่มขนาดตัวอักษร">A+</button>
+  </div>
+
+  <img class="emblem" src="/art/logo.webp" alt="The Shared Album" width="512" height="512">
+
+  <p id="eventTitle" class="eyebrow">Shared Album</p>
+  <h1 id="eventNames" class="names"></h1>
+
+  <div class="coverMeta">
+    <span class="hair" aria-hidden="true"></span>
+    <span id="eventSub" class="date">วันอาทิตย์ที่ 14 กุมภาพันธ์ พ.ศ. 2570</span>
+    <span class="hair" aria-hidden="true"></span>
+  </div>
+
+  <p class="coverThanks">อัลบั้มตัวอย่างสำหรับงานอีเวนต์ ทุกคนส่งภาพจากเบราว์เซอร์ได้ทันที และดาวน์โหลดการ์ดขอบคุณกลับบ้านได้</p>
+
+  <img class="divider" src="/art/divider.webp" alt="" width="720" height="118">
+</header>
+
+<!-- ─────────── how to use (per tab) ─────────── -->
+
+<div class="tabsBar">
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="shoot" role="tab">ถ่ายรูป</button>
+    <button class="tab" data-tab="album" role="tab">ภาพความทรงจำ</button>
+    <button class="tab" data-tab="card" role="tab">การ์ดขอบคุณ</button>
+  </nav>
+</div>
+
+<div id="inAppNotice" class="inAppNotice" hidden>
+  <div class="inAppNoticeText">
+    <span class="inAppNoticeMain">ใน LINE และ Messenger จะเปิดกล้องและดาวน์โหลดภาพไม่ได้ โปรดแตะ ⋯ แล้วเลือก “เปิดในเบราว์เซอร์”</span>
+    <span class="inAppNoticeAlt">หาปุ่มไม่เจอ? กด “คัดลอกลิงก์” แล้วเปิดใน Chrome หรือ Safari</span>
+  </div>
+  <button id="inAppCopy" type="button" class="btn xs">คัดลอกลิงก์</button>
+  <button id="inAppClose" type="button" class="inAppClose" aria-label="ปิด">×</button>
+</div>
+
+<div id="offlineNote" class="offlineNote" hidden>ตอนนี้ออฟไลน์ ยังเห็นภาพที่โหลดไว้แล้ว กลับมาเมื่อมีสัญญาณ</div>
+
+<div id="pendingBanner" class="pendingBanner" hidden>
+  <span class="pendingDot" aria-hidden="true"></span>
+  <span id="pendingText">มีภาพรอส่ง</span>
+  <button id="pendingRetry" type="button" class="btn xs primary">ส่งตอนนี้</button>
+  <button id="pendingClear" type="button" class="btn xs">เอาออก</button>
+</div>
+
+<main>
+
+  <!-- ─────────── shoot ─────────── -->
+  <section id="tab-shoot" class="pane">
+
+    <section class="howto howtoTop">
+      <h2 class="howtoTitle">วิธีใช้งาน</h2>
+      <div class="howtoName">
+        <span class="howtoNameLabel">ชื่อ</span>
+        <span class="howtoNameHint">กรอกก่อนถ่ายรูป ระบบจะจำไว้ให้ ไม่ต้องกรอกซ้ำ</span>
+      </div>
+      <ol class="howtoList">
+        <li>แตะ <b>“ถ่ายรูป”</b> เพื่อถ่าย หรือ <b>“เลือกจากคลัง”</b> ถ้ามีรูปอยู่แล้ว</li>
+        <li>ตรวจในแถบ <b>“ตรวจก่อนส่ง”</b> แล้วกด <b>“อัปโหลด”</b></li>
+        <li>รูปจะขึ้นอัลบั้มให้ทุกคนเห็นทันที</li>
+      </ol>
+      <p class="howtoWarn">อัปโหลดแล้วจะลบภาพไม่ได้ กรุณาตรวจสอบภาพให้เรียบร้อยก่อนกด “อัปโหลด”</p>
+    </section>
+
+    <div class="card">
+      <label class="field">
+        <span>ชื่อ</span>
+        <input id="guestName" type="text" maxlength="40" placeholder="ชื่อของท่าน" autocomplete="name" required>
+      </label>
+      <p id="nameGate" class="gate" hidden></p>
+      <div id="nameDupe" class="dupe" hidden></div>
+      <p class="hint">ใส่ครั้งเดียว ระบบจำไว้ให้ · ย่อรูปให้เล็กลงก่อนส่งอัตโนมัติ</p>
+    </div>
+
+    <ul class="tips">
+      <li><b>อัดวิดีโอ</b> ในหน้านี้ได้ครั้งละ 60 วินาที</li>
+      <li>รูปใหญ่สุด 12 MB · คลิปใหญ่สุด 80 MB</li>
+      <li>ระบบย่อภาพให้พอดีจอก่อนส่ง ต้นฉบับยังอยู่ในเครื่องคุณ</li>
+      <li>ถ้าเครื่องถามสิทธิ์กล้อง กด “อนุญาต” แล้วถ่ายได้เลย</li>
+    </ul>
+
+    <div class="actions">
+      <label class="btn primary">
+        <input id="capturePhoto" type="file" accept="image/*" capture="environment" multiple hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.5 4h-5L8 6H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3l-1.5-2Z"/>
+          <circle cx="12" cy="13" r="3.4"/>
+        </svg>
+        ถ่ายรูป
+      </label>
+
+      <button id="recBtn" type="button" class="btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/>
+          <path d="m15.5 11 5-3v8l-5-3"/>
+        </svg>
+        <span class="btnText">
+          อัดวิดีโอ
+          <small id="recLimit" class="btnSub">อัดได้ครั้งละไม่เกิน 60 วินาที</small>
+        </span>
+      </button>
+      <input id="captureVideo" type="file" accept="video/*" capture="environment" hidden>
+
+      <label class="btn">
+        <input id="pickPhoto" type="file" accept="image/*,video/*" multiple hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <circle cx="8.5" cy="9.5" r="1.6"/>
+          <path d="m21 15.5-4.5-4.5L7 20.5"/>
+        </svg>
+        เลือกจากคลัง
+      </label>
+    </div>
+
+    <div id="doneBanner" class="doneBanner" hidden role="status" aria-live="polite">
+      <span class="doneIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 12.5 4.5 4.5L19 7"/>
+        </svg>
+      </span>
+      <div class="doneText">
+        <strong id="doneTitle">ส่งภาพสำเร็จ</strong>
+        <span id="doneSub"></span>
+      </div>
+      <button id="doneAlbum" class="btn sm" type="button">ดูอัลบั้ม</button>
+      <button id="doneClose" class="doneClose" type="button" aria-label="ปิด">✕</button>
+    </div>
+
+    <div id="reviewWrap" class="card review" hidden>
+      <div class="queueHead">
+        <strong>ตรวจก่อนส่ง</strong>
+        <span id="reviewCount" class="count">…</span>
+      </div>
+      <ul id="reviewList" class="reviewList"></ul>
+      <p class="reviewWarn">อัปโหลดแล้วจะลบไม่ได้ ตรวจให้ดีก่อนกด “อัปโหลด”</p>
+      <div class="reviewFoot">
+        <button id="reviewClear" class="link" hidden>ลบทั้งหมด</button>
+        <button id="reviewSend" class="btn primary" disabled>อัปโหลด (0)</button>
+      </div>
+      <p class="hint">แตะรูปเพื่อดูเต็มจอ · กด ✕ เพื่อลบรูปที่ไม่ต้องการ · รูปจะส่งก็ต่อเมื่อคุณกด “อัปโหลด”</p>
+    </div>
+
+    <div id="queueWrap" class="card" hidden>
+      <div class="queueHead">
+        <strong>กำลังส่ง</strong>
+        <button id="retryAll" class="link" hidden>ลองใหม่ทั้งหมด</button>
+      </div>
+      <ul id="queue" class="queue"></ul>
+    </div>
+
+    <p class="footNote">รูปที่ส่งแล้วจะปรากฏบนอัลบั้มให้ทุกคนในงานเห็นทันที</p>
+    <p class="footNote footNoteDate" id="uploadUntil" hidden></p>
+    <p class="footNote footNoteDate" id="albumUntil" hidden></p>
+  </section>
+
+  <!-- ─────────── stamp album ─────────── -->
+  <section id="tab-album" class="pane" hidden>
+
+    <section class="howto howtoTop">
+      <h2 class="howtoTitle">วิธีใช้งาน</h2>
+      <ol class="howtoList">
+        <li><b>แตะรูป</b>เพื่อดูเต็มจอ แล้วกด <b>“ดาวน์โหลดภาพที่เลือก”</b></li>
+        <li><b>พิมพ์ชื่อแขก</b>ในช่องค้นหา แล้วกด <b>“ค้นหา”</b> (หรือเลือกจากรายชื่อที่ขึ้นให้)</li>
+        <li>ปุ่ม <b>“ของฉัน”</b> แสดงเฉพาะภาพที่คุณส่ง</li>
+      </ol>
+    </section>
+
+    <div class="albumNote">
+      <span class="albumNoteIcon" aria-hidden="true">ⓘ</span>
+      <p>
+        ถ้ามีภาพจากแขกหลายท่าน ภาพหรือวิดีโอของคุณอาจอยู่ด้านท้าย แต่ยังอยู่ในอัลบั้มแน่นอน
+        ถ้าต้องการดูภาพของคุณ <b>ค้นหาด้วยชื่อของคุณได้เลย</b>
+      </p>
+    </div>
+
+    <div class="pageHead">
+      <h2 id="pageTitle">ภาพความทรงจำ</h2>
+      <span id="albumCount" class="count">…</span>
+    </div>
+
+    <div class="bar">
+      <p class="barLabel"><b>ค้นหาชื่อแขก</b> <span>พิมพ์ชื่อแล้วกดค้นหา หรือเลือกจากรายชื่อที่ขึ้นให้</span></p>
+      <div class="barSearch">
+        <input id="albumSearch" class="sortSearch" type="search" inputmode="search" list="guestNames"
+               placeholder="พิมพ์ชื่อแขกที่ต้องการค้นหา" aria-label="ค้นหาด้วยชื่อแขก" autocomplete="off">
+        <datalist id="guestNames"></datalist>
+        <button id="albumSearchBtn" class="btn sm" type="button">ค้นหา</button>
+        <button id="onlyMine" class="btn sm" type="button" aria-pressed="false">ของฉัน</button>
+      </div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <div class="moreWrap">
+      <button id="moreBtn" class="btn sm" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+        โหลดเพิ่ม
+      </button>
+      <div id="albumEmpty" class="empty" hidden>
+        <img src="/art/logo.webp" alt="" width="512" height="512">
+        <p>ยังไม่มีภาพความทรงจำ ไปที่แท็บ “ถ่ายรูป” แล้วเริ่มได้เลย</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── thank-you card ─────────── -->
+  <section id="tab-card" class="pane" hidden>
+    <div class="pageHead">
+      <h2>การ์ดแสดงความขอบคุณที่ขอมอบให้แก่แขกทุกท่าน</h2>
+      <span class="count">A5 · PNG</span>
+    </div>
+
+    <section class="howto howtoTop">
+      <h2 class="howtoTitle">วิธีใช้งาน</h2>
+      <ol class="howtoList">
+        <li><b>ใส่ชื่อแขก</b>ที่จะเขียนบนการ์ด</li>
+        <li>เลือก<b>กรอบ 1 ใน 6</b> และเลือก<b>ภาษา</b> ไทยหรืออังกฤษ</li>
+        <li>กด <b>“ดาวน์โหลดการ์ด”</b> ไฟล์ที่ได้จะเป็นรูป PNG</li>
+      </ol>
+    </section>
+
+    <div class="card">
+      <div class="field">
+        <span>รูปบนการ์ด</span>
+        <p class="hint">การ์ดใช้รูปผู้จัดงานที่เตรียมไว้ให้ พิมพ์ชื่อแขกแล้วดาวน์โหลดได้เลย ไม่ต้องเลือกรูป</p>
+      </div>
+
+      <label class="field">
+        <span>ชื่อแขก (พิมพ์บนการ์ด)</span>
+        <input id="cardName" type="text" maxlength="40" placeholder="ชื่อที่อยากให้พิมพ์บนการ์ด">
+      </label>
+
+      <div class="field">
+        <span>เลือกกรอบ</span>
+        <p class="hint">แตะกรอบที่ชอบได้เลย ระบบจัดรูปผู้จัดงานให้พอดีกับกรอบทุกแบบ</p>
+        <div id="cardTemplates" class="cardTemplates" role="radiogroup" aria-label="แบบกรอบ"></div>
+      </div>
+
+      <div class="field">
+        <span>ภาษา</span>
+        <div id="cardLang" class="cardPick">
+          <button type="button" class="btn sm" data-lang="th" aria-pressed="true">ไทย</button>
+          <button type="button" class="btn sm" data-lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+
+      <div class="cardPreview">
+        <canvas id="cardCanvas" width="1240" height="1748" aria-label="ตัวอย่างการ์ด"></canvas>
+      </div>
+
+      <button id="cardDownload" type="button" class="btn primary">ดาวน์โหลดการ์ด</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ─────────── lightbox ─────────── -->
+<div id="lightbox" class="lightbox" hidden>
+  <button id="lbClose" class="lbClose" aria-label="ปิด">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </svg>
+  </button>
+  <div id="lbBody" class="lbBody"></div>
+  <div class="lbBar">
+    <span id="lbMeta"></span>
+    <div class="lbCenter">
+      <div id="lbFrames" class="swatches lbSwatches" role="radiogroup" aria-label="เลือกกรอบก่อนดาวน์โหลด"></div>
+      <span id="lbNote" class="lbNote" hidden>ตัวอย่างกรอบ · กดดาวน์โหลดเพื่อบันทึกไฟล์</span>
+    </div>
+    <button id="lbDownload" class="btn sm" type="button">ดาวน์โหลดภาพที่เลือก</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<!-- ─────────── in-page video recorder ─────────── -->
+<div id="recWrap" class="rec" hidden>
+  <div class="recCard" role="dialog" aria-modal="true" aria-labelledby="recTitle">
+    <div class="recHead">
+      <strong id="recTitle">อัดวิดีโอ</strong>
+      <span id="recTime" class="count">00:00</span>
+    </div>
+    <video id="recPreview" playsinline muted autoplay></video>
+    <div id="recFallback" class="recFallback" hidden>
+      <p id="recFallbackText"></p>
+      <div class="recBar">
+        <button id="recUseCamera" class="btn primary" type="button">ใช้กล้องของเครื่อง</button>
+        <button id="recPickFile" class="link" type="button">เลือกจากคลัง</button>
+      </div>
+    </div>
+    <div class="recBar">
+      <button id="recCancel" class="link" type="button">ยกเลิก</button>
+      <button id="recToggle" class="btn primary" type="button">เริ่มอัด</button>
+    </div>
+    <p id="recHint" class="hint">อัดได้สูงสุด 60 วินาที · เมื่อกดหยุด วิดีโอจะเข้าคิว “ตรวจก่อนส่ง”</p>
+  </div>
+</div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

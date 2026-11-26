@@ -1,0 +1,59 @@
+{
+  "project": "shared-album",
+  "updated": "2026-11-25",
+  "mode": "local-first, deploy after the checklist passes",
+  "report_dir": ".qa/reports",
+  "commands": [
+    { "name": "thai text", "cmd": "python scripts/check_thai.py", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
+    { "name": "unit", "cmd": "npm run test:unit", "expect_exit": 0, "expect_stdout": "fail 0" },
+    { "name": "ui", "cmd": "node scripts/ui_test.mjs", "expect_exit": 0, "expect_stdout": "22/22" },
+    { "name": "card", "cmd": "node scripts/card_test.mjs", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
+    { "name": "narrow screen", "cmd": "node scripts/narrow_screen_test.mjs", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
+    { "name": "device matrix", "cmd": "node scripts/device_matrix.mjs", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
+    { "name": "document set", "cmd": "python scripts/qa_docs.py", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
+    { "name": "portfolio package", "cmd": "python scripts/qa_portfolio.py", "expect_exit": 0, "expect_stdout": "RESULT: PASS" }
+  ],
+  "docs": [
+    { "name": "UAT kit (TH)", "path": "docs/portfolio/UAT-KIT.md", "kind": "md",
+      "must": ["ยังไม่ทดสอบ", "3 คน", "5 เครื่อง"],
+      "forbid_regex": ["__HEADER_", "ฉบับร่าง"],
+      "placeholders": ["TODO", "TBD", "???"] },
+    { "name": "UAT kit (EN)", "path": "docs/portfolio/UAT-KIT.en.md", "kind": "md",
+      "must": ["Not tested", "three real testers", "five real handsets"],
+      "forbid_regex": ["__HEADER_"],
+      "placeholders": ["TODO", "TBD", "???"] },
+    { "name": "portfolio deck", "path": "output/presentation/shared-album-portfolio.pptx", "kind": "pptx",
+      "must": ["ยังไม่ทดสอบ", "650", "68a43215"],
+      "forbid_regex": ["Steve Canny"] },
+    { "name": "brief TH", "path": "output/pdf/portfolio/BRIEF-TH.pdf", "kind": "pdf",
+      "must": ["Oranut Suphatamat"] },
+    { "name": "brief EN", "path": "output/pdf/portfolio/BRIEF-EN.pdf", "kind": "pdf",
+      "must": ["Oranut Suphatamat"] },
+    { "name": "numbers: TEST-PLAN TH", "path": "docs/05-quality/TEST-PLAN.md", "kind": "md",
+      "must": ["42 เคส"], "forbid_regex": ["43 เคส"] },
+    { "name": "numbers: TEST-PLAN EN", "path": "docs/en/05-quality/TEST-PLAN.md", "kind": "md",
+      "must": ["42 cases"], "forbid_regex": ["43 cases"] },
+    { "name": "numbers: CASE-STUDY TH", "path": "docs/00-case-study/CASE-STUDY.md", "kind": "md",
+      "must": ["42 เคส"], "forbid_regex": ["43 เคส"] },
+    { "name": "numbers: brief TH", "path": "docs/portfolio/BRIEF.md", "kind": "md",
+      "must": ["42 เคส"], "forbid_regex": ["43 เคส"] },
+    { "name": "numbers: brief EN", "path": "docs/portfolio/BRIEF.en.md", "kind": "md",
+      "must": ["42 security cases"], "forbid_regex": ["43 security cases"] }
+  ],
+  "manual": [
+    "name field locks capture until first + surname",
+    "a repeated first name offers a one-tap label",
+    "album search shows an empty-state message when nothing matches",
+    "a non image/video file is refused",
+    "each tab carries its own how-to box",
+    "card downloads produce 1240x1748 PNG with names, Thai date, blessing, guest name",
+    "the deck opens in PowerPoint and every slide is readable at 100%",
+    "run python scripts/prod_test.py only after a deploy (31 cases against production)"
+  ],
+  "notes": [
+    "docs/QA-REPORT.md holds the findings and the copy to show guests",
+    "docs/RISK-ANALYSIS.md holds the failure simulation and trade-offs",
+    "the production contract suite is deliberately not part of this gate: it writes to the live album",
+    "schema follows the global qa-checklist runner: commands + docs, not gates"
+  ]
+}
