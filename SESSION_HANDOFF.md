@@ -170,6 +170,8 @@ The deck states four unproven items on its own slide: real-person UAT, five real
 ## Deploy 2026-11-26 (version 92968027)
 
 `npx wrangler deploy -c wrangler.prod.toml` → version `92968027-ceb9-4af0-9c2e-db0c2f3a3daa`.
+Source: https://github.com/Zynin43839/shared-album, first commit `60c2ffb` (public; `wrangler.prod.toml`
+stays git-ignored because it carries the event code and names).
 Live checks on the new build: `prod_test --skip-upload` 31/31, `security_runner.mjs --prod` 10/10,
 `fonts_test.mjs` 9/9 with zero CSP violations. Evidence: `.qa/reports/deploy_20261126.md`.
 
