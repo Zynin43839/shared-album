@@ -414,7 +414,7 @@ sequenceDiagram
 | Subrequests for the whole run | About 49 | 24 times 2 plus one token request |
 | Subrequest ceiling per invocation | 50 | C-03, E17 |
 | Runs per day (runs) | 96 | cron every 15 minutes |
-| Maximum files per day (files) | 2,304 | 24 times 96 |
+| Maximum files per day (files) | 960 (Free) / 2,304 (Paid) | 10 or 24 files times 96 |
 | Measured time for 24 files (seconds) | 20.4 | `docs/DRIVE-TOKEN.md` section Timing, measured |
 
 The number 24 does not come from an arbitrary choice. It comes from the free plan's 50 subrequest
@@ -429,7 +429,7 @@ requires buying a Paid plan first; it is not a config change.
 | SEQ-02 | Upload a photo | 2 | original 1, thumbnail 1 | E11 |
 | SEQ-03 | A page of 15 photos | 4 | list 1, bundle 3 | E11, E8 |
 | SEQ-04 | Build and download the card | 0 | All painted on the device | E17 |
-| SEQ-05 | One archive run | 24 files | 24 times 2 subrequests | E17 |
+| SEQ-05 | One archive run | 10 (Free) / 24 (Paid) files | 4 subrequests per file out of 50 | E17 |
 
 This set of numbers must agree with [PROCESS-FLOWS](PROCESS-FLOWS.md) section 7 and with NFR-01 to
 NFR-03 in [SRS](../02-requirements/SRS.md). Whenever one of these documents is edited, the other must

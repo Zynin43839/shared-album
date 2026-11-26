@@ -71,6 +71,9 @@ PUBLIC_MEDIA_BASE = ""
 SYNC_MIN_BATCH  = "1"
 SYNC_ON_FAIL    = "requeue"
 SYNC_CONCURRENCY = "4"
+# Subrequests one archive run may spend. 50 is the Workers Free ceiling; set this
+# to 10000 in the dashboard on Workers Paid, and the run can push 24 files.
+SYNC_SUBREQUEST_BUDGET = "50"
 DRIVE_FOLDER_ID = ""
 # ยิง sync ทุก 15 นาที (เฉพาะเมื่อตั้ง DRIVE_FOLDER_ID + secret แล้ว)
 [triggers]

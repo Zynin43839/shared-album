@@ -168,7 +168,7 @@ flowchart TD
 | List และ grouping | `handleList()`, `groupObjects()` (ใน `src/lib.js`), `/api/list` | list 180 วัตถุพร้อม customMetadata แล้วรวม variant เป็นรายการเดียว | 1 หน้า list ต่อคำขอ, cursor เดียว, ซ่อนรายการที่ยังไม่มีไฟล์หลัก | E17 |
 | Bundle | `handlePage()`, `/api/page` | รวมภาพย่อสูงสุด 8 ภาพเป็น `multipart/mixed` คำตอบเดียว | 200 KB ต่อส่วน, 620 KB ต่อคำตอบ, key ต้องผ่าน `KEY_RE` | E17 |
 | Media proxy | `handleMedia()`, `parseRange()`, `/i/<key>` | ส่งไบต์ของวัตถุและรองรับ Range | 206, 416, 400, 404, `accept-ranges: bytes` | E17, E12 |
-| Sync | `handleSync()`, `scanPending()`, `syncBatch()`, `pushToDrive()`, `/api/sync` | หาไฟล์ที่ยังไม่มี marker แล้วอัปโหลดขึ้น Drive พร้อมเขียน marker | 24 ไฟล์ต่อรอบ, 2 subrequest ต่อไฟล์, concurrency 4 | E17 |
+| Sync | `handleSync()`, `scanPending()`, `syncBatch()`, `pushToDrive()`, `/api/sync` | หาไฟล์ที่ยังไม่มี marker แล้วอัปโหลดขึ้น Drive พร้อมเขียน marker | สูงสุด 24 ไฟล์ต่อรอบ (10 บน free), 4 subrequest ต่อไฟล์, concurrency 4 | E17 |
 | Purge | `handlePurge()`, `/api/purge` | ลบวัตถุเป็นชุดด้วย array delete | POST เท่านั้น, token ใน header, 900 key ต่อการเรียก | E17, FR-16 |
 | Limits | `handleLimits()`, `/api/limits` | วัดเพดาน subrequest จริงของบัญชี | ต้องมี token, จำกัด URL ปลายทางไว้ที่ cloudflare.com | E17, E5 |
 | Guard | `UploadGuard` | นับอัตราต่อ IP, งบอ่านต่อวัน, บวกและตรวจงบวิดีโอ | 2,000 ครั้งต่อ 5 นาที, 40,000 ครั้งต่อวัน, 4,000 MB | E5, E17 |
@@ -184,7 +184,7 @@ flowchart TD
 | ตัวจำกัดอัปโหลด | 2,000 ครั้งต่อ 5 นาทีต่อ IP และ fail-open | กัน client ที่หลุดควบคุม โดยไม่บล็อกทั้งห้องที่อยู่หลัง IP เดียว | E5, E17, E8 |
 | งบอ่านต่อวัน | 40,000 ครั้งต่อวัน นับเฉพาะ `/api/list` และ `/api/page` | `/i/` ไม่ถูกนับ เพราะเรียก Durable Object ต่อภาพจะเพิ่ม latency ทุกไบต์ | E5 |
 | งบวิดีโอ | 4,000 MB ต่ออัลบั้ม ภาพไม่ถูกปฏิเสธเพราะงบนี้ | กัน bucket 10 GB เต็มด้วยคลิป โดยไม่ตัดความสามารถหลักของแขก | E5, E17 |
-| Archive ต่อรอบ | 24 ไฟล์ เพราะหนึ่งไฟล์ใช้ 2 subrequest จากเพดาน 50 | 24 คูณ 96 รอบเป็น 2,304 ไฟล์ต่อวัน | E17 |
+| Archive ต่อรอบ | ไม่เกิน 24 ไฟล์ และถูกจำกัดด้วยงบ subrequest: 10 ไฟล์บน free | 960 ไฟล์ต่อวันบน free หรือ 2,304 บน paid | E17 |
 | จำนวน Durable Object | สองตัว (SyncLock, UploadGuard) แบบ SQLite-backed | เพิ่มตัวนับใหม่ได้โดยไม่เพิ่ม binding เพราะใช้ตัวเดิม | E18 |
 | static assets | ไม่นับ Worker request แต่เก็บภาพที่เกิดหลัง deploy ไม่ได้ และไม่รองรับ Range | ใช้เก็บเฉพาะ shell และภาพตกแต่ง ส่วนสื่อแขกต้องผ่าน R2 | E11 |
 | เพดานแพลตฟอร์ม | 100,000 คำขอต่อวัน, 10 ms CPU ต่อ invocation, R2 10 GB-month, 50 subrequest | เป็นข้อกำหนดที่กำหนดรูปของทั้งระบบ ไม่ใช่ข้อจำกัดที่แก้ด้วยโค้ด | E10 |

@@ -85,7 +85,7 @@ The three most important decisions:
 ## 6. Quality Assurance
 | Layer | Test suite | Count | Result |
 | --- | --- | --- | --- |
-| 1 | unit test | 29 cases | All pass [E6] |
+| 1 | unit test | 30 cases | All pass [E6] |
 | 2 | ZIP and real unzip | 1 set | Pass [E6] |
 | 3 | accessibility (axe) | 3 tabs | 0 violations [E6] |
 | 4 | device matrix | 11 profiles | 11/11 [E8] |

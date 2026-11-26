@@ -356,7 +356,7 @@ answers 405, so this document does not list one.
 | Required header | `x-sync-token: <SYNC_TOKEN>` |
 | Modes | See the mode table below |
 | Cache | `no-store` |
-| Budget per round | 24 files (`SYNC_MAX_PER_RUN`), 2,304 files per day when cron runs every 15 minutes |
+| Budget per round | At most 24 files (`SYNC_MAX_PER_RUN`), further limited by the plan's subrequest budget: 10 files on Free (ceiling 50) or 24 on Paid (`SYNC_SUBREQUEST_BUDGET=10000`), which is 960 or 2,304 files per day |
 
 Modes of `/api/sync`
 | Query | What it does | Success answer |
@@ -536,8 +536,8 @@ Status evidence: TC-10.
 | Length of the `k` query | 1,400 | characters | `handlePage` | 413 `too_many` | E17 |
 | Reads per day (whole album) | 40,000 | requests | `UploadGuard` (`readRoom`) | 429 `too_busy` | E5 |
 | Uploads per IP | 2,000 | requests / 5 minutes | `UploadGuard` | 429 `too_fast` | E5, E8 |
-| Files per archive run | 24 | files | `SYNC_MAX_PER_RUN` | Truncated at 24 | E17 |
-| Archive per day | 2,304 | files | 24 files x 96 rounds (cron every 15 minutes) | No side effect | E17 |
+| Files per archive run | 10 (Free) / 24 (Paid) | files | `syncBatchLimit()` | Truncated at the subrequest budget | E17 |
+| Archive per day | 960 (Free) / 2,304 (Paid) | files | 10 or 24 files x 96 rounds (cron every 15 minutes) | No side effect | E17 |
 | Deletes per purge request | 900 | keys | `handlePurge` | Truncated at 900 | E17 |
 | Drive deletes per request | 100 for `deleteIds`, 25 for `cleanup` | ids / files | `handleSync` | Truncated at the cap | E17 |
 | Subrequest budget per invocation | 50 | requests | Platform (measured with `/api/limits`) | Google refuses | E10, E17 |

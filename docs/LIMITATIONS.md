@@ -65,7 +65,7 @@ Written 2026-11-19, three days before the event. Status values:
 | # | Case | What is seen | Likelihood | Impact | Status |
 |---|---|---|---|---|---|
 | E1 | Drive refresh token expires (Testing mode, 7 days) | Archive stops silently; `pending` grows | **High — dies ~23 Nov** | No off-site copy after the event | open; `docs/DRIVE-TOKEN.md` has the fix |
-| E2 | Archive queue longer than the event | Files still copying days later | Certain (24 files/15 min = 2,304/day) | Must not delete R2 until `pending = 0` | accepted, measured |
+| E2 | Archive queue longer than the event | Files still copying days later | Certain on Free (10 files/15 min = 960/day; 24 = 2,304/day on Paid) | Must not delete R2 until `pending = 0` | accepted, measured |
 | E3 | R2 objects deleted before `pending = 0` | Those files never reach Drive | Medium if someone tidies early | Permanent loss of the off-site copy | open (operational rule) |
 | E4 | `EXPIRES_AT` passes (29 Dec) | Everyone sees "อัลบั้มปิดรับชมแล้ว", including the couple | Certain | Album closed | accepted (needs a redeploy to extend) |
 | E5 | Cron disabled or the Worker removed | Nothing archives, nothing is noticed | Low | Silent gap | open (no alerting) |

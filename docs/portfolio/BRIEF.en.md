@@ -52,7 +52,7 @@ No database by design: the gallery is derived from `R2.list()` and key grouping,
 - `prod_test --skip-upload`: **31/31**
 - Headers/CSP/cache: **12/12** (CSP `base-uri 'none'`, self-hosted fonts, no Google request)
 - Fonts in a real browser: **9/9**, zero CSP violations
-- Local: unit 29/29, security 5/5 suites, UI 22/22, device matrix 11/11, venue 11/11
+- Local: unit 30/30, security 5/5 suites, UI 22/22, device matrix 11/11, venue 11/11
 
 ## What is not proven
 

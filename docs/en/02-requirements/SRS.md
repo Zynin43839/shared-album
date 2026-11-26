@@ -554,7 +554,7 @@ The statements in this section follow [DOCUMENT-PLAN](../../DOCUMENT-PLAN.md) se
 | Dimension | Detail |
 | --- | --- |
 | Input | The cron trigger every 15 minutes, the list of objects with no marker yet, and the Google Drive token |
-| Processing | Runs one archive job at a time, at most 24 files per run, because one file costs 2 subrequests out of a ceiling of 50. Runs are kept from overlapping with the Durable Object `SyncLock` and its TTL, and a marker is written only after a successful upload |
+| Processing | Runs one archive job at a time, at most 24 files per run and never past the plan's subrequest budget, because one file costs 4 subrequests (R2 get, Drive session, Drive PUT, marker): 10 files on Free (ceiling 50) and 24 on Paid. Runs are kept from overlapping with the Durable Object `SyncLock` and its TTL, and a marker is written only after a successful upload |
 | Output | Files in the host's Google Drive folder, a `pending` count that a dry run can check, and the status of the latest run |
 
 **Acceptance criteria**
@@ -797,8 +797,8 @@ The detailed data model is in [DATA-MODEL](../03-modeling/DATA-MODEL.md).
 | --- | --- | --- |
 | Scope | `drive.file`, which is classed as non-sensitive and needs no heavy review | E10 |
 | Frequency | Every 15 minutes through a cron trigger | E18 |
-| Files per run | 24, because one file costs 2 subrequests out of a ceiling of 50 | E17 |
-| Maximum volume per day | 2,304 files (24 times 96 runs) | E17 |
+| Files per run | At most 24, and never past the subrequest budget: 10 on Free (4 subrequests per file out of 50), 24 on Paid | E17 |
+| Maximum volume per day | 960 files on Free or 2,304 on Paid (files per run times 96) | E17 |
 | Overlap protection | Durable Object `SyncLock` with a TTL | E17 |
 | Token lifetime | A refresh token in Testing status expires in 7 days | E10 |
 
@@ -828,7 +828,7 @@ The detailed data model is in [DATA-MODEL](../03-modeling/DATA-MODEL.md).
 | --- | --- | --- | --- | --- |
 | Worker requests | 100,000 | per day | Thumbnails must be batched (NFR-01, NFR-03) | E10 |
 | CPU per invocation | 10 | ms | The limit has to be bytes per response, not files per response (NFR-02) | E10 |
-| Subrequests per invocation | 50 | count | The archive job is capped at 24 files per run (FR-15) | E10 |
+| Subrequests per invocation | 50 | count | The archive job therefore moves 10 files per run on Free (FR-15) | E10 |
 | R2 storage | 10 | GB-month | A 4,000 MB video budget and a full-storage message are required (FR-17) | E10 |
 | R2 egress | 0 | baht | There is no incentive to move media out of R2 | E10 |
 | Request body (free zone) | 100 | MB | A 12 MB photo and an 80 MB video both fit | E10 |

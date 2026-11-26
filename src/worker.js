@@ -53,7 +53,7 @@ export default {
     if (!env.DRIVE_FOLDER_ID || !env.GOOGLE_REFRESH_TOKEN) return;
     ctx.waitUntil(
       withSyncLock(env, () =>
-        syncBatch(env, Math.min(Number(env.SYNC_BATCH) || SYNC_MAX_PER_RUN, SYNC_MAX_PER_RUN))
+        syncBatch(env, syncBatchLimit(env))
       ).catch(() => {})
     );
   },
@@ -527,7 +527,7 @@ async function handleSync(request, env, url) {
 
   const limit = Math.max(
     1,
-    Math.min(SYNC_MAX_PER_RUN, Number(url.searchParams.get('limit')) || SYNC_MAX_PER_RUN)
+    Math.min(syncBatchLimit(env), Number(url.searchParams.get('limit')) || syncBatchLimit(env))
   );
   try {
     if (url.searchParams.get('failed') === '1') {
@@ -1283,10 +1283,29 @@ async function handleList(env, url) {
 // cold-start outlier, and a plain /api/list already costs ~4 ms. 8 keeps the
 // ceiling out of reach while still turning a 15-photo page (15 requests)
 // into 2.
-// One archived object costs 2 fetches and the free plan allows 50 fetches per
-// invocation (measured) plus one token fetch, so 24 is the ceiling per run:
-// what SYNC_BATCH or ?limit says.
+// One archived object costs four subrequests, not two: an R2 get, the Drive
+// resumable session, the Drive PUT, and the `synced/` marker write. R2 list
+// calls for the scan (synced/, failed/, then m/) are extra, and a cold isolate
+// also spends one on the Google token. The free plan allows 50 subrequests per
+// invocation, so the batch is derived from a budget instead of guessed: 24 is
+// only reachable on Workers Paid.
 const SYNC_MAX_PER_RUN = 24;
+const SYNC_OBJECT_COST = 4;
+const SYNC_SCAN_RESERVE = 10;
+
+/**
+ * How many objects one archive run may attempt.
+ *
+ * The free plan is the default because this project runs on it. A paid account
+ * sets `SYNC_SUBREQUEST_BUDGET` (10,000) in the dashboard and gets the full
+ * 24 per run; nothing else changes.
+ */
+export function syncBatchLimit(env) {
+  const budget = Number(env && env.SYNC_SUBREQUEST_BUDGET) || 50;
+  const fromBudget = Math.floor((budget - SYNC_SCAN_RESERVE) / SYNC_OBJECT_COST);
+  const wanted = Number(env && env.SYNC_BATCH) || SYNC_MAX_PER_RUN;
+  return Math.max(1, Math.min(SYNC_MAX_PER_RUN, wanted, fromBudget));
+}
 const BUNDLE_MAX = 8;
 // CPU is spent per byte sent, not per item: ~1 ms per 90 KB measured.
 // These two constants are the guard rail that keeps one invocation inside

@@ -12,7 +12,7 @@ album; the couple can export a ZIP and later push everything to their Google Pho
 | Deployed | **yes** — https://shared-album.rj-wedding.workers.dev (version 92968027, 26 Nov 2026) |
 | Source | https://github.com/Zynin43839/shared-album (public) |
 | Tested on a real phone | **no** — never done; this fork and the work behind it were tested in simulated browser profiles only |
-| Last verified test run | 2026-11-26: unit 29/29, UI 22/22, security 5/5 suites (42 cases), device matrix 11/11, fonts 9/9, text-200 6/6 (local workerd) |
+| Last verified test run | 2026-11-26: unit 30/30, UI 22/22, security 5/5 suites (42 cases), device matrix 11/11, fonts 9/9, text-200 6/6 (local workerd) |
 | BA/SA documentation set | 25 Thai + 25 English + 50 PDFs (rebuilt 2026-11-26), `python scripts/qa_docs.py` PASS |
 | Portfolio package | 2-page briefs TH/EN, 10-slide deck, UAT run book TH/EN (2026-11-26), `python scripts/qa_portfolio.py` PASS |
 | Quality gate | `python scripts/qa_gate.py` → PASS 38/38 (2026-11-26) |

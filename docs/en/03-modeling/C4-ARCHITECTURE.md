@@ -173,7 +173,7 @@ flowchart TD
 | List and grouping | `handleList()`, `groupObjects()` (in `src/lib.js`), `/api/list` | Lists 180 objects with customMetadata then folds variants into one item | 1 list page per request, a single cursor, hides items whose main file is not there yet | E17 |
 | Bundle | `handlePage()`, `/api/page` | Packs up to 8 thumbnails into one `multipart/mixed` response | 200 KB per part, 620 KB per response, keys must pass `KEY_RE` | E17 |
 | Media proxy | `handleMedia()`, `parseRange()`, `/i/<key>` | Streams object bytes and supports Range | 206, 416, 400, 404, `accept-ranges: bytes` | E17, E12 |
-| Sync | `handleSync()`, `scanPending()`, `syncBatch()`, `pushToDrive()`, `/api/sync` | Finds files with no marker yet, uploads them to Drive and writes the marker | 24 files per run, 2 subrequests per file, concurrency 4 | E17 |
+| Sync | `handleSync()`, `scanPending()`, `syncBatch()`, `pushToDrive()`, `/api/sync` | Finds files with no marker yet, uploads them to Drive and writes the marker | At most 24 files per run (10 on Free), 4 subrequests per file, concurrency 4 | E17 |
 | Purge | `handlePurge()`, `/api/purge` | Deletes objects in batches with array delete | POST only, token in the header, 900 keys per call | E17, FR-16 |
 | Limits | `handleLimits()`, `/api/limits` | Measures the account's real subrequest ceiling | Requires a token, destination URL restricted to cloudflare.com | E17, E5 |
 | Guard | `UploadGuard` | Counts rate per IP, daily read budget, adds and checks the video budget | 2,000 per 5 minutes, 40,000 per day, 4,000 MB | E5, E17 |
@@ -189,7 +189,7 @@ flowchart TD
 | Upload limiter | 2,000 per 5 minutes per IP, fail-open | Stops a client that has run away without blocking the whole room behind one IP | E5, E17, E8 |
 | Daily read budget | 40,000 per day, counted only for `/api/list` and `/api/page` | `/i/` is not counted, because a Durable Object call per image would add latency to every byte | E5 |
 | Video budget | 4,000 MB per album, photos are never rejected because of it | Keeps the 10 GB bucket from filling with clips without cutting the guest's core ability | E5, E17 |
-| Archive per run | 24 files, because one file uses 2 subrequests of the 50 ceiling | 24 times 96 runs gives 2,304 files per day | E17 |
+| Archive per run | At most 24 files, further limited by the subrequest budget: 10 on Free | 960 files per day on Free, 2,304 on Paid | E17 |
 | Number of Durable Objects | Two (SyncLock, UploadGuard), SQLite-backed | A new counter can be added without a new binding, by reusing the existing one | E18 |
 | static assets | Not counted as a Worker request, but cannot hold images created after deploy and does not support Range | Used only for the shell and decorative images, guest media must go through R2 | E11 |
 | Platform ceilings | 100,000 requests per day, 10 ms CPU per invocation, R2 10 GB-month, 50 subrequests | Requirements that shape the whole system, not limits that code can remove | E10 |
