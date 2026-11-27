@@ -1,5 +1,10 @@
 # Deploying from Git (Workers Builds)
 
+**Status: connected 27 Nov 2026.** The Worker deploys from `production` with
+`npx wrangler deploy -c wrangler.ci.toml`. First build: version `c0d7a155`. Preview builds are off
+(`wrangler preview` is gone in Wrangler 4, and Version URLs are not issued for Workers with Durable
+Objects). Evidence: `.qa/reports/deploy_20261127.md`.
+
 The Worker can be deployed from a push instead of from a laptop. This document is the runbook; the
 connection itself is a dashboard action, done once.
 

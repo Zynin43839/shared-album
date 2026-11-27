@@ -9,7 +9,7 @@ album; the couple can export a ZIP and later push everything to their Google Pho
 | Status | Value |
 |---|---|
 | Runs locally | yes (`npm run dev`) |
-| Deployed | **yes** — https://shared-album.rj-wedding.workers.dev (version 92968027, 26 Nov 2026) |
+| Deployed | **yes** — https://shared-album.rj-wedding.workers.dev (version c0d7a155, 27 Nov 2026, deployed by Workers Builds on push to `production`) |
 | Source | https://github.com/Zynin43839/shared-album (public) |
 | Tested on a real phone | **no** — never done; this fork and the work behind it were tested in simulated browser profiles only |
 | Last verified test run | 2026-11-26: unit 30/30, UI 22/22, security 5/5 suites (42 cases), device matrix 11/11, fonts 9/9, text-200 6/6 (local workerd) |
