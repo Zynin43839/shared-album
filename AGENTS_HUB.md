@@ -31,6 +31,8 @@ with the Windows locale codec and crashes on Thai log lines.
 |---|---|
 | `src/worker.js` | The only backend. Upload, list, media proxy, auth, expiry |
 | `public/` | Everything the browser downloads (HTML, CSS, JS, favicon) |
+| `public/app.js` | The browser shell: name gate, upload queue, recorder, boot |
+| `public/lib/` | One screen per module: `core.js` (shared state), `album.js`, `card.js`, `photo.js`, `names.js`, `icons.js`, `textsize.js`, `card-data.js`. `sw.js` precaches every one |
 | `public/art/` | Shipped floral artwork (WebP, 56 KB total) |
 | `public/art/cards/` | The six thank-you-card ornaments (SVG) + the couple illustration. Rebuild with `node scripts/build_card_assets.mjs` |
 | `scripts/` | Test suites and one-off tools. Never referenced by the app at runtime |
