@@ -2734,39 +2734,6 @@ function closeLightbox() {
   document.body.style.overflow = '';
 }
 
-/* ───────────────────────────── ZIP export ───────────────────────────── */
-
-/**
- * Walk every album page, so "ดาวน์โหลดทั้งหมด" means the whole album and not
- * only the pages the guest happened to scroll to (the old behaviour silently
- * produced an incomplete archive).
- */
-async function allAlbumItems(onProgress) {
-  const out = [];
-  const seen = new Set();
-  let cursor = null;
-
-  for (let page = 0; page < 400; page++) {
-    const url = '/api/list' + q() + (cursor ? `&cursor=${encodeURIComponent(cursor)}` : '');
-    const r = await fetch(url, { cache: 'no-store' });
-    if (r.status === 410) {
-      setExpired();
-      break;
-    }
-    if (!r.ok) break;
-    const data = await r.json();
-    for (const it of data.items || []) {
-      if (seen.has(it.id)) continue;
-      seen.add(it.id);
-      out.push(it);
-    }
-    if (onProgress) onProgress(out.length);
-    cursor = data.cursor;
-    if (!cursor) break;
-  }
-  return out;
-}
-
 /* ───────────────── thank-you cards (six frames, six blessings) ───────────────── */
 
 const CARD_W = 1240;
