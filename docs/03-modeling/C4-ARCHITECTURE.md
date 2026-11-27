@@ -71,7 +71,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   subgraph BR["เบราว์เซอร์ของแขก"]
-    APP["app.js: name gate, prep, queue, canvas"]
+    APP["app.js + lib/: name gate, queue, album, card, photo prep"]
     SW["service worker: shell cache"]
     IDB[("IndexedDB: คิวอัปโหลด")]
   end
