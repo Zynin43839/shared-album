@@ -12,6 +12,16 @@ import {
 
 const $ = (s) => document.querySelector(s);
 
+// Anything that escapes a handler used to disappear. One stable code per event
+// makes `wrangler tail` and Workers Logs searchable after a guest reports a problem.
+window.addEventListener('error', (e) => {
+  console.error('app_error', e.message, e.filename, e.lineno);
+});
+window.addEventListener('unhandledrejection', (e) => {
+  const r = e.reason;
+  console.error('app_unhandled', (r && (r.message || r.code)) || String(r));
+});
+
 const state = {
   code: '',
   guest: '',
@@ -3334,7 +3344,7 @@ if (document.fonts && document.fonts.addEventListener) {
 // has a partial service-worker implementation, and a broken worker would be
 // worse than no worker.
 if ('serviceWorker' in navigator && !/\bLine\//i.test(navigator.userAgent)) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('sw_register_failed', e && e.name));
 }
 
 /**

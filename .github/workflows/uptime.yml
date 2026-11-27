@@ -1,0 +1,28 @@
+name: uptime
+
+# A failure here is the alert: GitHub notifies the repository owner by default.
+# It needs no secrets, so there is nothing to rotate.
+#
+# Caveat: GitHub pauses scheduled workflows after 60 days without repository
+# activity. A push (which this project makes often) restarts the clock.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Probe the live album
+        run: node scripts/uptime_probe.mjs
+        env:
+          BASE_URL: https://shared-album.rj-wedding.workers.dev
