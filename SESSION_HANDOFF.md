@@ -334,3 +334,76 @@ Open items:
    tests that reference zip.js.
 5. Scratch state from this session (`.wrangler/probe-read-*`, `probe-token-2611`,
    `ui-2611`) can be deleted; no dev server or workerd process was left running.
+
+## Session 2026-11-27: the module split, and the regression a real run caught
+
+### What was done
+
+`public/app.js` was split by screen. Five pull requests, each with its own branch,
+CI run and merge into `production`:
+
+| PR | Moved to | Lines out of app.js |
+|---|---|---|
+| #8 | `lib/core.js` — `state`, `toast`, `saveBlob`, `$`, `q()`, `setExpired()`, `lockActions()` | 90 |
+| #9 | `lib/card.js` — the thank-you card, six ornaments, canvas, download | 505 |
+| #10 | `lib/photo.js` — scaling, EXIF baking, metadata strip, HEIC, poster | 308 |
+| #11 | `lib/album.js` — gallery, tiles, name search, lightbox, framed download; plus `lib/names.js`, `lib/icons.js` | 824 |
+| #12 | docs: C4 (TH/EN) and the folder map point at `public/lib/` | — |
+
+`app.js` went from 3,398 to 1,497 lines. The service worker precache list moved
+from `wedding-shell-v13` to `v18` across those PRs; every new module was added to
+`SHELL_FILES` in the same commit that created it.
+
+### The regression this session introduced, and how it was found
+
+Extracting `lib/card.js` cut a text range from the font listener to the
+`initInAppNotice` block. The `navigator.serviceWorker.register('./sw.js')` call sat
+inside that range and was dropped. Nothing failed: the page renders, the tests pass,
+and the only symptom is that no worker installs, so Cache Storage stays empty and a
+repeat visit costs full requests again.
+
+It was found by driving the deployed app in Chromium and reading
+`navigator.serviceWorker.getRegistration()` — not by the suite, which had no check
+for the worker at all. Live window: versions `9f080942` through `24af83b2`
+(PRs #9–#12). Fixed and deployed as `39608c83` (PR #13).
+
+Three changes in PR #13:
+
+1. the `register('./sw.js')` call is back in `app.js`, with its original comment;
+2. `sw.js` offline navigation now matches the precache with `ignoreSearch` and
+   falls back to `'./'` for navigations. Before this, a navigation carrying
+   `?e=<code>` never matched the `'./'` key, so a guest with no signal got the
+   browser error page instead of the cached album. `SHELL` bumped to `v18`;
+3. `scripts/sw_shell_test.mjs` guards the class: it asserts the page registers a
+   worker on its own, that every boot module is in the precache, that no shell file
+   404s at install, and that an offline reload still renders. It is registered in
+   `.qa/checklist.json`, which is now 40 checks. It was mutation-tested: deleting the
+   register line makes it fail 3 checks and exit 1.
+
+### Evidence (27 Nov 2026)
+
+| Check | Result |
+|---|---|
+| `qa_gate.py` | 40/40, 0 failed, 0 warnings |
+| Local full journey (upload -> API -> album -> search -> lightbox -> framed download -> card 1240x1748 -> SW -> cache -> offline reload) | 18/18 |
+| Deployed host, before PR #13 | 10/13 — no registration, 0 cache entries, offline reload `ERR_INTERNET_DISCONNECTED` |
+| Deployed host, after PR #13 | 13/13 — worker active, 16 shell entries, offline reload renders |
+| `scripts/uptime_probe.mjs` | 7/7 |
+| Production version | `39608c83` |
+
+### Open items
+
+1. The production album (`demo-2027`) holds 0 photos, so the album, search and
+   lightbox paths on the deployed host were only proven against an empty album;
+   the populated run (100 items) was local. Uploading a few photos to the deployed
+   album would close that, and it writes to the live album, so it needs an owner's
+   approval.
+2. The Drive archive is still unconfigured (`DRIVE_FOLDER_ID` empty) and has never
+   run end to end.
+3. UAT with three testers, five handsets and venue wifi is still not started; the
+   UAT kit still says "Not tested".
+4. The old open item about dead `allAlbumItems` is closed: the function was removed
+   in PR #6.
+5. Local dev state now holds the photos the run script uploaded (about 100 items in
+   `.wrangler` state). It is local-only; delete `.wrangler/state` if a clean album
+   is wanted.
