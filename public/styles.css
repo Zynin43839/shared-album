@@ -1035,6 +1035,7 @@ input[type="text"]:focus {
 .pageHead {
   display: flex;
   align-items: flex-start;
+  flex-wrap: wrap; /* at 200% text the count moves to its own line instead of overflowing */
   gap: 10px;
   margin: 0 0 4px;
 }
@@ -1055,8 +1056,10 @@ input[type="text"]:focus {
 }
 
 .pageHead .count {
-  flex: 0 0 auto;
-  white-space: nowrap;
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
   padding-top: 3px;
   font-family: var(--sans);
   font-size: .7rem;
