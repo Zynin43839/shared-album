@@ -188,6 +188,21 @@ bundle endpoint is 2 ms (8 ms p90 vs 10 ms); 24 silent catches; the auth throttl
 An empty `EVENT_CODE` still opens the album, which makes the post-deploy probe (`prod_test.py`) the
 first step after any Git-based deploy.
 
+## Deploy 2026-11-27 (Workers Builds, version c0d7a155)
+
+The Git integration is connected: Cloudflare Workers Builds watches `production` and deploys with
+`npx wrangler deploy -c wrangler.ci.toml`. A merge of `main` into `production` (`b6e1bf2`) produced
+version `c0d7a155-24d2-42ac-b5af-a375782b7f6e`.
+
+The first build was also the test of `keep_vars`: the config has no `[vars]`, yet
+`/api/config?e=demo-2027` still answers 200 and a wrong or missing code answers 403, so the dashboard
+values survived. Live checks: `prod_test` 31/31, read-only security PASS, fonts PASS, unknown path 404
+with the branded page, `X-Robots-Tag: noindex, nofollow` present. Evidence:
+`.qa/reports/deploy_20261127.md`.
+
+Preview builds are off on purpose: `wrangler preview` is not in Wrangler 4, and Cloudflare does not issue
+Version URLs for Workers with Durable Objects.
+
 ## Deploy 2026-11-26 (version 92968027)
 
 `npx wrangler deploy -c wrangler.prod.toml` → version `92968027-ceb9-4af0-9c2e-db0c2f3a3daa`.
