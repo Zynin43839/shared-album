@@ -10,6 +10,10 @@ import {
   stats as queueStats,
 } from '/queue.js';
 import { initTextSize } from '/lib/textsize.js';
+import {
+  CARD_W, CARD_H, CARD_SRC, CARD_ART, CARD_FRAMES, CARD_MESSAGE,
+  CARD_PAPER, CARD_INK, CARD_SOFT,
+} from '/lib/card-data.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -2735,40 +2739,6 @@ function closeLightbox() {
 }
 
 /* ───────────────── thank-you cards (six frames, six blessings) ───────────────── */
-
-const CARD_W = 1240;
-const CARD_H = 1748;
-const CARD_SRC = 'art/cards/';
-
-/** The ornament sits in this band on every design except the tall antique one. */
-const CARD_ART = { y: 250, h: 1180 };
-
-/**
- * Six frames. The ornament is public-domain artwork (Openclipart) recoloured to
- * the card palette; the picture area is measured from the ornament itself,
- * because some enclose a heart or a circle while two have gaps in their strokes.
- */
-const CARD_FRAMES = [
-  { id: 'f1', name: 'กรอบแบบที่ 1', file: 'f-270320.svg', layout: 'block' },
-  { id: 'f2', name: 'กรอบแบบที่ 2', file: 'f-338587.svg', layout: 'full' },
-  { id: 'f3', name: 'กรอบแบบที่ 3', file: 'f-294123.svg', layout: 'block' },
-  { id: 'f4', name: 'กรอบแบบที่ 4', file: 'f-270346.svg', layout: 'block' },
-  { id: 'f5', name: 'กรอบแบบที่ 5', file: 'f-263333.svg', layout: 'block' },
-  { id: 'f6', name: 'กรอบแบบที่ 6', file: 'f-294104.svg', layout: 'block' },
-];
-
-/**
- * The six blessings are written by the couple. A guest picks one; there is no
- * field to type in, because the words on the card belong to the hosts.
- */
-const CARD_MESSAGE = {
-  th: 'ขอบคุณสำหรับทุกช่วงเวลาดี ๆ\nที่เราได้สร้างร่วมกัน',
-  en: 'Thank you for the moments\nwe made together.',
-};
-
-const CARD_PAPER = '#f7f8fa';
-const CARD_INK = '#1f2a33';
-const CARD_SOFT = '#54636f';
 
 const card = { frame: 'f1', lang: 'th', assets: {}, geo: {}, drawn: false };
 
