@@ -102,3 +102,28 @@ export function saveBlob(blob, filename) {
 
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
+
+/** The event code carried on every API call, or '' when the album has no code. */
+export function q() {
+  return state.code ? `?e=${encodeURIComponent(state.code)}` : '';
+}
+
+export function setExpired() {
+  state.expired = true;
+  $('#eventSub').textContent = 'อัลบั้มนี้ปิดรับชมแล้ว';
+  toast('อัลบั้มปิดรับชมแล้ว ขอบคุณที่ร่วมเป็นส่วนหนึ่งในวันสำคัญของเรา', 5000);
+  lockActions();
+}
+
+/**
+ * Freeze the shooting controls when uploading cannot work (expired album, wrong
+ * link). Leaving them tappable is worse than hiding them: the guest picks a
+ * photo, waits, and only then learns it will never be accepted.
+ */
+export function lockActions() {
+  const actions = document.querySelector('.actions');
+  if (actions) actions.classList.add('isLocked');
+  document.querySelectorAll('.btn input').forEach((i) => (i.disabled = true));
+  const rec = document.getElementById('recBtn');
+  if (rec) rec.disabled = true;
+}
