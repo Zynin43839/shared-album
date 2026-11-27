@@ -11,16 +11,37 @@ that without changing the shared skill.
 import os
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = Path(os.environ.get("USERPROFILE", "")) / ".config" / "opencode" / "skills" \
     / "qa-checklist" / "scripts" / "checklist.py"
+LOCAL = os.environ.get("BASE_URL", "http://127.0.0.1:8787").rstrip("/")
+
+
+def server_up() -> bool:
+    """Five of the checks drive a browser against the local Worker.
+
+    Without it they fail with a wall of Playwright timeouts, which reads like a
+    code defect. Say what is actually missing and stop.
+    """
+    try:
+        with urllib.request.urlopen(LOCAL + "/", timeout=5) as res:
+            return res.status < 500
+    except (urllib.error.URLError, OSError, ValueError):
+        return False
 
 
 def main():
     if not RUNNER.exists():
         raise SystemExit(f"checklist runner not found: {RUNNER}")
+    if not server_up():
+        print(f"RESULT: NOT RUN — no server answering at {LOCAL}")
+        print("start one first:  npx wrangler dev --port 8787")
+        print("or point BASE_URL at a host that is up.")
+        return 2
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
