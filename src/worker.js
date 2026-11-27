@@ -69,7 +69,18 @@ async function route(request, env, url, path) {
   if (path === '/api/purge') return handlePurge(request, env);
   if (path === '/api/limits') return handleLimits(request, env, url);
   if (path.startsWith('/i/')) return handleMedia(request, env, path.slice(3));
-  if (env.ASSETS) return env.ASSETS.fetch(request);
+  if (env.ASSETS) {
+    const res = await env.ASSETS.fetch(request);
+    // The assets layer answers an unknown path with an empty 404. A guest who
+    // mistypes a link, or follows one from last year, should see a page with a
+    // way back, not a blank screen. Only navigations get the HTML page; API and
+    // media requests keep their empty 404 (a download must not receive HTML).
+    if (res.status === 404 && (request.headers.get('accept') || '').includes('text/html')) {
+      const page = await env.ASSETS.fetch(new URL('/404.html', request.url));
+      if (page.ok) return new Response(page.body, { status: 404, headers: page.headers });
+    }
+    return res;
+  }
   return new Response('Not found', { status: 404 });
 }
 
@@ -100,6 +111,7 @@ const SECURITY = {
     "frame-ancestors 'none'",
   ].join('; '),
   'x-content-type-options': 'nosniff',
+  'x-robots-tag': 'noindex, nofollow',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'x-frame-options': 'DENY',
   'permissions-policy': 'camera=(self), microphone=(self), geolocation=()',
