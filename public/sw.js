@@ -16,7 +16,7 @@
  * first photo. See SHELL_FILES for why the files are kept.
  */
 
-const SHELL = 'wedding-shell-v17';
+const SHELL = 'wedding-shell-v18';
 const MEDIA = 'wedding-media-v3';
 const SHELL_FILES = [
   './',
@@ -139,7 +139,12 @@ self.addEventListener('fetch', (event) => {
         return res;
       })
       .catch(async () => {
-        const hit = await caches.match(req);
+        // A navigation carries `?e=<code>`, but the shell is precached as `./`.
+        // Matching with the query attached missed every navigation and the guest
+        // on a dead network got the browser's error page instead of the album.
+        const hit =
+          (await caches.match(req, { ignoreSearch: true })) ||
+          (req.mode === 'navigate' ? await caches.match('./') : null);
         return hit || Response.error();
       })
   );
