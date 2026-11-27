@@ -154,7 +154,7 @@ default is the worst kind of bug).
 ### 5.5 Thank-You Card Tokens
 
 The card is drawn with Canvas 2D rather than CSS, so the colours are declared a second time in
-`public/app.js` and must be edited together.
+`public/lib/card-data.js` and must be edited together.
 | Token | Value | Used for |
 | --- | --- | --- |
 | `CARD_PAPER` | `#f7f8fa` | Card ground (light slate) |
