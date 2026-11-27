@@ -9,6 +9,7 @@ import {
   clear as queueClear,
   stats as queueStats,
 } from '/queue.js';
+import { initTextSize } from '/lib/textsize.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -3275,58 +3276,8 @@ function bindCard() {
   $('#cardDownload')?.addEventListener('click', downloadCard);
 }
 bindCard();
-/* ─────────────────────── text size (top-right control) ─────────────────────── */
-
-// rem-based sizes scale from the root, so one number moves the whole page
-const FONT_STEPS = [0.9, 1, 1.12, 1.25];
-let fontStep = 1;
-
-function applyFontStep(save = true) {
-  if (save) {
-    try {
-      localStorage.setItem('font_step', String(fontStep));
-    } catch {
-      /* private mode */
-    }
-  }
-  const scale = FONT_STEPS[fontStep] ?? 1;
-  document.documentElement.style.fontSize = scale === 1 ? '' : `${(16 * scale).toFixed(2)}px`;
-  const down = $('#fontDown');
-  const up = $('#fontUp');
-  if (down) down.disabled = fontStep <= 0;
-  if (up) up.disabled = fontStep >= FONT_STEPS.length - 1;
-}
-
-function bindFontControl() {
-  try {
-    const raw = localStorage.getItem('font_step');
-    // Number(null) is 0, which silently made the smallest step the default
-    const saved = raw === null ? NaN : Number(raw);
-    if (Number.isInteger(saved) && saved >= 0 && saved < FONT_STEPS.length) fontStep = saved;
-  } catch {
-    /* private mode */
-  }
-  applyFontStep(false);
-
-  $('#fontDown')?.addEventListener('click', () => {
-    if (fontStep > 0) {
-      fontStep -= 1;
-      applyFontStep();
-    }
-  });
-  $('#fontUp')?.addEventListener('click', () => {
-    if (fontStep < FONT_STEPS.length - 1) {
-      fontStep += 1;
-      applyFontStep();
-    }
-  });
-  $('#fontReset')?.addEventListener('click', () => {
-    fontStep = 1;
-    applyFontStep();
-  });
-}
-
-bindFontControl();
+/* text size lives in lib/textsize.js; it is initialised below */
+initTextSize();
 
 
 // if a face finishes loading after the first paint, repaint once so the canvas

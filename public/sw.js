@@ -16,13 +16,14 @@
  * first photo. See SHELL_FILES for why the files are kept.
  */
 
-const SHELL = 'wedding-shell-v11';
+const SHELL = 'wedding-shell-v12';
 const MEDIA = 'wedding-media-v3';
 const SHELL_FILES = [
   './',
   './app.js',
   './styles.css',
   './util.js',
+  './lib/textsize.js',
   // './zip.js' and './text.js' stay in public/ but are NOT precached: the app
   // never imports them. zip.js is the tested core of the unfinished ZIP export
   // (FR-12, no button in this build) and text.js duplicates helpers that live in
