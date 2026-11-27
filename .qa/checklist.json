@@ -11,6 +11,7 @@
     { "name": "card", "cmd": "node scripts/card_test.mjs", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
     { "name": "narrow screen", "cmd": "node scripts/narrow_screen_test.mjs", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
     { "name": "device matrix", "cmd": "node scripts/device_matrix.mjs", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
+    { "name": "service worker shell", "cmd": "node scripts/sw_shell_test.mjs", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
     { "name": "document set", "cmd": "python scripts/qa_docs.py", "expect_exit": 0, "expect_stdout": "RESULT: PASS" },
     { "name": "portfolio package", "cmd": "python scripts/qa_portfolio.py", "expect_exit": 0, "expect_stdout": "RESULT: PASS" }
   ],

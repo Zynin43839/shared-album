@@ -1455,6 +1455,14 @@ initCard();
 /* text size lives in lib/textsize.js; it is initialised below */
 initTextSize();
 
+// Cache Storage survives the browser evicting its HTTP cache, which is what
+// makes a second visit free on iOS. Skipped inside LINE's in-app browser: it
+// has a partial service-worker implementation, and a broken worker would be
+// worse than no worker.
+if ('serviceWorker' in navigator && !/\bLine\//i.test(navigator.userAgent)) {
+  navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('sw_register_failed', e && e.name));
+}
+
 /**
  * Tell a guest who opened the link inside LINE or Messenger, before they tap the
  * camera. Those WebViews have no service worker and often no share sheet, so the
