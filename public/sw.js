@@ -44,7 +44,7 @@ self.addEventListener('install', (event) => {
     caches
       .open(SHELL)
       .then((cache) => cache.addAll(SHELL_FILES))
-      .catch(() => {})
+      .catch((e) => console.warn('sw_install_failed', (e && e.name) || String(e)))
       .then(() => self.skipWaiting())
   );
 });
@@ -90,7 +90,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res.ok) caches.open(MEDIA).then((c) => c.put(req, res.clone())).catch(() => {});
+          if (res.ok) caches.open(MEDIA).then((c) => c.put(req, res.clone())).catch((e) => console.warn('sw_cache_put_failed', req.url.slice(0, 40), (e && e.name) || ''));
           return res;
         })
         .catch(async () => {

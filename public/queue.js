@@ -62,23 +62,30 @@ function openDb() {
 }
 
 function tx(mode, fn) {
-  return openDb().then(
-    (db) =>
-      new Promise((resolve, reject) => {
-        const t = db.transaction(STORE, mode);
-        const store = t.objectStore(STORE);
-        let result;
-        try {
-          result = fn(store);
-        } catch (e) {
-          reject(e);
-          return;
-        }
-        t.oncomplete = () => resolve(result && result.__value !== undefined ? result.__value : result);
-        t.onerror = () => reject(t.error || new Error('idb_tx_failed'));
-        t.onabort = () => reject(t.error || new Error('idb_aborted'));
-      })
-  );
+  return openDb()
+    .then(
+      (db) =>
+        new Promise((resolve, reject) => {
+          const t = db.transaction(STORE, mode);
+          const store = t.objectStore(STORE);
+          let result;
+          try {
+            result = fn(store);
+          } catch (e) {
+            reject(e);
+            return;
+          }
+          t.oncomplete = () => resolve(result && result.__value !== undefined ? result.__value : result);
+          t.onerror = () => reject(t.error || new Error('idb_tx_failed'));
+          t.onabort = () => reject(t.error || new Error('idb_aborted'));
+        })
+    )
+    .catch((e) => {
+      // A failed queue write is a photo the guest may lose. The UI stays quiet,
+      // but the log gets one stable code so a support report can be traced.
+      console.warn(`queue_${mode}_failed`, (e && (e.name || e.message)) || String(e));
+      throw e;
+    });
 }
 
 /** @returns {Promise<number>} bytes still available before the guard trips */
