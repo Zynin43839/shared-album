@@ -254,6 +254,7 @@ async function loadConfig() {
       return;
     }
     state.cfg = await r.json();
+    if (state.cfg.theme) document.documentElement.dataset.theme = state.cfg.theme;
     $('#eventTitle').textContent = state.cfg.title;
     if (state.cfg.names) $('#eventNames').textContent = state.cfg.names;
 

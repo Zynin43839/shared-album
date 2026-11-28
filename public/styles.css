@@ -1824,3 +1824,60 @@ input[type="text"]:focus {
   border-color: var(--gold); background: #fffdf8;
   box-shadow: 0 0 0 2px rgba(192,160,98,.30);
 }
+
+/* ============================================================
+   Theme: blossom (pink, yellow, green) - the public demo build only
+   Set THEME=blossom on that deployment; the shipped palette is untouched.
+   ============================================================ */
+
+[data-theme="blossom"] {
+  --paper: #fff8f3;
+  --paper-hi: #ffffff;
+  --paper-deep: #fdeee6;
+  --wash: #ffe1e8;
+  --wash-deep: #ffcfd9;
+  --ink: #22302a;
+  --ink-soft: #4b5f55;
+  --green: #2f6b4f;
+  --seal: #d2507d;
+  --seal-ink: #ad3a63;
+  --gold: #c9930f;
+  --rule: #f1ded5;
+}
+
+[data-theme="blossom"] html,
+html[data-theme="blossom"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(47, 107, 79, .05) 0 1px, transparent 1px 26px),
+    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
+    var(--paper);
+}
+
+[data-theme="blossom"] .coverWash {
+  background:
+    linear-gradient(180deg, rgba(255, 214, 102, .5) 0%, rgba(255, 182, 206, .62) 100%),
+    url("/art/wash.webp") center / cover no-repeat;
+  opacity: .82;
+}
+
+[data-theme="blossom"] .coverThanks,
+[data-theme="blossom"] .date {
+  color: var(--ink-soft);
+}
+
+[data-theme="blossom"] .tab.active::after {
+  background: linear-gradient(90deg, var(--seal), var(--gold), var(--green));
+}
+
+[data-theme="blossom"] .btn.primary:active {
+  background: #8f2f52;
+  border-color: #8f2f52;
+}
+
+[data-theme="blossom"] .divider,
+[data-theme="blossom"] .hair {
+  opacity: .9;
+}
+
+/* end blossom */
+

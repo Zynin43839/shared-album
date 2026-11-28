@@ -1,0 +1,62 @@
+# Public demo deployment: the same app, a separate bucket, a different palette.
+#
+# The portfolio links this one and never the event build. Nothing here is real
+# guest data, the code is published on purpose, and the archive cron is off
+# because a demo has nothing to archive.
+#
+#   npx wrangler deploy -c wrangler.demo.toml
+name = "shared-album-demo"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "shared-album-demo-media"
+
+[[durable_objects.bindings]]
+name = "SYNC_LOCK"
+class_name = "SyncLock"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SyncLock"]
+
+[[durable_objects.bindings]]
+name = "UPLOAD_GUARD"
+class_name = "UploadGuard"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["UploadGuard"]
+
+[vars]
+EVENT_NAMES = "Demo Couple"
+EVENT_TITLE  = "The Shared Album"
+EVENT_DATE   = "2027-02-14"
+# published on the portfolio page: this code opens the demo album only
+EVENT_CODE   = "demo-2027"
+EXPIRES_AT   = "2030-12-31T23:59:59+07:00"
+UPLOAD_UNTIL = "2030-12-31T23:59:59+07:00"
+MAX_PHOTO_MB = "12"
+MAX_VIDEO_MB = "80"
+MAX_PIXELS   = "50000000"
+GUEST_MAX    = "300"
+AUTH_FAIL_MAX = "30"
+AUTH_FAIL_WINDOW_S = "300"
+AUTH_BLOCK_S = "300"
+PUBLIC_MEDIA_BASE = ""
+THEME = "blossom"
+
+# no archive, no cron: a demo has nothing to send to Drive
+SYNC_MIN_BATCH = "1"
+SYNC_ON_FAIL = "requeue"
+SYNC_CONCURRENCY = "4"
+SYNC_SUBREQUEST_BUDGET = "50"
+DRIVE_FOLDER_ID = ""
+
+[observability]
+enabled = true
