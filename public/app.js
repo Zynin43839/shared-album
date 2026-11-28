@@ -15,7 +15,7 @@ import { prepPhoto, prepVideo, loadBitmap, convertHeic } from '/lib/photo.js';
 import { normName, nameParts, firstNameOf, nameIssue, uniqueLabel } from '/lib/names.js';
 import { ICON } from '/lib/icons.js';
 import {
-  applySearch, closeLightbox, downloadFramed, loadMore, openLightbox,
+  applySearch, closeLightbox, downloadFramed, downloadStrip, loadMore, openLightbox,
   rerenderAlbum, resetAlbum, showMore,
 } from '/lib/album.js';
 import { $, state, toast, saveBlob, q, setExpired, lockActions } from '/lib/core.js';
@@ -211,7 +211,9 @@ async function boot() {
   // a guest who refreshed on the album should land back on the album, not on the
   // camera. The tab is restored without rewriting the stored value.
   try {
-    const last = localStorage.getItem('last_tab');
+    // a refresh keeps the tab, but a fresh visit starts at the camera: the link
+    // in an invitation promises the camera, not wherever this device ended last
+    const last = sessionStorage.getItem('last_tab');
     if (last === 'album' || last === 'card') switchTab(last, false);
   } catch {
     /* private mode */
@@ -254,7 +256,17 @@ async function loadConfig() {
       return;
     }
     state.cfg = await r.json();
-    if (state.cfg.theme) document.documentElement.dataset.theme = state.cfg.theme;
+    // the album belongs to the hosts: its palette is the event's, never a
+    // guest's pick from the booth page
+    const theme = state.cfg.theme;
+    if (theme) {
+      document.documentElement.dataset.theme = theme;
+      // a themed build ships its own marks so no shared artwork leaks through
+      const mark = document.querySelector('.emblem');
+      const rule = document.querySelector('.divider');
+      if (mark) mark.src = '/art/demo/mark.png';
+      if (rule) rule.src = '/art/demo/divider.png';
+    }
     $('#eventTitle').textContent = state.cfg.title;
     if (state.cfg.names) $('#eventNames').textContent = state.cfg.names;
 
@@ -411,6 +423,7 @@ function bindUi() {
   });
   $('#lbClose').addEventListener('click', closeLightbox);
   $('#lbDownload').addEventListener('click', downloadFramed);
+  $('#lbStrip')?.addEventListener('click', downloadStrip);
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();
@@ -420,7 +433,7 @@ function bindUi() {
 function switchTab(name, remember = true) {
   if (remember) {
     try {
-      localStorage.setItem('last_tab', name);
+      sessionStorage.setItem('last_tab', name);
     } catch {
       /* private mode */
     }

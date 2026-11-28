@@ -42,3 +42,7 @@ desktop.ini
 # local browser-tool scratch
 .playwright-mcp/
 
+
+# vercel CLI linkage
+.vercel/
+

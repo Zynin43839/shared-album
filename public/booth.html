@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th" data-booth="origami" data-film="none">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตู้ถ่ายภาพงานแต่ง · The Shared Album</title>
+<meta name="description" content="ตู้ถ่ายภาพจำลองสำหรับงานแต่ง: เลือกธีม เลือกฟิล์ม กดปุ่มเดียวได้สตริป 4 ช็อต แล้วเก็บเข้าอัลบั้มของงาน">
+<link rel="stylesheet" href="/assets/booth.css">
+<link rel="icon" href="/art/demo/mark.png">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/?e=demo-2027">
+    <img src="/art/demo/mark.png" alt="" width="36" height="36">
+    <span>The Shared Album</span>
+  </a>
+  <nav class="topnav" aria-label="เมนู">
+    <a href="#themes">ธีม</a>
+    <a href="#films">ฟิล์ม</a>
+    <a href="#how">วิธีใช้</a>
+  </nav>
+  <a class="pill" href="/?e=demo-2027">เข้าอัลบั้ม</a>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="intro">
+      <p class="kicker">ตู้ถ่ายภาพ · ธีมและฟิล์ม</p>
+      <h1>กดปุ่มเดียว<br>ได้สตริปทั้งงาน</h1>
+      <p class="lede">ตู้ถ่ายภาพจำลองสำหรับงานแต่ง เลือกธีมและฟิล์มก่อนเปิดงาน แขกกดปุ่มเดียวได้ภาพ 4 ช็อต ภาพทั้งหมดรวมเข้าอัลบั้มของเจ้าภาพ</p>
+      <ul class="facts">
+        <li><b>4</b> ธีม</li>
+        <li><b>5</b> ฟิล์ม</li>
+        <li><b>4</b> ช็อตต่อสตริป</li>
+      </ul>
+    </div>
+
+    <!-- ── the booth ─────────────────────────────────────── -->
+    <div class="booth" id="booth">
+      <div class="curtain left" aria-hidden="true"></div>
+      <div class="curtain right" aria-hidden="true"></div>
+
+      <div class="booth-inner">
+        <div class="plate">
+          <span class="plate-text">PHOTOBOOTH</span>
+          <span class="led" id="led" aria-hidden="true"></span>
+        </div>
+
+        <div class="rig">
+          <div class="lens" aria-hidden="true">
+            <span class="lens-ring"></span>
+            <span class="lens-glass"></span>
+            <span class="lens-glint"></span>
+          </div>
+          <div class="flash" id="flash" aria-hidden="true"></div>
+          <button class="shutter" id="shutter" type="button">
+            <span class="shutter-label">กดถ่าย</span>
+            <span class="shutter-sub">4 ช็อต</span>
+          </button>
+        </div>
+
+        <div class="slot">
+          <div class="strip-wrap">
+            <article class="strip" id="strip" aria-live="polite">
+              <header class="strip-head">
+                <span id="stripNames">Demo Couple</span>
+                <span id="stripDate">14.02.2570</span>
+              </header>
+              <div class="strip-frames" id="frames">
+                <figure data-shot="1"><img alt="" width="300" height="300"></figure>
+                <figure data-shot="2"><img alt="" width="300" height="300"></figure>
+                <figure data-shot="3"><img alt="" width="300" height="300"></figure>
+                <figure data-shot="4"><img alt="" width="300" height="300"></figure>
+              </div>
+              <footer class="strip-foot">
+                <span id="stripTheme">ORIGAMI</span>
+                <span id="stripFilm">NONE</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+
+        <p class="hint" id="hint">กดปุ่มเพื่อเริ่มนับถอยหลัง</p>
+
+        <div class="after" id="after" hidden>
+          <button class="pill solid" id="download" type="button">ดาวน์โหลดสตริป</button>
+          <a class="pill" href="/?e=demo-2027">เข้าอัลบั้ม</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="themes">
+    <h2>ธีมของตู้</h2>
+    <p class="sub">ธีมเปลี่ยนผ้าม่าน สีขอบสตริป และสีตัวอักษร — ภาพที่แขกถ่ายยังเป็นภาพเดียวกัน</p>
+    <div class="chips" role="radiogroup" aria-label="ธีม">
+      <button type="button" class="chip" role="radio" aria-checked="true" data-theme-set="origami">Origami<span>กระดาษพับ ชมพู–เหลือง–เขียว</span></button>
+      <button type="button" class="chip" role="radio" aria-checked="false" data-theme-set="pastel">Pastel<span>พาสเทล ฟ้า–ลาเวนเดอร์</span></button>
+      <button type="button" class="chip" role="radio" aria-checked="false" data-theme-set="midnight">Midnight<span>กำมะหยี่หมึก–ทอง</span></button>
+      <button type="button" class="chip" role="radio" aria-checked="false" data-theme-set="mono">Mono<span>ขาวดำ กระดาษหนังสือพิมพ์</span></button>
+    </div>
+  </section>
+
+  <section class="block" id="films">
+    <h2>ม้วนฟิล์ม</h2>
+    <p class="sub">เลือกฟิล์มแล้วกดถ่ายอีกครั้ง สตริปจะได้โทนตามฟิล์ม และดาวน์โหลดออกมาเป็นไฟล์เดียว</p>
+    <div class="rolls" role="radiogroup" aria-label="ฟิล์ม">
+      <button type="button" class="roll" role="radio" aria-checked="true" data-film-set="none"><span class="can"></span><b>NONE</b><em>สีจริง</em></button>
+      <button type="button" class="roll" role="radio" aria-checked="false" data-film-set="warm"><span class="can warm"></span><b>WARM</b><em>อุ่น</em></button>
+      <button type="button" class="roll" role="radio" aria-checked="false" data-film-set="cool"><span class="can cool"></span><b>COOL</b><em>เย็น</em></button>
+      <button type="button" class="roll" role="radio" aria-checked="false" data-film-set="film"><span class="can film"></span><b>FILM</b><em>เม็ดฟิล์ม</em></button>
+      <button type="button" class="roll" role="radio" aria-checked="false" data-film-set="bw"><span class="can bw"></span><b>BW</b><em>ขาวดำ</em></button>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <h2>ใช้งานยังไง</h2>
+    <ol class="steps">
+      <li><b>เจ้าภาพตั้งธีมและฟิล์ม</b><span>ตั้งครั้งเดียวก่อนเปิดงาน หรือปล่อยให้แขกเลือกเอง</span></li>
+      <li><b>แขกกดปุ่มเดียว</b><span>นับถอยหลัง 3 วินาที แฟลชหนึ่งครั้ง ได้ภาพ 4 ช็อตในสตริปเดียว</span></li>
+      <li><b>ภาพรวมที่อัลบั้ม</b><span>ทุกสตริปเข้าอัลบั้มเดียวกัน ค้นด้วยชื่อแขก และดาวน์โหลดได้ทั้งงาน</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <span>ตู้ถ่ายภาพจำลอง · The Shared Album</span>
+  <a href="/?e=demo-2027">เข้าอัลบั้ม</a>
+</footer>
+
+<script src="/assets/booth.js" defer></script>
+</body>
+</html>
