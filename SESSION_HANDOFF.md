@@ -393,11 +393,13 @@ Three changes in PR #13:
 
 ### Open items
 
-1. The production album (`demo-2027`) holds 0 photos, so the album, search and
-   lightbox paths on the deployed host were only proven against an empty album;
-   the populated run (100 items) was local. Uploading a few photos to the deployed
-   album would close that, and it writes to the live album, so it needs an owner's
-   approval.
+1. Closed on 28 Nov, with the owner's approval: two test photos (`testsrc` and
+   `smptebars` patterns, 1200x800) were uploaded to the deployed album through the guest
+   UI under the name `ทดสอบระบบ (ลบได้)`. The deployed pass then read 14/14 with real
+   content: 2 tiles, lightbox opened, download 13,365 bytes, card 1240x1748, worker
+   active, 18 cache entries, offline reload renders. Those two items are still in the
+   live album; remove them from R2 (`m/8204154174308-*`, `m/8204154174318-*`) when the
+   demo should be empty again.
 2. The Drive archive is still unconfigured (`DRIVE_FOLDER_ID` empty) and has never
    run end to end.
 3. UAT with three testers, five handsets and venue wifi is still not started; the
