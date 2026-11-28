@@ -1074,6 +1074,10 @@ async function handleConfig(env, url) {
       maxVideoMb: Math.round(mb(env.MAX_VIDEO_MB, 80) / 1048576),
       // iPhone .mov clips are HEVC, which Chromium cannot decode; off by default
       allowMov: String(env.ALLOW_MOV || '') === '1',
+      // '' keeps the shipped palette; a demo deployment can ask for another theme
+      theme: env.THEME || '',
+      // one strip theme per event: booth | polaroid | negative | news | khanmak | neon
+      stripTheme: env.STRIP_THEME || ''
     },
     200,
     // only changes on deploy, so one request per device per 10 minutes is enough

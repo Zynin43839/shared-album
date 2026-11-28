@@ -7,6 +7,7 @@
  * list, not two copies of it.
  */
 import { $, state, toast, saveBlob, q, setExpired } from '/lib/core.js';
+import { drawStrip } from '/lib/strip.js';
 import { ICON } from '/lib/icons.js';
 import { normName } from '/lib/names.js';
 import { shortDate, hashOf, safeName, keyFromUrl } from '/util.js';
@@ -497,7 +498,7 @@ export function openLightbox(item) {
   state.lbImage = null;
   renderLbFrames();
   $('#lbNote').hidden = true;
-  $('#lbDownload').textContent = item.type === 'video' ? 'ดาวน์โหลดวิดีโอ' : 'ดาวน์โหลดภาพนี้';
+  $('#lbDownload').textContent = item.type === 'video' ? 'วิดีโอ' : 'ภาพเดี่ยว';
   $('#lbFrames').hidden = item.type === 'video';
 
   $('#lightbox').hidden = false;
@@ -583,13 +584,13 @@ export async function previewFrame() {
     img.src = item.url;
     img.classList.remove('framed');
     $('#lbNote').hidden = true;
-    $('#lbDownload').textContent = 'ดาวน์โหลดภาพนี้';
+    $('#lbDownload').textContent = 'ภาพเดี่ยว';
     return;
   }
 
   $('#lbNote').hidden = false;
   $('#lbNote').textContent = 'กำลังใส่กรอบ…';
-  $('#lbDownload').textContent = 'ดาวน์โหลดภาพนี้';
+  $('#lbDownload').textContent = 'ภาพเดี่ยว';
 
   try {
     // 1200 px is four times cheaper to encode than 1600 and still twice the
@@ -815,4 +816,63 @@ export function closeLightbox() {
   state.lbItem = null;
   $('#lightbox').hidden = true;
   document.body.style.overflow = '';
+}
+
+
+/**
+ * The strip the guest takes home.
+ *
+ * The four frames are that guest's own photos — the name they typed is the key
+ * the album already groups by — and the frame style is the event's single strip
+ * theme, so every guest at the wedding leaves with the same design.
+ */
+export async function downloadStrip() {
+  const item = state.lbItem;
+  if (!item) return;
+
+  const key = normName(item.guest);
+  const shots = state.items
+    .filter((it) => it.type === 'photo' && normName(it.guest) === key)
+    .slice(0, 4);
+
+  if (!shots.length) {
+    toast('ยังไม่มีภาพของแขกคนนี้');
+    return;
+  }
+
+  const imgs = [];
+  for (const shot of shots) {
+    const img = await loadImage(shot.thumb || shot.url).catch(() => null);
+    if (img) imgs.push(img);
+  }
+  if (!imgs.length) {
+    toast('โหลดภาพไม่สำเร็จ ลองอีกครั้ง');
+    return;
+  }
+
+  const W = 600;
+  const H = 1800;
+  const cv = document.createElement('canvas');
+  cv.width = W;
+  cv.height = H;
+  drawStrip(
+    cv.getContext('2d'),
+    state.cfg.stripTheme || 'booth',
+    imgs,
+    {
+      names: state.cfg.names,
+      date: state.cfg.date ? shortDate(state.cfg.date) : '',
+      guest: item.guest,
+    },
+    W,
+    H
+  );
+
+  const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+  if (!blob) {
+    toast('สร้างสตริปไม่สำเร็จ');
+    return;
+  }
+  saveBlob(blob, `strip-${safeName(item.guest) || 'guest'}.png`);
+  toast(shots.length < 4 ? `ดาวน์โหลดสตริปแล้ว (${shots.length} ภาพ)` : 'ดาวน์โหลดสตริปแล้ว');
 }

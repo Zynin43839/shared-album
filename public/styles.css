@@ -48,6 +48,10 @@ html {
 
 body {
   margin: 0;
+  /* At 1280 a rotated tile in the album grid pushed the document 8px wider than
+     the viewport and produced a horizontal scrollbar. Clipping on the body keeps
+     the sticky tab bar working, which clipping on <html> would not. */
+  overflow-x: clip;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
@@ -471,7 +475,7 @@ input[type="text"]:focus {
   padding: 11px 12px;
   border: 1px solid rgba(192, 160, 98, .45);
   border-radius: var(--r-sm);
-  background: #fffdf8;
+  background: var(--paper-hi);
 }
 .dupe p { margin: 0 0 8px; font-size: .78rem; line-height: 1.6; color: var(--ink); }
 .dupe .btn { width: 100%; }
@@ -1411,7 +1415,7 @@ input[type="text"]:focus {
   border: 1px solid rgba(192, 160, 98, .55);
   border-left-width: 4px;
   border-radius: var(--r-sm);
-  background: #fffdf8;
+  background: var(--paper-hi);
 }
 .albumNoteIcon { color: var(--gold); font-size: .95rem; line-height: 1.5; }
 .albumNote p { margin: 0; font-size: .8rem; line-height: 1.7; color: var(--ink); }
@@ -1442,7 +1446,7 @@ input[type="text"]:focus {
   padding: 9px 11px;
   border: 1px solid var(--rule);
   border-radius: var(--r-sm);
-  background: #fffdf8;
+  background: var(--paper-hi);
 }
 .barSearch { margin-top: 8px; display: flex; gap: 8px; align-items: center; }
 
@@ -1471,7 +1475,7 @@ input[type="text"]:focus {
   padding: 10px 12px;
   border: 1px solid rgba(192, 160, 98, .45);
   border-radius: var(--r-sm);
-  background: #fffdf8;
+  background: var(--paper-hi);
 }
 .howtoNameLabel { font-size: .82rem; font-weight: 600; color: var(--ink); }
 .howtoNameHint { font-size: .74rem; line-height: 1.6; color: var(--ink-soft); }
@@ -1806,7 +1810,7 @@ input[type="text"]:focus {
 .cardTpl:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(63,82,51,.12); }
 .cardTpl[aria-checked="true"] {
   border-color: var(--gold); box-shadow: 0 0 0 2px rgba(192,160,98,.35);
-  background: #fffdf8;
+  background: var(--paper-hi);
 }
 .btn.sm[aria-pressed="true"] {
   border-color: var(--gold); background: #fffdf8;
@@ -1824,3 +1828,79 @@ input[type="text"]:focus {
   border-color: var(--gold); background: #fffdf8;
   box-shadow: 0 0 0 2px rgba(192,160,98,.30);
 }
+
+/* ============================================================
+   Theme: blossom (pink, yellow, green) - the public demo build only
+   Set THEME=blossom on that deployment; the shipped palette is untouched.
+   ============================================================ */
+
+[data-theme="blossom"] {
+  --paper: #fff8f3;
+  --paper-hi: #ffffff;
+  --paper-deep: #fdeee6;
+  --wash: #ffe1e8;
+  --wash-deep: #ffcfd9;
+  --ink: #22302a;
+  --ink-soft: #4b5f55;
+  --green: #2f6b4f;
+  --seal: #d2507d;
+  --seal-ink: #ad3a63;
+  --gold: #c9930f;
+  --rule: #f1ded5;
+}
+
+[data-theme="blossom"] html,
+html[data-theme="blossom"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(47, 107, 79, .05) 0 1px, transparent 1px 26px),
+    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
+    var(--paper);
+}
+
+[data-theme] .coverWash {
+  /* the demo's own origami paper field; nothing shared with an event build */
+  background:
+    linear-gradient(180deg, rgba(255, 248, 243, .18) 0%, rgba(255, 248, 243, .55) 72%, rgba(255, 248, 243, .85) 100%),
+    url("/art/demo/wash.webp") center top / cover no-repeat;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+[data-theme="blossom"] .coverThanks,
+[data-theme="blossom"] .date {
+  color: var(--ink-soft);
+}
+
+[data-theme="blossom"] .tab.active::after {
+  background: linear-gradient(90deg, var(--seal), var(--gold), var(--green));
+}
+
+[data-theme="blossom"] .btn.primary:active {
+  background: #8f2f52;
+  border-color: #8f2f52;
+}
+
+[data-theme="blossom"] .divider,
+[data-theme="blossom"] .hair {
+  opacity: .9;
+}
+
+/* end blossom */
+
+
+/* demo build: no shared floral art */
+[data-theme] .sprig {
+  display: none;
+}
+
+[data-theme="blossom"] .emblem {
+  width: 132px;
+  height: 132px;
+}
+
+[data-theme="blossom"] .divider {
+  width: 420px;
+  height: auto;
+}
+
+

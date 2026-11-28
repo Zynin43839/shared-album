@@ -210,6 +210,38 @@ function splitLines(ctx, text, maxWidth) {
  * Paint one card in the 1240×1748 space. The caller scales, so the thumbnail,
  * the preview and the downloaded PNG all come from this one function.
  */
+/** True when the deployment asked for the demo palette (see THEME in config). */
+function isDemoTheme() {
+  return document.documentElement.dataset.theme === 'blossom';
+}
+
+/**
+ * The demo card carries no ornament file: its frame is drawn from the palette,
+ * so the demo shares no artwork with an event build.
+ */
+function drawDemoFrame(ctx, y, h) {
+  const W = CARD_W;
+  const pad = 26;
+  ctx.save();
+  ctx.strokeStyle = '#d2507d';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.roundRect(pad, y + pad, W - pad * 2, h - pad * 2, 34);
+  ctx.stroke();
+  ctx.strokeStyle = '#2f6b4f';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.roundRect(pad + 22, y + pad + 22, W - (pad + 22) * 2, h - (pad + 22) * 2, 22);
+  ctx.stroke();
+  ctx.fillStyle = '#c9930f';
+  for (const cx of [W / 2 - 34, W / 2, W / 2 + 34]) {
+    ctx.beginPath();
+    ctx.arc(cx, y + pad + 10, 7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 function paintCard(ctx, tpl, opts = {}) {
   const W = CARD_W;
   const H = CARD_H;
@@ -224,6 +256,7 @@ function paintCard(ctx, tpl, opts = {}) {
   const msg = opts.msg || (card.lang === 'en' ? blessing.en : blessing.th);
   const who = opts.who !== undefined ? opts.who : ($('#cardName')?.value || '').trim();
   const mockup = opts.mockup === true;
+  const procedural = isDemoTheme();
 
   const MSG_FAMILY = '"IBM Plex Sans Thai", "Noto Sans Thai", sans-serif';
   const MSG_BOX = W - 300;
@@ -265,6 +298,10 @@ function paintCard(ctx, tpl, opts = {}) {
       ctx.fillRect(bx - 14, by - 14, bw + 28, bh + 28);
       ctx.restore();
       drawPhoto(ctx, img, bx, by, bw, bh, 0.12);
+    } else if (procedural) {
+      const bw = W - 320;
+      const bh = 980;
+      drawPhoto(ctx, img, (W - bw) / 2, artY + 70, bw, bh, 0.12);
     } else if (opts.geo) {
       const area = opts.geo.hole ? opts.geo.hole.bbox : opts.geo.plate;
       if (area) {
@@ -295,7 +332,8 @@ function paintCard(ctx, tpl, opts = {}) {
   }
 
   // ── the ornament always sits on top, so it can overlap the picture ──
-  if (frame) ctx.drawImage(frame, 0, artY, W, artH);
+  if (frame && !procedural) ctx.drawImage(frame, 0, artY, W, artH);
+  if (procedural) drawDemoFrame(ctx, artY, artH);
 
   // ── the couple's names + the event date ──
   const thai = /[\u0E00-\u0E7F]/.test(names);
@@ -366,9 +404,14 @@ async function drawCard() {
   const S = 900;
   await ensureCardFonts();
   try {
-    const [frame, couple] = await Promise.all([cardAsset(tpl.file), cardAsset('couple-2.webp')]);
-    if (!card.geo[`${tpl.id}@${S}`]) card.geo[`${tpl.id}@${S}`] = measureFrame(frame, S);
-    paintCard(ctx, tpl, { frame, geo: card.geo[`${tpl.id}@${S}`], S, img: couple });
+    const img = await cardAsset(isDemoTheme() ? 'demo-photo.jpg' : 'couple-2.webp');
+    if (isDemoTheme()) {
+      paintCard(ctx, tpl, { S, img });
+    } else {
+      const frame = await cardAsset(tpl.file);
+      if (!card.geo[`${tpl.id}@${S}`]) card.geo[`${tpl.id}@${S}`] = measureFrame(frame, S);
+      paintCard(ctx, tpl, { frame, geo: card.geo[`${tpl.id}@${S}`], S, img });
+    }
   } catch {
     paintCard(ctx, tpl, {});
   }
@@ -381,11 +424,12 @@ async function paintMockup(canvas, tpl) {
   if (!ctx) return;
   const S = 300;
   try {
-    const [frame, couple] = await Promise.all([cardAsset(tpl.file), cardAsset('couple-2.webp')]);
-    if (!card.geo[`${tpl.id}@${S}`]) card.geo[`${tpl.id}@${S}`] = measureFrame(frame, S);
+    const img = await cardAsset(isDemoTheme() ? 'demo-photo.jpg' : 'couple-2.webp');
+    const frame = isDemoTheme() ? null : await cardAsset(tpl.file);
+    if (frame && !card.geo[`${tpl.id}@${S}`]) card.geo[`${tpl.id}@${S}`] = measureFrame(frame, S);
     ctx.save();
     ctx.scale(canvas.width / CARD_W, canvas.height / CARD_H);
-    paintCard(ctx, tpl, { frame, geo: card.geo[`${tpl.id}@${S}`], S, img: couple, mockup: true });
+    paintCard(ctx, tpl, { frame, geo: frame ? card.geo[`${tpl.id}@${S}`] : null, S, img, mockup: true });
     ctx.restore();
   } catch {
     ctx.save();
@@ -400,7 +444,8 @@ async function renderCardFrames() {
   if (!box) return;
   box.dataset.ready = '0';
   box.innerHTML = '';
-  for (const tpl of CARD_FRAMES) {
+  const templates = isDemoTheme() ? [CARD_FRAMES[0]] : CARD_FRAMES;
+  for (const tpl of templates) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cardTpl';
