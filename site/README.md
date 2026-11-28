@@ -27,12 +27,17 @@ framework, no dependency to upgrade.
 
 ## Deploy
 
-The site is its own Vercel project with the repository root set to `site/`.
+The site is its own Vercel project (`oranut-keepsake`) with the repository root set to
+`site/` and the output directory left to auto-detect, so a push to `main` deploys it.
 
 ```powershell
-cd site
-npx vercel --prod
+git push origin main        # what normally deploys it
+cd site && npx vercel --prod   # manual deploy, same project
 ```
+
+**Never link the production event album** (`shared-album.rj-wedding.workers.dev`) or any
+event code from this site: the album belongs to the people in it. A demo deployment, if it
+ever exists, is a separate URL and the owner approves it first.
 
 ## Updating a number
 
