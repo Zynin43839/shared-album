@@ -34,6 +34,11 @@ with the Windows locale codec and crashes on Thai log lines.
 | `public/app.js` | The browser shell: name gate, upload queue, recorder, boot |
 | `public/lib/` | One screen per module: `core.js` (shared state), `album.js`, `card.js`, `photo.js`, `names.js`, `icons.js`, `textsize.js`, `card-data.js`. `sw.js` precaches every one |
 | `site/` | The case-study site (`oranut-keepsake`): static TH + EN pages, its own Vercel project rooted here. Not served by the Worker |
+
+**Portfolio hard rule (owner, 28 Nov 2026):** never publish the live event URL
+(`shared-album.rj-wedding.workers.dev`) or any event code on a portfolio surface. The album
+belongs to the people in it. Use a separate demo deployment only, and ask the owner before
+adding any external link to a portfolio page.
 | `public/art/` | Shipped floral artwork (WebP, 56 KB total) |
 | `public/art/cards/` | The six thank-you-card ornaments (SVG) + the couple illustration. Rebuild with `node scripts/build_card_assets.mjs` |
 | `scripts/` | Test suites and one-off tools. Never referenced by the app at runtime |
