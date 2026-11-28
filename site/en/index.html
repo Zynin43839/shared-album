@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Shared Album — a case study of an event photo system | Oranut Suphatamat</title>
+<meta name="description" content="Case study of a guest photo album on Cloudflare Workers: guests upload from their phone, the hosts download the whole album. Measured numbers and the limits that are not done yet.">
+<link rel="canonical" href="https://oranut-keepsake.vercel.app/en/">
+<link rel="alternate" hreflang="th" href="https://oranut-keepsake.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://oranut-keepsake.vercel.app/en/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Shared Album — an event photo system, measured">
+<meta property="og:description" content="Guests upload from their phone, the hosts download the whole album: measured numbers, honest limits, and the architecture on Cloudflare Workers">
+<meta property="og:image" content="https://oranut-keepsake.vercel.app/assets/img/og.png">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="/assets/img/shots/05-card.png">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/en/">oranut-keepsake <span>· case study: The Shared Album</span></a>
+    <nav class="site-nav" aria-label="Contents">
+      <a href="#numbers">Numbers</a>
+      <a href="#origin">Origin</a>
+      <a href="#walkthrough">Walkthrough</a>
+      <a href="#security">Security</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#limits">Limits</a>
+      <a href="#documents">Documents</a>
+    </nav>
+    <a class="lang" href="/" hreflang="th" lang="th">TH</a>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <p class="kicker">Case study · Cloudflare Workers</p>
+      <h1>An event photo album the guests fill themselves, and the hosts download in one file</h1>
+      <p class="lede">A guest opens one link, types a name, and shoots or picks photos on their phone. The name travels with the photo. Later the hosts open the album, see whose photo is whose, and take the whole album home.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://shared-album.rj-wedding.workers.dev/?e=demo-2027" target="_blank" rel="noopener">Open the live app</a>
+        <a class="btn" href="#architecture">Read the architecture</a>
+        <a class="btn" href="https://github.com/Zynin43839/shared-album/blob/main/output/presentation/shared-album-portfolio.pptx" target="_blank" rel="noopener">Download the deck (PPTX)</a>
+      </div>
+
+      <div class="demo">
+        <h2>Try it with the demo code</h2>
+        <p>The demo album is called Demo Couple. The pictures in it are the project's own card artwork, not real photographs.</p>
+        <div class="demo-row">
+          <code class="code" id="demo-code">demo-2027</code>
+          <button class="copy" type="button" data-copy="demo-2027" data-copied="Copied" data-failed="Copy failed">Copy the code</button>
+          <a href="https://shared-album.rj-wedding.workers.dev/?e=demo-2027" target="_blank" rel="noopener">Open the demo album</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="shot-frame">
+      <img src="/assets/img/shots/01-cover.png" width="1280" height="900" alt="Album cover: event title, date and the capture tab">
+      <figcaption>The cover a guest sees before shooting</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section class="block" id="numbers">
+  <div class="wrap">
+    <h2 class="title">Numbers that were measured</h2>
+    <p class="subtitle">Every value comes from a report in the repository, not an estimate. Measured on 28 November 2026.</p>
+    <ul class="metrics">
+      <li class="metric"><b>40</b><span>quality checks before every deploy</span><em>40 passed, none skipped</em></li>
+      <li class="metric"><b>52</b><span>automated tests: 30 unit and 22 in a browser</span><em>run on every pull request</em></li>
+      <li class="metric"><b>7</b><span>uptime probes every 30 minutes</span><em>7/7 after the latest deploy</em></li>
+      <li class="metric"><b>8</b><span>modules after splitting a 3,398-line file into 1,505</span><em>56% smaller, same behaviour</em></li>
+      <li class="metric"><b>1,240×1,748</b><span>the thank-you card that actually downloads</span><em>358 KB PNG</em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="origin">
+  <div class="wrap">
+    <h2 class="title">Origin</h2>
+    <p class="subtitle">Why a separate album, when a group chat already exists</p>
+    <p>At an event the photographs end up on hundreds of phones. Group chats compress them until they cannot be printed, and nobody holds the whole day. The hosts receive what a few close friends remembered to send; the rest leaves with the phone it was shot on.</p>
+    <p>Four constraints shaped the design: a free-tier Cloudflare budget, uncertain venue wifi, a wide range of phones, and no sign-up at all, because a guest will not create an account to hand over one photograph. The entry point is a single link carrying the event code.</p>
+    <p>One person did the work: requirements, a 25-document set, the API design, the Worker, every screen, the test suites and the deploy pipeline. The role was business analyst, system analyst and developer in one.</p>
+  </div>
+</section>
+
+<section class="block" id="walkthrough">
+  <div class="wrap">
+    <h2 class="title">How it runs</h2>
+    <p class="subtitle">Four steps from the guest's phone to the hosts' computer. Every picture is the running app.</p>
+    <ol class="steps">
+      <li><div><strong>Open the link and type a name</strong> The name groups photos in the album, so the app checks it is usable before it unlocks the camera.</div></li>
+      <li><div><strong>Pick or shoot, then review</strong> The review strip lists every chosen file, can drop one, and nothing is uploaded until the guest confirms.</div></li>
+      <li><div><strong>The browser prepares the file</strong> It scales the image, strips location data, converts HEIC to JPEG, then queues the result on the device, so a closed tab resumes later.</div></li>
+      <li><div><strong>The hosts open the album afterwards</strong> They search by guest name, open a photo full screen, and download one framed image or the whole album.</div></li>
+    </ol>
+
+    <div class="shots">
+      <figure class="shot">
+        <img src="/assets/img/shots/02-review.png" width="1280" height="900" alt="Capture tab with the review strip" loading="lazy">
+        <figcaption><b>Review before upload</b> — chosen files are staged, the delete button works, and the typed name has passed its check.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/img/shots/03-album.png" width="1280" height="900" alt="Album filtered by guest name" loading="lazy">
+        <figcaption><b>Album filtered by name</b> — the search box narrows the grid to one guest and states the count. The pictures are the project's card artwork.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/img/shots/04-lightbox.png" width="1280" height="900" alt="Full-screen photo with the frame picker" loading="lazy">
+        <figcaption><b>Full screen with the frame picker</b> — a frame is baked into the download by drawing on a canvas, not by CSS.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/img/shots/05-card.png" width="1280" height="900" alt="Thank-you card tab" loading="lazy">
+        <figcaption><b>Thank-you card</b> — 1240×1748 drawn in the browser: six ornaments, the hosts' message, the couple illustration.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/img/shots/01-cover.png" width="1280" height="900" alt="Album cover" loading="lazy">
+        <figcaption><b>Cover</b> — event title, date and one entrance for guests, with no account to create.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="film">
+  <div class="wrap">
+    <h2 class="title">Film</h2>
+    <p class="subtitle">There is no film yet, and this is why</p>
+    <div class="note">
+      <p>A 2:30–3:00 film that follows the beats of this page has not been produced. It needs a separate render toolchain and more time than the system itself took; a made-up film or a synthesised voice track would make the page look finished while removing the ability to check it.</p>
+      <p>What stands in for it: five screenshots of the running app above, a downloadable PPTX deck, and the app itself, which anyone can open with the demo code. The same fact is repeated in limit 6.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="security">
+  <div class="wrap">
+    <h2 class="title">Security and measurement</h2>
+    <p class="subtitle">Every row is what was measured, not what is claimed. Measured on 28 November 2026 against production.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Table 1 — the claim and the measured result (28 Nov 2026)</caption>
+        <thead>
+          <tr><th>Claim</th><th>Measured result</th><th>How it was measured</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A wrong event code is refused</td><td class="status">403</td><td>Request <code>/api/config</code> with a wrong code</td></tr>
+          <tr><td>No code is refused too</td><td class="status">403</td><td>Request <code>/api/config</code> with no parameter</td></tr>
+          <tr><td>A missing file never returns a web page</td><td class="status">empty 404</td><td>Request a missing media key, check no HTML comes back</td></tr>
+          <tr><td>An oversized photo is refused before R2</td><td class="status">12 MB</td><td>Upload a file past the cap, read the refusal</td></tr>
+          <tr><td>An oversized video is refused</td><td class="status">80 MB</td><td>Upload a file past the cap, read the refusal</td></tr>
+          <tr><td>Uploads close at a configured time</td><td class="status">21 Feb 2027</td><td>Compare the clock with <code>UPLOAD_UNTIL</code></td></tr>
+          <tr><td>The page still opens with no signal</td><td class="status">passes</td><td>Go offline, reload, the service worker answers from cache</td></tr>
+          <tr><td>The system is alive after a deploy</td><td class="status">7/7</td><td>Seven-point uptime probe, every 30 minutes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="architecture">
+  <div class="wrap">
+    <h2 class="title">Architecture</h2>
+    <p class="subtitle">Five steps the data takes, and the layer responsible for each</p>
+    <ol class="steps">
+      <li><div><strong>Accept the file</strong> The Worker checks the event code, the size cap and concurrency before it touches storage.</div></li>
+      <li><div><strong>Prepare it in the browser</strong> Scale, strip EXIF, convert HEIC, and build the thumbnail and the video poster.</div></li>
+      <li><div><strong>Queue it on the device</strong> IndexedDB holds the original file before the network call, so a closed tab resumes.</div></li>
+      <li><div><strong>Store it in R2</strong> Photos, videos and thumbnails under one prefix, carrying guest name and kind as metadata.</div></li>
+      <li><div><strong>Read it back</strong> Paged listing, search by name, single framed download or the whole album.</div></li>
+    </ol>
+    <div class="table-wrap">
+      <table>
+        <caption>Table 2 — the layers of the system</caption>
+        <thead><tr><th>Layer</th><th>Technology</th><th>Responsibility</th></tr></thead>
+        <tbody>
+          <tr><td>API and intake</td><td>Cloudflare Workers (one worker.js)</td><td>Authorisation, size caps, pagination, and the 403/404/429 answers</td></tr>
+          <tr><td>Storage</td><td>Cloudflare R2</td><td>Photos, videos and thumbnails</td></tr>
+          <tr><td>Coordination</td><td>Durable Objects (UploadGuard, SyncLock)</td><td>Stops two uploads colliding and two sync runs overlapping</td></tr>
+          <tr><td>Screens</td><td>Vanilla JS, eight modules, Canvas 2D</td><td>Review strip, queue, album, lightbox, card</td></tr>
+          <tr><td>Offline</td><td>Service Worker</td><td>Precached shell, served from cache when the network is gone</td></tr>
+          <tr><td>Delivery</td><td>GitHub Actions + Workers Builds</td><td>Tests on every pull request, deploy from the production branch</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="limits">
+  <div class="wrap">
+    <h2 class="title">Limits</h2>
+    <p class="subtitle">What is not done, with the reason. None of it is hidden in a footnote.</p>
+    <ul class="limits">
+      <li><b>Not tested with 650 real guests</b> — <span>650 comes from a quota model, not a measurement; the venue wifi was never exercised.</span></li>
+      <li><b>UAT with three people and five handsets has not started</b> — <span>the kit is ready, but it needs real people and devices.</span></li>
+      <li><b>The Google Drive archive has never run end to end</b> — <span>the code exists, the credential and folder were never configured, so it does not count as working.</span></li>
+      <li><b>No guest-facing delete or moderation</b> — <span>removal happens in storage, by the owner; there is no button for a guest to edit later.</span></li>
+      <li><b>One event code per deployment</b> — <span>two events at once need two environments or a code change.</span></li>
+      <li><b>No film</b> — <span>see the film block above.</span></li>
+      <li><b>Sync is capped at 10 files per run on the free tier</b> — <span>the limit is Cloudflare's subrequest budget, not the code.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="documents">
+  <div class="wrap">
+    <h2 class="title">Documents and code</h2>
+    <p class="subtitle">The only repository link on this page</p>
+    <ul class="docs">
+      <li>
+        <h3>All the code</h3>
+        <p>The Worker, the screens, all eight modules and every test suite live in one repository.</p>
+        <a href="https://github.com/Zynin43839/shared-album" target="_blank" rel="noopener">github.com/Zynin43839/shared-album</a>
+      </li>
+      <li>
+        <h3>Deck and documents</h3>
+        <p>The 25-document set under <code>docs/</code>, plus the UAT kit.</p>
+        <a href="https://github.com/Zynin43839/shared-album/tree/main/docs" target="_blank" rel="noopener">Open the docs folder</a>
+      </li>
+      <li>
+        <h3>The app</h3>
+        <p>The album running on Workers, with the demo code.</p>
+        <a href="https://shared-album.rj-wedding.workers.dev/?e=demo-2027" target="_blank" rel="noopener">Open The Shared Album</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Oranut Suphatamat · case study: The Shared Album</span>
+    <a href="/" hreflang="th" lang="th">อ่านภาษาไทย</a>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
