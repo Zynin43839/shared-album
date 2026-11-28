@@ -38,3 +38,7 @@ docs/screenshots/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# local browser-tool scratch
+.playwright-mcp/
+
