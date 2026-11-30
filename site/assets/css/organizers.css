@@ -274,15 +274,6 @@ h1 {
   color: var(--soft);
   cursor: not-allowed;
 }
-.controls .file { font-size: 14px; }
-.controls .file input {
-  font: inherit;
-  font-size: 14px;
-  padding: 8px 10px;
-  background: #fff;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-}
 .hint { margin: 0; font-size: 14px; color: var(--soft); }
 .hint.is-warn { color: var(--gold); }
 
@@ -519,6 +510,48 @@ h3 { font-family: var(--serif); font-size: 21px; font-weight: 600; margin: 0; }
 }
 .cta p { color: var(--soft); max-width: 62ch; margin: 0 0 20px; }
 .cta-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+/* ── quote dialog ───────────────────────────────────── */
+
+.quote-dialog {
+  width: min(560px, calc(100vw - 32px));
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 0;
+  background: var(--page);
+  color: var(--ink);
+  box-shadow: 0 30px 80px -40px rgba(34, 48, 42, 0.6);
+}
+.quote-dialog::backdrop { background: rgba(34, 48, 42, 0.42); }
+.quote-dialog form { padding: 26px; display: grid; gap: 12px; }
+.quote-dialog h2 { margin: 0; }
+.quote-dialog p { margin: 0; color: var(--soft); }
+.quote-dialog code {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--ink);
+  user-select: all;
+}
+.quote-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.quote-alt { font-size: 14px; }
+.quote-alt a { color: var(--pink); }
+.quote-status { font-size: 14px; min-height: 1.2em; color: var(--leaf); }
+.quote-close {
+  justify-self: start;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font: inherit;
+  font-size: 15px;
+  color: var(--soft);
+  text-decoration: underline;
+  cursor: pointer;
+}
 
 /* ── footer ─────────────────────────────────────────── */
 
