@@ -52,7 +52,13 @@ for (const p of PAGES) {
   );
   const missing = [];
   for (const href of [...new Set(refs)]) {
-    const res = await page.request.get(new URL(href, p.url).href).catch(() => null);
+    const url = new URL(href, p.url).href;
+    let res = await page.request.get(url).catch(() => null);
+    // Vercel serves /organizers from organizers.html (cleanUrls); python http.server
+    // does not, so a clean URL is retried with the extension before it counts as broken
+    if ((!res || res.status() >= 400) && !/\.[a-z0-9]+$/i.test(new URL(url).pathname)) {
+      res = await page.request.get(url.replace(/\/?$/, '.html')).catch(() => null);
+    }
     if (!res || res.status() >= 400) missing.push(`${href} -> ${res ? res.status() : 'error'}`);
   }
   check(`${p.name}: local references resolve`, missing.length === 0, missing.slice(0, 3).join(' | ') || `${new Set(refs).size} refs`);
@@ -114,6 +120,18 @@ for (const p of PAGES) {
   check(`${p.name}: no page text below 17px`, small.length === 0, small.slice(0, 4).join(', ') || 'all >= 17px');
 
   await ctx.close();
+}
+
+// the organizer page ships a copy of the strip renderer; it must match the app's
+{
+  const fs = await import('node:fs');
+  const cut = (p) => {
+    const t = fs.readFileSync(p, 'utf8');
+    const i = t.indexOf('const SERIF');
+    return i === -1 ? t : t.slice(i);
+  };
+  const same = cut('public/lib/strip.js') === cut('site/assets/js/strip.js');
+  check('the two copies of strip.js match', same, same ? 'identical' : 'edit both or copy again');
 }
 
 const keys = Object.keys(counts.TH);
