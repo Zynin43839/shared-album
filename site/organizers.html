@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keepsake Studio — อัลบั้มรวมภาพและสตริปสำหรับงานแต่ง</title>
-<meta name="description" content="แพ็กเกจอัลบั้มรวมภาพงานแต่งสำหรับ organizer: แขกอัปโหลดเอง ได้สตริปกลับบ้าน ปรับธีม โลโก้ และข้อความได้จริง ลองได้บนหน้านี้">
+<title>Keepsake Studio · อัลบั้มรวมภาพและสตริปสำหรับงานฉลอง</title>
+<meta name="description" content="อัลบั้มรวมภาพสำหรับงานแต่ง งานวันเกิด และปาร์ตี้บริษัท แขกสแกน QR ถ่ายรูปเอง ได้สตริปกลับบ้าน ปรับธีมและข้อความได้จริง ลองและดาวน์โหลดตัวอย่างได้บนหน้านี้">
 <link rel="icon" href="/assets/img/shots/05-card.png">
 <link rel="stylesheet" href="/assets/css/organizers.css">
 </head>
@@ -16,42 +16,39 @@
     <span>Keepsake Studio <em>โดย Oranut</em></span>
   </a>
   <nav aria-label="เมนู">
-    <a href="#try">ลองปรับ</a>
     <a href="#packages">แพ็กเกจ</a>
-    <a href="#custom">ปรับอะไรได้</a>
+    <a href="#occasions">งานที่รองรับ</a>
+    <a href="#status">สถานะฟีเจอร์</a>
     <a href="#faq">คำถาม</a>
   </nav>
-  <a class="pill" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Keepsake%20Studio">ขอใบเสนอราคา</a>
+  <a class="pill solid" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Keepsake%20Studio">ขอใบเสนอราคา</a>
 </header>
 
 <main>
-  <section class="intro">
-    <p class="kicker">สำหรับ organizer · งานแต่ง</p>
-    <h1>แขกถ่ายรูปด้วยมือถือของเขา<br>คุณส่งมอบอัลบั้มกับสตริปให้เจ้าภาพ</h1>
-    <p class="lede">ไม่ต้องติดตั้งแอป ไม่ต้องมีตู้ ไม่ต้องมีทีมหน้างาน — แขกสแกน QR ใส่ชื่อ ถ่ายรูป แล้วรูปทั้งหมดรวมอยู่ในอัลบั้มเดียวของงาน พร้อมสตริปที่ปรับธีมและโลโก้ของคุณได้</p>
-    <ul class="facts">
-      <li><b>6</b> ธีมสตริป</li>
-      <li><b>0</b> แอปที่แขกต้องโหลด</li>
-      <li><b>12</b> เดือนที่เก็บอัลบั้ม</li>
-    </ul>
-  </section>
 
-  <section class="try" id="try">
-    <div class="try-head">
-      <h2>ลองปรับเองก่อนคุยราคา</h2>
-      <p>พิมพ์ชื่อคู่ เลือกธีม ใส่โลโก้ — ตัวอย่างทางขวาเปลี่ยนทันที และดาวน์โหลดออกไปดูได้จริง</p>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">อัลบั้มรวมภาพสำหรับงานฉลอง</p>
+    <h1>แขกถ่ายรูปด้วยมือถือของเขา<br>คุณส่งมอบอัลบั้มกับสตริป</h1>
+    <p class="lede">แขกสแกน QR ใส่ชื่อแล้วถ่ายเอง ไม่ต้องมีตู้ ไม่ต้องมีทีมหน้างาน ไม่ต้องโหลดแอป ลองปรับชื่อ ธีม และข้อความท้ายตรงนี้ แล้วดาวน์โหลดของจริงที่คุณจะส่งมอบให้เจ้าภาพได้เลย</p>
+
+    <div class="chips" role="group" aria-label="เลือกประเภทงานเพื่อดูตัวอย่าง">
+      <button class="chip is-on" type="button" data-preset="wedding" aria-pressed="true">งานแต่ง</button>
+      <button class="chip" type="button" data-preset="birthday" aria-pressed="false">งานวันเกิด</button>
+      <button class="chip" type="button" data-preset="party" aria-pressed="false">ปาร์ตี้บริษัท</button>
     </div>
 
-    <div class="studio">
-      <form class="controls" id="controls" autocomplete="off">
-        <label>ชื่อคู่บ่าวสาว
+    <form class="controls" id="controls" autocomplete="off">
+      <div class="field-row">
+        <label>ชื่อบนสตริป
           <input id="names" type="text" maxlength="28" value="Demo Couple">
         </label>
-
         <label>วันที่
           <input id="date" type="text" maxlength="12" value="14.02.2570">
         </label>
+      </div>
 
+      <div class="field-row">
         <label>ธีมสตริป
           <select id="theme">
             <option value="booth">01 · ตู้ถ่ายภาพ</option>
@@ -62,123 +59,176 @@
             <option value="neon">06 · นีออน</option>
           </select>
         </label>
-
         <label>ข้อความท้ายสตริป
-          <input id="footer" type="text" maxlength="24" value="THE SHARED ALBUM">
+          <input id="footer" type="text" maxlength="22" value="THE SHARED ALBUM">
         </label>
-
-        <label class="file">โลโก้ของคุณ (PNG โปร่งใส)
-          <input id="logo" type="file" accept="image/png,image/webp,image/svg+xml">
-        </label>
-
-        <p class="hint" id="hint">ทุกอย่างที่แก้จะเห็นในตัวอย่างทันที</p>
-      </form>
-
-      <div class="preview">
-        <canvas id="strip" width="300" height="900" aria-label="ตัวอย่างสตริปที่ปรับได้"></canvas>
-        <div class="preview-actions">
-          <button type="button" class="pill solid" id="download">ดาวน์โหลดตัวอย่าง (PNG)</button>
-          <a class="ghost" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Keepsake%20Studio&body=ธีมที่สนใจ:%20">คุยเรื่องงานจริง</a>
-        </div>
       </div>
+
+      <p class="hint" id="hint">แก้ช่องไหน ตัวอย่างเปลี่ยนทันที</p>
+    </form>
+  </div>
+
+  <div class="preview">
+    <canvas id="strip" width="300" height="900" aria-label="ตัวอย่างสตริปที่ปรับได้"></canvas>
+    <div class="preview-actions">
+      <button type="button" class="pill solid" id="download">ดาวน์โหลดตัวอย่าง (PNG)</button>
     </div>
-  </section>
+    <p class="preview-note">ไฟล์จริง 600 × 1800 px</p>
+  </div>
+</section>
 
-  <section class="packages" id="packages">
-    <h2>แพ็กเกจ</h2>
-    <p class="sub">ราคาต่อ event · ไม่มีค่าธรรมเนียมรายเดือน · เก็บอัลบั้ม 12 เดือน</p>
-    <div class="cards">
-      <article class="plan">
-        <h3>Essential</h3>
-        <p class="price">฿1,490<small>/งาน</small></p>
-        <ul>
-          <li>1 event · แขกไม่จำกัดคน</li>
-          <li>อัลบั้มรวมภาพ + ค้นด้วยชื่อแขก</li>
-          <li>สตริป 1 ธีม (เลือกจาก 6)</li>
-          <li>ดาวน์โหลดสตริปและภาพเดี่ยว</li>
-          <li>ตั้งค่าให้ก่อนวันงาน</li>
-        </ul>
-        <a class="pill" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Essential">ขอใบเสนอราคา</a>
-      </article>
+<ul class="trust" aria-label="สรุปสั้น">
+  <li><b>6</b> ธีมสตริป</li>
+  <li><b>4</b> ช็อตต่อสตริป</li>
+  <li><b>0</b> แอปที่แขกต้องโหลด</li>
+  <li><b>12</b> เดือนที่เก็บอัลบั้ม</li>
+</ul>
 
-      <article class="plan feature">
-        <h3>Signature</h3>
-        <p class="price">฿2,900<small>/งาน</small></p>
-        <ul>
-          <li>ทุกอย่างใน Essential</li>
-          <li><b>โลโก้คุณบนสตริปและหน้าอัลบั้ม</b></li>
-          <li>ข้อความท้ายสตริปของคุณเอง</li>
-          <li>การ์ดขอบคุณ 1 แบบ</li>
-          <li>QR poster พร้อมพิมพ์</li>
-          <li>แก้ข้อความได้จนถึงวันงาน</li>
-        </ul>
-        <a class="pill solid" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Signature">ขอใบเสนอราคา</a>
-      </article>
+<section class="packages" id="packages">
+  <h2>แพ็กเกจ</h2>
+  <p class="sub">ราคาต่องาน ไม่มีค่าธรรมเนียมรายเดือน เก็บอัลบั้ม 12 เดือน</p>
 
-      <article class="plan">
-        <h3>Studio</h3>
-        <p class="price">฿2,500<small>/งาน (3 งานขึ้นไป)</small></p>
-        <ul>
-          <li>ทุกอย่างใน Signature</li>
-          <li>ราคาต่อหน่วยลดลงตามจำนวนงาน</li>
-          <li>ธีมเฉพาะองค์กร (ทำครั้งเดียวใช้ทุกราน)</li>
-          <li>รายงานสรุปส่งลูกค้าหลังงาน</li>
-          <li>หรือเหมาจ่าย <b>฿19,000/ปี (10 งาน)</b></li>
-        </ul>
-        <a class="pill" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Studio">ขอใบเสนอราคา</a>
-      </article>
-    </div>
-  </section>
-
-  <section class="custom" id="custom">
-    <h2>ปรับอะไรได้จริง</h2>
-    <div class="two">
+  <div class="cards">
+    <article class="plan">
+      <h3>Essential</h3>
+      <p class="price">฿1,490<small>/งาน</small></p>
       <ul>
-        <li><b>ธีมสตริป</b> — 6 แบบ เปลี่ยนได้ทั้งหน้าตา</li>
-        <li><b>โลโก้</b> — วางบนสตริปและหน้าอัลบั้ม</li>
-        <li><b>ชื่อคู่ + วันที่</b> — ตามงานนั้น ๆ</li>
-        <li><b>ข้อความท้าย</b> — ชื่อสตูดิโอหรือคำขอบคุณ</li>
-        <li><b>สีและตัวอักษร</b> — ปรับในธีมเฉพาะ (Studio)</li>
+        <li>1 งาน แขกไม่จำกัดจำนวน</li>
+        <li>อัลบั้มรวมภาพ ค้นด้วยชื่อแขก</li>
+        <li>สตริป 4 ช็อต จากรูปของแขกคนนั้น</li>
+        <li>เลือก 1 ธีมจาก 6</li>
+        <li>ดาวน์โหลดสตริปและภาพเดี่ยว</li>
+        <li>QR สำหรับวางโต๊ะ ดาวน์โหลดเป็น PNG</li>
       </ul>
-      <div class="note">
-        <p>ทั้งหมดนี้คือของจริงที่อยู่บนหน้านี้ — ไม่ใช่ภาพตัวอย่างที่วาดขึ้นเพื่อขาย พิมพ์ชื่อและกดดาวน์โหลดได้เลย</p>
-        <p>ถ้ายังไม่เห็นแบบที่ต้องการ ส่งตัวอย่างที่อยากได้มา เราเทียบให้ได้ภายใน 1 วันทำการ</p>
-      </div>
-    </div>
-  </section>
+      <a class="plan-link" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Essential">สนใจแพ็กนี้</a>
+    </article>
 
-  <section class="faq" id="faq">
-    <h2>คำถามที่ organizer ถามบ่อย</h2>
-    <details>
-      <summary>แขกต้องโหลดแอปไหม</summary>
-      <p>ไม่ต้อง แขกสแกน QR หรือเปิดลิงก์ ใส่ชื่อ แล้วถ่ายจากกล้องในเบราว์เซอร์ ภาพเข้าเบราว์เซอร์ทันที</p>
-    </details>
-    <details>
-      <summary>ถ้าเน็ตหน้างานไม่ดี รูปจะหายไหม</summary>
-      <p>ไม่หาย ระบบเก็บไฟล์ไว้ในเครื่องก่อนส่ง และส่งต่อเมื่อสัญญาณกลับมา ปิดแท็บแล้วกลับมาเปิดใหม่ก็ส่งต่อได้</p>
-    </details>
-    <details>
-      <summary>เก็บอัลบั้มนานแค่ไหน</summary>
-      <p>12 เดือนนับจากวันงาน ระหว่างนั้นเจ้าภาพดาวน์โหลดเก็บเองได้ตลอด</p>
-    </details>
-    <details>
-      <summary>รูปของแขกเป็นความลับไหม</summary>
-      <p>อัลบั้มเปิดด้วยรหัสงานเท่านั้น และมีข้อความแจ้งแขกก่อนอัปโหลดว่าภาพจะอยู่ในอัลบั้มของเจ้าภาพ</p>
-    </details>
-    <details>
-      <summary>ใช้กับงานที่ไม่ใช่งานแต่งได้ไหม</summary>
-      <p>ได้ งานวันเกิด งานบริษัท หรืองานเปิดตัว ใช้ระบบเดียวกันและเปลี่ยนธีมได้</p>
-    </details>
-  </section>
+    <article class="plan feature">
+      <p class="badge">แนะนำสำหรับ organizer</p>
+      <h3>Signature</h3>
+      <p class="price">฿2,900<small>/งาน</small></p>
+      <ul>
+        <li>ทุกอย่างใน Essential</li>
+        <li><b>ตั้งค่าให้ก่อนวันงาน ไม่ต้องทำเอง</b></li>
+        <li><b>ข้อความท้ายสตริปเป็นชื่อคุณ</b></li>
+        <li>การ์ดขอบคุณ 1 แบบ</li>
+        <li>แก้ข้อความได้จนถึงวันงาน</li>
+      </ul>
+      <a class="plan-link" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Signature">สนใจแพ็กนี้</a>
+    </article>
 
-  <section class="cta">
-    <h2>อยากเห็นกับงานจริงไหม</h2>
-    <p>เปิดเดโมแล้วลองถ่ายเองได้ หรือส่งรายละเอียดงานมา เราจะตอบพร้อมใบเสนอราคาและธีมที่แนะนำ</p>
-    <div class="cta-actions">
-      <a class="pill solid" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Keepsake%20Studio">ขอใบเสนอราคา</a>
-      <a class="pill" href="https://shared-album-demo.rj-wedding.workers.dev/booth" target="_blank" rel="noopener">เปิดเดโมตู้ถ่ายภาพ</a>
+    <article class="plan">
+      <h3>Studio</h3>
+      <p class="price">฿2,500<small>/งาน ตั้งแต่ 3 งาน</small></p>
+      <ul>
+        <li>ทุกอย่างใน Signature</li>
+        <li>ราคาต่อหน่วยลดลงตามจำนวนงาน</li>
+        <li>ตั้งค่าครั้งเดียว ใช้กับทุกราน</li>
+        <li>เหมาจ่าย ฿19,000/ปี (10 งาน)</li>
+      </ul>
+      <a class="plan-link" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Studio">สนใจแพ็กนี้</a>
+    </article>
+  </div>
+</section>
+
+<section class="occasions" id="occasions">
+  <h2>งานแบบไหนก็ใช้ระบบเดียวกัน</h2>
+  <p class="sub">เปลี่ยนแค่ธีมกับข้อความ ระบบอัลบั้ม สตริป และคิวอัปโหลดเป็นตัวเดียวกันหมด</p>
+
+  <div class="three">
+    <article>
+      <h3>งานแต่ง</h3>
+      <p>ธีมตู้ถ่ายภาพ โพลารอยด์ หรือขันหมาก ให้บรรยากาศพิธีการ</p>
+      <ul>
+        <li>สตริป 4 ช็อต และการ์ดขอบคุณ</li>
+        <li>QR วางบนโต๊ะรับแขก</li>
+      </ul>
+    </article>
+    <article>
+      <h3>งานวันเกิด</h3>
+      <p>ธีมนีออนหรือหนังสือพิมพ์ ใส่ชื่อเจ้าของวันหรือคำอวยพรท้ายสตริป</p>
+      <ul>
+        <li>แขกถ่ายได้ทั้งงาน ไม่จำกัดรอบ</li>
+        <li>ข้อความท้ายเปลี่ยนตามธีมที่เลือก</li>
+      </ul>
+    </article>
+    <article>
+      <h3>ปาร์ตี้บริษัท</h3>
+      <p>ธีมหนังสือพิมพ์หรือฟิล์มเนกาทีฟ ใช้เป็นของที่ระลึกแจกพนักงาน</p>
+      <ul>
+        <li>ข้อความท้ายเป็นชื่อบริษัทหรือชื่องาน</li>
+        <li>เหมาจ่ายรายปีสำหรับงานหลายรอบ</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="status" id="status">
+  <h2>สถานะของแต่ละฟีเจอร์</h2>
+  <p class="sub">บอกตรง ๆ ว่าอะไรใช้ได้แล้ว และอะไรยังอยู่ระหว่างทำ</p>
+
+  <div class="two">
+    <div class="status-col is-ready">
+      <h3>ใช้ได้แล้ววันนี้</h3>
+      <ul>
+        <li>อัลบั้มรวมภาพ แยกตามชื่อแขก</li>
+        <li>คิวอัปโหลดที่ส่งต่อได้เมื่อเน็ตกลับมา</li>
+        <li>สตริป 4 ช็อต 6 ธีม</li>
+        <li>ดาวน์โหลดภาพเดี่ยวพร้อมกรอบ</li>
+        <li>การ์ดขอบคุณ</li>
+        <li>QR ของงาน ดาวน์โหลดเป็น PNG</li>
+        <li>ข้อความท้ายสตริป (ธีมตู้ถ่ายภาพ หนังสือพิมพ์ ขันหมาก นีออน)</li>
+      </ul>
     </div>
-  </section>
+    <div class="status-col is-soon">
+      <h3>กำลังทำ</h3>
+      <ul>
+        <li>ดาวน์โหลดทั้งอัลบั้มเป็นไฟล์ ZIP สำหรับเจ้าภาพ</li>
+        <li>โลโก้ผู้จัดบนสตริป</li>
+        <li>QR poster พร้อมพิมพ์ (ตอนนี้ได้ QR เปล่า)</li>
+      </ul>
+      <p class="status-note">ถ้าฟีเจอร์ไหนจำเป็นกับงานคุณ บอกได้ ผมจัดลำดับให้ก่อน</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <h2>คำถามที่ organizer ถามบ่อย</h2>
+  <details>
+    <summary>แขกต้องโหลดแอปไหม</summary>
+    <p>ไม่ต้อง แขกสแกน QR หรือเปิดลิงก์ ใส่ชื่อ แล้วถ่ายจากกล้องในเบราว์เซอร์ ภาพเข้าเครื่องแขกก่อนแล้วค่อยส่งขึ้นอัลบั้ม</p>
+  </details>
+  <details>
+    <summary>ถ้าเน็ตหน้างานไม่ดี รูปจะหายไหม</summary>
+    <p>ไม่หาย ระบบเก็บไฟล์ไว้ในเครื่องก่อนส่ง และส่งต่อเมื่อสัญญาณกลับมา ปิดแท็บแล้วกลับมาเปิดใหม่ก็ส่งต่อได้</p>
+  </details>
+  <details>
+    <summary>แขกได้อะไรกลับบ้าน</summary>
+    <p>สตริป 4 ช็อตที่สร้างจากรูปของแขกคนนั้นเอง และภาพเดี่ยวพร้อมกรอบ ดาวน์โหลดเก็บได้ทันทีหลังถ่าย</p>
+  </details>
+  <details>
+    <summary>เก็บอัลบั้มนานแค่ไหน</summary>
+    <p>12 เดือนนับจากวันงาน ระหว่างนั้นเจ้าภาพดาวน์โหลดเก็บเองได้ตลอด</p>
+  </details>
+  <details>
+    <summary>รูปของแขกเป็นความลับไหม</summary>
+    <p>อัลบั้มเปิดด้วยรหัสงานเท่านั้น และมีข้อความแจ้งแขกก่อนอัปโหลดว่าภาพจะอยู่ในอัลบั้มของเจ้าภาพ</p>
+  </details>
+  <details>
+    <summary>งานที่ไม่ใช่งานแต่งใช้ได้ไหม</summary>
+    <p>ได้ งานวันเกิด งานบริษัท หรืองานเปิดตัวใช้ระบบเดียวกัน เปลี่ยนแค่ธีมและข้อความท้าย</p>
+  </details>
+</section>
+
+<section class="cta">
+  <h2>อยากเห็นกับงานจริงไหม</h2>
+  <p>ส่งรายละเอียดงานมา บอกวัน สถานที่ และจำนวนแขกโดยประมาณ ผมจะตอบพร้อมใบเสนอราคาและธีมที่แนะนำให้</p>
+  <div class="cta-actions">
+    <a class="pill solid" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Keepsake%20Studio">ขอใบเสนอราคา</a>
+    <a class="ghost" href="https://shared-album-demo.rj-wedding.workers.dev/booth" target="_blank" rel="noopener">ดูตู้ถ่ายภาพเดโม</a>
+  </div>
+</section>
+
 </main>
 
 <footer class="site-foot">

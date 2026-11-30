@@ -37,19 +37,34 @@ function dots(ctx, x, y0, y1, step, colour) {
   }
 }
 
+// a footer line longer than its slot is cut with an ellipsis rather than allowed
+// to run into the right-hand annotation
+function fitText(ctx, text, max) {
+  if (ctx.measureText(text).width <= max) return text;
+  let s = text;
+  while (s.length > 1 && ctx.measureText(s + '…').width > max) s = s.slice(0, -1);
+  return s + '…';
+}
+
 export const STRIP_THEMES = ['booth', 'polaroid', 'negative', 'news', 'khanmak', 'neon'];
+
+// themes with a footer slot for meta.footer; polaroid fills the strip with photos
+// and negative already carries a per-frame caption line, so neither has room
+export const STRIP_FOOTER_THEMES = ['booth', 'news', 'khanmak', 'neon'];
 
 export function drawStrip(ctx, theme, imgs, meta = {}, W = 600, H = 1800) {
   const names = meta.names || 'Demo Couple';
   const date = meta.date || '';
   const guest = meta.guest || '';
+  // the organiser's own footer line; every theme falls back to its own default
+  const footer = meta.footer || '';
   const fit = (top, bottom, gap) => Math.floor((H - top - bottom - gap * 3) / 4);
   const draw = DRAW[theme] || DRAW.booth;
-  draw({ ctx, imgs, W, H, names, date, guest, fit, cover, dots });
+  draw({ ctx, imgs, W, H, names, date, guest, footer, fit, fitText, cover, dots });
 }
 
 const DRAW = {
-  booth({ ctx, imgs, W, H, names, date, fit, cover, dots }) {
+  booth({ ctx, imgs, W, H, names, date, footer, fit, fitText, cover, dots }) {
     ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#22302a';
@@ -75,7 +90,7 @@ const DRAW = {
     });
     ctx.fillStyle = '#5a6a60';
     ctx.font = `400 ${Math.round(W * 0.025)}px ${SANS}`;
-    ctx.fillText('THE SHARED ALBUM', W * 0.067, H - H * 0.034);
+    ctx.fillText(fitText(ctx, footer || 'THE SHARED ALBUM', W * 0.6), W * 0.067, H - H * 0.034);
     ctx.textAlign = 'right';
     ctx.fillText(imgs.length + ' / 4', W - W * 0.067, H - H * 0.034);
   },
@@ -85,9 +100,12 @@ const DRAW = {
     ctx.fillRect(0, 0, W, H);
     const caption = ['วันแรกที่เจอกัน', 'หัวเราะทั้งวัน', 'ก่อนเข้าพิธี', 'ขอบคุณที่มา'];
     const size = W * 0.75;
+    // four prints have to fit inside H: the step is derived from the room left,
+    // not from the print size, or the last one is sliced off the bottom edge
+    const step = Math.min(size * 1.02, (H * 0.94 - size) / 3);
     imgs.forEach((img, i) => {
       const x = W * 0.5;
-      const y = H * 0.05 + i * (size * 1.02);
+      const y = H * 0.05 + i * step;
       ctx.save();
       ctx.translate(x, y + size / 2);
       ctx.rotate(((i % 2 ? 1.6 : -1.4) * Math.PI) / 180);
@@ -133,7 +151,7 @@ const DRAW = {
     });
   },
 
-  news({ ctx, imgs, W, H, names, date, cover }) {
+  news({ ctx, imgs, W, H, names, date, footer, fitText, cover }) {
     ctx.fillStyle = '#f3ecdc';
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#1b1a17';
@@ -173,10 +191,10 @@ const DRAW = {
     }
     ctx.fillStyle = '#1b1a17';
     ctx.font = `400 ${Math.round(W * 0.025)}px ${SANS}`;
-    ctx.fillText('หน้า 1 · เดอะเดลี่คู่บ่าวสาว', W * 0.067, H - H * 0.022);
+    ctx.fillText(fitText(ctx, footer || 'หน้า 1 · เดอะเดลี่คู่บ่าวสาว', W * 0.86), W * 0.067, H - H * 0.022);
   },
 
-  khanmak({ ctx, imgs, W, H, names, date, fit, cover }) {
+  khanmak({ ctx, imgs, W, H, names, date, footer, fit, fitText, cover }) {
     ctx.fillStyle = '#fbf1dc';
     ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = '#b98a2e';
@@ -205,7 +223,7 @@ const DRAW = {
     ctx.fillText(`ขันหมาก · ${date}`, W / 2, H * 0.062);
     ctx.textAlign = 'left';
 
-    const size = fit(H * 0.078, H * 0.033, W * 0.04);
+    const size = fit(H * 0.078, H * 0.052, W * 0.04);
     const x = (W - size) / 2;
     imgs.forEach((img, i) => {
       const y = H * 0.078 + i * (size + W * 0.04);
@@ -217,9 +235,17 @@ const DRAW = {
       ctx.lineWidth = 1.5;
       ctx.strokeRect(x + 8, y + 8, size - 16, size - 16);
     });
+
+    if (footer) {
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#7a6a4a';
+      ctx.font = `400 ${Math.round(W * 0.025)}px ${SANS}`;
+      ctx.fillText(fitText(ctx, footer, W * 0.78), W / 2, H - H * 0.043);
+      ctx.textAlign = 'left';
+    }
   },
 
-  neon({ ctx, imgs, W, H, names, date, fit, cover }) {
+  neon({ ctx, imgs, W, H, names, date, footer, fit, fitText, cover }) {
     ctx.fillStyle = '#0a0e17';
     ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = 'rgba(120,200,255,.10)';
@@ -244,7 +270,7 @@ const DRAW = {
     ctx.shadowBlur = 0;
     ctx.textAlign = 'left';
 
-    const size = fit(H * 0.078, H * 0.031, W * 0.033);
+    const size = fit(H * 0.078, H * 0.055, W * 0.033);
     const x = (W - size) / 2;
     imgs.forEach((img, i) => {
       const y = H * 0.078 + i * (size + W * 0.033);
@@ -257,5 +283,16 @@ const DRAW = {
       ctx.strokeRect(x, y, size, size);
       ctx.restore();
     });
+
+    if (footer) {
+      ctx.textAlign = 'center';
+      ctx.shadowColor = '#33e1ff';
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = '#bff3ff';
+      ctx.font = `400 ${Math.round(W * 0.026)}px ${SANS}`;
+      ctx.fillText(fitText(ctx, footer, W * 0.8), W / 2, H - H * 0.04);
+      ctx.shadowBlur = 0;
+      ctx.textAlign = 'left';
+    }
   },
 };
