@@ -1077,7 +1077,9 @@ async function handleConfig(env, url) {
       // '' keeps the shipped palette; a demo deployment can ask for another theme
       theme: env.THEME || '',
       // one strip theme per event: booth | polaroid | negative | news | khanmak | neon
-      stripTheme: env.STRIP_THEME || ''
+      stripTheme: env.STRIP_THEME || '',
+      // the organiser's own line at the foot of the strip; '' keeps the theme default
+      stripFooter: env.STRIP_FOOTER || ''
     },
     200,
     // only changes on deploy, so one request per device per 10 minutes is enough

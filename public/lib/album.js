@@ -863,6 +863,7 @@ export async function downloadStrip() {
       names: state.cfg.names,
       date: state.cfg.date ? shortDate(state.cfg.date) : '',
       guest: item.guest,
+      footer: state.cfg.stripFooter,
     },
     W,
     H
