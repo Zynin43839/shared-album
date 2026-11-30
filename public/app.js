@@ -19,6 +19,7 @@ import {
   rerenderAlbum, resetAlbum, showMore,
 } from '/lib/album.js';
 import { $, state, toast, saveBlob, q, setExpired, lockActions } from '/lib/core.js';
+import { drawQr, downloadQr, eventUrl } from '/lib/qr.js';
 
 // Anything that escapes a handler used to disappear. One stable code per event
 // makes `wrangler tail` and Workers Logs searchable after a guest reports a problem.
@@ -424,6 +425,39 @@ function bindUi() {
   $('#lbClose').addEventListener('click', closeLightbox);
   $('#lbDownload').addEventListener('click', downloadFramed);
   $('#lbStrip')?.addEventListener('click', downloadStrip);
+  // the QR card is collapsed until someone needs it; draw lazily so a guest who
+  // only wants the camera never pays for the encoder or the canvas
+  const qrBox = $('#qrBox');
+  const qrCanvas = $('#qrCanvas');
+  let qrDrawn = false;
+  const paintQr = () => {
+    if (!qrCanvas || qrDrawn) return;
+    const url = eventUrl(state.code);
+    try {
+      drawQr(qrCanvas, url);
+      qrDrawn = true;
+      const label = $('#qrUrl');
+      if (label) label.textContent = url;
+    } catch {
+      /* the encoder is optional: a guest can always type the code */
+    }
+  };
+  qrBox?.addEventListener('toggle', () => {
+    if (qrBox.open) paintQr();
+  });
+  $('#qrDownload')?.addEventListener('click', () => {
+    paintQr();
+    downloadQr(qrCanvas, 'shared-album-qr.png');
+  });
+  $('#qrCopy')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(eventUrl(state.code));
+      toast('คัดลอกลิงก์แล้ว');
+    } catch {
+      toast('คัดลอกไม่ได้ เลือกลิงก์บนหน้าจอแล้วคัดลอกเอง');
+    }
+  });
+
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLightbox();

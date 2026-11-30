@@ -1904,3 +1904,46 @@ html[data-theme="blossom"] {
 }
 
 
+
+/* QR card: the organiser prints this and stands it on the table */
+.qrBox {
+  margin: 10px auto 4px;
+  max-width: 640px;
+  padding: 0 18px;
+}
+.qrBox summary {
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--ink-soft);
+  padding: 8px 0;
+}
+.qrRow {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: var(--paper-hi);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 14px;
+}
+#qrCanvas {
+  width: 148px;
+  height: 148px;
+  border-radius: 6px;
+  background: #fff;
+  flex: none;
+}
+.qrText { display: grid; gap: 6px; min-width: 0; }
+.qrUrl {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.qrHint { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.qrActions { display: flex; gap: 8px; flex-wrap: wrap; }
+.qrActions .btn { min-height: 44px; }
+@media (max-width: 460px) {
+  .qrRow { flex-direction: column; align-items: flex-start; }
+  #qrCanvas { width: 120px; height: 120px; }
+}
