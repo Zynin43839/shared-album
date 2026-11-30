@@ -4,7 +4,11 @@
 
    Every control on this page changes the real renderer: no mockups. A control
    that cannot change the output (an organiser logo, for example) is not shown
-   here; it lives in the status block as work in progress. */
+   here; it lives in the status block as work in progress.
+
+   Selecting an occasion changes the whole page, not only the strip: the heading,
+   the lede and every sample value switch together, or a company party would read
+   as a wedding. */
 
 import { drawStrip, STRIP_FOOTER_THEMES } from './strip.js';
 
@@ -21,14 +25,40 @@ const state = {
   date: '14.02.2570',
   theme: 'booth',
   footer: 'THE SHARED ALBUM',
+  masthead: '',
 };
 
-// one product, three preset occasions: the occasion only changes the theme and
-// the sample text, never the flow
+// one product, three occasions. Each preset carries the copy that goes with the
+// occasion as well as the strip values, because "เจ้าภาพ" belongs to a wedding and
+// "บริษัท" belongs to a company party.
 const PRESETS = {
-  wedding: { theme: 'booth', names: 'พิมพ์ชนก & สมชาย', date: '14.02.2570', footer: 'THE SHARED ALBUM' },
-  birthday: { theme: 'neon', names: 'HAPPY BIRTHDAY NAN', date: '22.08.2570', footer: 'NAN TURNS 30' },
-  party: { theme: 'news', names: 'ACME ANNUAL PARTY', date: '05.12.2570', footer: 'ACME CO., LTD.' },
+  wedding: {
+    theme: 'booth',
+    names: 'พิมพ์ชนก & สมชาย',
+    date: '14.02.2570',
+    footer: 'THE SHARED ALBUM',
+    masthead: '',
+    title: 'แขกถ่ายภาพด้วยโทรศัพท์ของตน|คุณส่งมอบอัลบั้มและสตริป',
+    lede: 'แขกสแกน QR กรอกชื่อ แล้วถ่ายภาพด้วยตนเอง เจ้าภาพได้รับอัลบั้มรวมภาพและสตริปของแขกแต่ละคน ไม่ต้องติดตั้งแอปและไม่ต้องมีทีมประจำหน้างาน',
+  },
+  birthday: {
+    theme: 'neon',
+    names: 'นัน · ครบ 30 ปี',
+    date: '22.08.2570',
+    footer: 'สุขสันต์วันเกิด',
+    masthead: '',
+    title: 'แขกถ่ายภาพด้วยโทรศัพท์ของตน|เจ้าของวันเกิดได้อัลบั้มและสตริป',
+    lede: 'แขกสแกน QR กรอกชื่อ แล้วถ่ายภาพด้วยตนเอง เจ้าของวันเกิดได้รับอัลบั้มรวมภาพและสตริปของแขกแต่ละคน ไม่ต้องติดตั้งแอปและไม่ต้องมีทีมประจำหน้างาน',
+  },
+  party: {
+    theme: 'news',
+    names: 'ปาร์ตี้ประจำปี ACME',
+    date: '05.12.2570',
+    footer: 'บริษัท ACME จำกัด',
+    masthead: 'THE ACME DAILY',
+    title: 'แขกถ่ายภาพด้วยโทรศัพท์ของตน|บริษัทได้อัลบั้มและสตริป',
+    lede: 'แขกสแกน QR กรอกชื่อ แล้วถ่ายภาพด้วยตนเอง บริษัทได้รับอัลบั้มรวมภาพและสตริปสำหรับพนักงานเพื่อใช้เป็นของที่ระลึก ไม่ต้องติดตั้งแอปและไม่ต้องมีทีมประจำหน้างาน',
+  },
 };
 
 let photos = [];
@@ -42,7 +72,13 @@ function paint(target) {
     target,
     state.theme,
     photos,
-    { names: state.names, date: state.date, guest: '', footer: state.footer },
+    {
+      names: state.names,
+      date: state.date,
+      guest: '',
+      footer: state.footer,
+      masthead: state.masthead,
+    },
     W,
     H
   );
@@ -69,7 +105,7 @@ function download() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
-    $('#hint').textContent = 'ดาวน์โหลดตัวอย่างแล้ว ลองส่งให้ลูกค้าดูได้เลย';
+    $('#hint').textContent = 'ดาวน์โหลดตัวอย่างแล้ว ส่งไฟล์ให้ลูกค้าพิจารณาได้';
   }, 'image/png');
 }
 
@@ -82,8 +118,8 @@ function syncFooterField() {
   input.disabled = !supported;
   hint.classList.toggle('is-warn', !supported);
   hint.textContent = supported
-    ? 'แก้ช่องไหน ตัวอย่างเปลี่ยนทันที'
-    : 'ธีมนี้ไม่มีแถบท้าย ระบบใช้ข้อความมาตรฐานของธีม';
+    ? 'เมื่อแก้ไขช่องใด ตัวอย่างจะเปลี่ยนทันที'
+    : 'ธีมนี้ไม่มีแถบท้ายสตริป ระบบจะใช้ข้อความมาตรฐานของธีม';
 }
 
 function syncChips(presetName) {
@@ -94,14 +130,27 @@ function syncChips(presetName) {
   }
 }
 
+function syncCopy(preset) {
+  const title = preset.title.split('|');
+  $('#heroTitle').innerHTML = title.join('<br>');
+  $('#heroLede').textContent = preset.lede;
+}
+
 function applyPreset(name) {
   const preset = PRESETS[name];
   if (!preset) return;
-  Object.assign(state, preset);
+  Object.assign(state, {
+    theme: preset.theme,
+    names: preset.names,
+    date: preset.date,
+    footer: preset.footer,
+    masthead: preset.masthead,
+  });
   $('#names').value = preset.names;
   $('#date').value = preset.date;
   $('#theme').value = preset.theme;
   $('#footer').value = preset.footer;
+  syncCopy(preset);
   syncChips(name);
   syncFooterField();
   redraw();
@@ -149,12 +198,12 @@ async function boot() {
   );
   if (document.fonts) await document.fonts.ready;
   bind();
-  syncFooterField();
+  applyPreset('wedding');
   redraw();
 }
 
 boot().catch(() => {
   const hint = $('#hint');
   hint.classList.add('is-warn');
-  hint.textContent = 'โหลดภาพตัวอย่างไม่สำเร็จ ลองรีเฟรช';
+  hint.textContent = 'ไม่สามารถโหลดภาพตัวอย่างได้ กรุณารีเฟรชหน้า';
 });

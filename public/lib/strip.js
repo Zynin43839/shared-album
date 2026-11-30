@@ -53,9 +53,11 @@ export function drawStrip(ctx, theme, imgs, meta = {}, W = 600, H = 1800) {
   const guest = meta.guest || '';
   // the organiser's own footer line; every theme falls back to its own default
   const footer = meta.footer || '';
+  // the newspaper masthead, so a company party does not read "THE DAILY COUPLE"
+  const masthead = meta.masthead || '';
   const fit = (top, bottom, gap) => Math.floor((H - top - bottom - gap * 3) / 4);
   const draw = DRAW[theme] || DRAW.booth;
-  draw({ ctx, imgs, W, H, names, date, guest, footer, fit, fitText, cover, dots });
+  draw({ ctx, imgs, W, H, names, date, guest, footer, masthead, fit, fitText, cover, dots });
 }
 
 const DRAW = {
@@ -146,13 +148,13 @@ const DRAW = {
     });
   },
 
-  news({ ctx, imgs, W, H, names, date, footer, fitText, cover }) {
+  news({ ctx, imgs, W, H, names, date, footer, masthead, fitText, cover }) {
     ctx.fillStyle = '#f3ecdc';
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#1b1a17';
     ctx.textAlign = 'center';
     ctx.font = `600 ${Math.round(W * 0.09)}px ${SERIF}`;
-    ctx.fillText('THE DAILY COUPLE', W / 2, H * 0.04);
+    ctx.fillText(fitText(ctx, masthead || 'THE DAILY COUPLE', W * 0.88), W / 2, H * 0.04);
     ctx.strokeStyle = '#1b1a17';
     ctx.lineWidth = 3;
     ctx.beginPath();
