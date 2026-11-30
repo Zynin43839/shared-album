@@ -69,6 +69,21 @@
   </nav>
 </div>
 
+<details id="qrBox" class="qrBox">
+  <summary>QR สำหรับแขก · ให้สแกนเข้างาน</summary>
+  <div class="qrRow">
+    <canvas id="qrCanvas" width="220" height="220" aria-label="QR ของงานนี้"></canvas>
+    <div class="qrText">
+      <p id="qrUrl" class="qrUrl"></p>
+      <p class="qrHint">พิมพ์ QR นี้วางบนโต๊ะ หรือส่งลิงก์ให้แขก</p>
+      <div class="qrActions">
+        <button id="qrDownload" class="btn sm primary" type="button">ดาวน์โหลด QR</button>
+        <button id="qrCopy" class="btn sm" type="button">คัดลอกลิงก์</button>
+      </div>
+    </div>
+  </div>
+</details>
+
 <div id="inAppNotice" class="inAppNotice" hidden>
   <div class="inAppNoticeText">
     <span class="inAppNoticeMain">ใน LINE และ Messenger จะเปิดกล้องและดาวน์โหลดภาพไม่ได้ โปรดแตะ ⋯ แล้วเลือก “เปิดในเบราว์เซอร์”</span>
@@ -346,6 +361,7 @@
   </div>
 </div>
 
+<script src="/vendor/qrcode.js"></script>
 <script type="module" src="/app.js"></script>
 </body>
 </html>
