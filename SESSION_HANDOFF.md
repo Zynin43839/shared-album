@@ -409,3 +409,45 @@ Three changes in PR #13:
 5. Local dev state now holds the photos the run script uploaded (about 100 items in
    `.wrangler` state). It is local-only; delete `.wrangler/state` if a clean album
    is wanted.
+
+## Session 2026-11-30: the claims audit, then direction A
+
+The trigger was the owner opening the public demo and saying the product does not
+match what the page advertises. Two rounds followed.
+
+### Round one: the QR (PR #24)
+
+The organizer page said guests scan a QR; the app had none. Added
+`public/vendor/qrcode.js` (MIT, Kazuhiko Arase), `public/lib/qr.js`, and a
+collapsible QR card under the tabs with download and copy. `SHELL` moved to v19 and
+now precaches `lib/strip.js` (imported but never precached) and `lib/qr.js`.
+
+### Round two: direction A (PR #25)
+
+The sales page was rebuilt so the configurator is the first thing on it. The layout
+change is the small part; the honest pass is the point:
+
+| Claim | Where it lived | Outcome |
+|---|---|---|
+| `ข้อความท้ายสตริป` did nothing | configurator field | `meta.footer` is now a real key; booth, news, khanmak and neon draw it. `STRIP_FOOTER` maps to `stripFooter` in the worker config and is passed by `album.js` |
+| The logo lands on the strip | configurator field | **removed**. At 600x1800 it collides with the news masthead and the khanmak/neon names, and disappears on the negative stock |
+| Custom corporate themes, QR poster, app-side logo | Signature and Studio cards | moved to a `กำลังทำ` status block |
+
+`polaroid` no longer slices the fourth print: the vertical step is derived from the
+remaining height, not from the print size.
+
+### The lesson worth keeping
+
+A preview canvas must be judged at its native resolution, not at the size it is
+displayed. The 600x1800 strip was shown at 217 px wide, and every collision in the
+logo overlay looked like a harmless smudge until the same canvas was rendered at
+full size. A control on a sales page that does not reach the renderer is a false
+promise, and a thumbnail is not evidence.
+
+### Evidence
+
+- `case_site_test.mjs` PASS, including the two-copies-of-strip.js check.
+- `qa_gate.py` PASS 40/40, device matrix 11 devices.
+- Hero at 1440x900: strip 110-760, download 772-823, both above the fold.
+- Production `/api/config` returns `stripFooter`.
+- `main` = `production` = `1c7543e`.
