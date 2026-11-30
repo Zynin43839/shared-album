@@ -93,4 +93,38 @@ stops a deploy from wiping the dashboard values.
 ## If a deploy loses the code
 
 The album answers 403 to every guest. Check Variables & Secrets first, then the build log. The probe
-`prod_test.py --skip-upload` fails on the first 403 and names the case, so run it right after any deploy.
+`prod_test.py --skip-upload` fails on the first 403 and names the case, so run it right after any deploy.\n
+## Who deploys, and from where (rule, 30 Nov 2026)
+
+Production deploys come from the pipeline: a merge into `production` starts a Workers Build that runs
+`npx wrangler deploy -c wrangler.ci.toml`. A deploy from a laptop is an exception, not a second route.
+
+**Never** run `wrangler deploy -c wrangler.prod.toml` from a working copy unless all three hold:
+
+1. the checkout is the `production` branch, and `git rev-parse --short HEAD` equals the commit on
+   `origin/production`;
+2. the pipeline is known to be unavailable, and the reason is written down (build integration
+   disconnected, Actions disabled, an outage);
+3. the report states the branch, the commit SHA, the worker name, the version id, and what was verified
+   afterwards.
+
+Why the rule exists: on 28-30 Nov the GitHub token expired, Actions were disabled for the account, and
+Workers Builds stopped firing. Work was merged to `main` but production kept serving an older build,
+while manual `wrangler deploy` runs pushed code the pipeline did not know about. Nothing was lost, but
+"which commit is live?" stopped being answerable from the repository alone.
+
+**The demo worker is separate.** `shared-album-demo` (wrangler.demo.toml) exists so the portfolio can
+link a working app without exposing an event. Deploying it by hand at any time is expected.
+
+## Variables a pipeline deploy needs (dashboard)
+
+`wrangler.ci.toml` carries no `[vars]`: every runtime value lives in the dashboard and `keep_vars`
+stops a deploy wiping them. The full list is in the section above; the two that were added later:
+
+| Name | Value | Why |
+|---|---|---|
+| `THEME` | `blossom` | the demo palette; leave empty for an event build |
+| `STRIP_THEME` | `booth` | one strip and card design per event (`public/lib/strip.js`) |
+
+A missing `STRIP_THEME` is not fatal: the app falls back to `booth`. A missing `EVENT_CODE` is fatal:
+every guest gets 403.

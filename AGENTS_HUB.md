@@ -35,6 +35,11 @@ with the Windows locale codec and crashes on Thai log lines.
 | `public/lib/` | One screen per module: `core.js` (shared state), `album.js`, `card.js`, `photo.js`, `names.js`, `icons.js`, `textsize.js`, `card-data.js`. `sw.js` precaches every one |
 | `site/` | The case-study site (`oranut-keepsake`): static TH + EN pages, its own Vercel project rooted here. Not served by the Worker |
 
+**Deploy rule (30 Nov 2026):** production ships from the pipeline (merge to `production` -> Workers
+Build). A manual `wrangler deploy -c wrangler.prod.toml` is an exception that must be run from a
+`production` checkout whose HEAD equals `origin/production`, and the report must name the branch, commit
+SHA, worker version and what was verified. `shared-album-demo` is deployed by hand on purpose.
+
 **Portfolio hard rule (owner, 28 Nov 2026):** never publish the live event URL
 (`shared-album.rj-wedding.workers.dev`) or any event code on a portfolio surface. The album
 belongs to the people in it. Use a separate demo deployment only, and ask the owner before
