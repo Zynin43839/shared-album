@@ -21,7 +21,7 @@
     <a href="#status">สถานะฟีเจอร์</a>
     <a href="#faq">คำถาม</a>
   </nav>
-  <a class="pill solid" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Keepsake%20Studio">ขอใบเสนอราคา</a>
+  <a class="pill solid js-quote" data-subject="ขอใบเสนอราคา Keepsake Studio" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Keepsake%20Studio">ขอใบเสนอราคา</a>
 </header>
 
 <main>
@@ -100,7 +100,7 @@
         <li>ดาวน์โหลดสตริปและภาพเดี่ยว</li>
         <li>QR สำหรับวางบนโต๊ะ ดาวน์โหลดเป็นไฟล์ PNG</li>
       </ul>
-      <a class="plan-link" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Essential">สอบถามแพ็กเกจนี้</a>
+      <a class="plan-link js-quote" data-subject="ขอใบเสนอราคา Essential" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Essential">สอบถามแพ็กเกจนี้</a>
     </article>
 
     <article class="plan feature">
@@ -114,7 +114,7 @@
         <li>การ์ดขอบคุณ 1 รูปแบบ</li>
         <li>แก้ไขข้อความได้จนถึงวันงาน</li>
       </ul>
-      <a class="plan-link" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Signature">สอบถามแพ็กเกจนี้</a>
+      <a class="plan-link js-quote" data-subject="ขอใบเสนอราคา Signature" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Signature">สอบถามแพ็กเกจนี้</a>
     </article>
 
     <article class="plan">
@@ -126,7 +126,7 @@
         <li>ตั้งค่าครั้งเดียวและใช้ได้กับทุกราน</li>
         <li>เหมาจ่าย ฿19,000 ต่อปี สำหรับ 10 งาน</li>
       </ul>
-      <a class="plan-link" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Studio">สอบถามแพ็กเกจนี้</a>
+      <a class="plan-link js-quote" data-subject="ขอใบเสนอราคา Studio" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Studio">สอบถามแพ็กเกจนี้</a>
     </article>
   </div>
 </section>
@@ -224,10 +224,25 @@
   <h2>ทดลองกับงานจริง</h2>
   <p>ส่งรายละเอียดงาน ซึ่งประกอบด้วยวันที่ สถานที่ และจำนวนแขกโดยประมาณ เพื่อรับใบเสนอราคาพร้อมข้อแนะนำด้านธีม</p>
   <div class="cta-actions">
-    <a class="pill solid" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Keepsake%20Studio">ขอใบเสนอราคา</a>
+    <a class="pill solid js-quote" data-subject="ขอใบเสนอราคา Keepsake Studio" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Keepsake%20Studio">ขอใบเสนอราคา</a>
     <a class="ghost" href="https://shared-album-demo.rj-wedding.workers.dev/booth" target="_blank" rel="noopener">ดูเดโมตู้ถ่ายภาพ</a>
   </div>
 </section>
+
+
+<dialog id="quoteDialog" class="quote-dialog" aria-labelledby="quoteTitle">
+  <form method="dialog">
+    <h2 id="quoteTitle">ขอใบเสนอราคา</h2>
+    <p>ส่งอีเมลถึง <code id="quoteMail">oranut43939@gmail.com</code> โดยระบุวันที่ สถานที่ และจำนวนแขกโดยประมาณ เพื่อรับใบเสนอราคาพร้อมข้อแนะนำด้านธีม</p>
+    <div class="quote-actions">
+      <button type="button" class="pill solid" id="quoteCopy">คัดลอกอีเมล</button>
+      <a class="pill" id="quoteGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=oranut43939@gmail.com" target="_blank" rel="noopener">เปิด Gmail</a>
+    </div>
+    <p class="quote-alt">หรือ <a id="quoteMailto" href="mailto:oranut43939@gmail.com">เปิดโปรแกรมอีเมลในเครื่อง</a> หากตั้งค่าไว้แล้ว</p>
+    <p class="quote-status" id="quoteStatus" role="status" aria-live="polite"></p>
+    <button type="submit" class="quote-close" aria-label="ปิด">ปิด</button>
+  </form>
+</dialog>
 
 </main>
 

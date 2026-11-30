@@ -184,6 +184,49 @@ function bind() {
   }
 }
 
+const MAIL = 'oranut43939@gmail.com';
+
+// A mailto: link does nothing on a machine with no default mail client, which is
+// most desktops. The panel shows the address so the visitor can always copy it,
+// and offers the Gmail web composer as the path that works in a browser. The
+// mailto href stays on every link, so the page still works without JavaScript.
+function bindQuote() {
+  const dlg = $('#quoteDialog');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+
+  const gmail = $('#quoteGmail');
+  const mailto = $('#quoteMailto');
+  const status = $('#quoteStatus');
+
+  const open = (subject) => {
+    const su = encodeURIComponent(subject || 'ขอใบเสนอราคา Keepsake Studio');
+    gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${MAIL}&su=${su}`;
+    mailto.href = `mailto:${MAIL}?subject=${su}`;
+    status.textContent = '';
+    dlg.showModal();
+  };
+
+  for (const link of document.querySelectorAll('.js-quote')) {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      open(link.dataset.subject);
+    });
+  }
+
+  $('#quoteCopy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(MAIL);
+      status.textContent = `คัดลอก ${MAIL} แล้ว`;
+    } catch {
+      status.textContent = 'คัดลอกอัตโนมัติไม่ได้ กรุณาเลือกข้อความด้านบนแล้วคัดลอกเอง';
+    }
+  });
+
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+}
+
 async function boot() {
   photos = await Promise.all(
     PHOTOS.map(
@@ -198,6 +241,7 @@ async function boot() {
   );
   if (document.fonts) await document.fonts.ready;
   bind();
+  bindQuote();
   applyPreset('wedding');
   redraw();
 }
