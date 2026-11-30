@@ -444,7 +444,10 @@ async function renderCardFrames() {
   if (!box) return;
   box.dataset.ready = '0';
   box.innerHTML = '';
-  const templates = isDemoTheme() ? [CARD_FRAMES[0]] : CARD_FRAMES;
+  // One design per event: when the deployment names a strip theme, the card is a
+  // keepsake in that same design rather than a gallery of six ornaments.
+  const oneDesign = Boolean(state.cfg.stripTheme) || isDemoTheme();
+  const templates = oneDesign ? [CARD_FRAMES[0]] : CARD_FRAMES;
   for (const tpl of templates) {
     const btn = document.createElement('button');
     btn.type = 'button';
