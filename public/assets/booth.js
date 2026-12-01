@@ -30,6 +30,12 @@
     const f = $('#stripFilm');
     if (t) t.textContent = THEMES[theme] || theme;
     if (f) f.textContent = FILMS[film] || film;
+    // the album opens in the same palette the visitor just picked here
+    try {
+      sessionStorage.setItem('albumTheme', theme);
+    } catch {
+      /* private mode: the album falls back to its own theme */
+    }
   }
 
   function group(attr, setter) {
