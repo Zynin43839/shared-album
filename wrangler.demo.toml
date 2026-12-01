@@ -5,7 +5,7 @@
 # because a demo has nothing to archive.
 #
 #   npx wrangler deploy -c wrangler.demo.toml
-name = "shared-album-demo"
+name = "keepsake-studio"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
 

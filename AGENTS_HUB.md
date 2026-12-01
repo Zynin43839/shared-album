@@ -38,7 +38,7 @@ with the Windows locale codec and crashes on Thai log lines.
 **Deploy rule (30 Nov 2026):** production ships from the pipeline (merge to `production` -> Workers
 Build). A manual `wrangler deploy -c wrangler.prod.toml` is an exception that must be run from a
 `production` checkout whose HEAD equals `origin/production`, and the report must name the branch, commit
-SHA, worker version and what was verified. `shared-album-demo` is deployed by hand on purpose.
+SHA, worker version and what was verified. `keepsake-studio` is deployed by hand on purpose.
 
 **Portfolio hard rule (owner, 28 Nov 2026):** never publish the live event URL
 (`shared-album.rj-wedding.workers.dev`) or any event code on a portfolio surface. The album
