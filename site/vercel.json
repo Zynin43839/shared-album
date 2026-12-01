@@ -1,32 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "trailingSlash": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/organizers", "destination": "/", "permanent": true },
+    { "source": "/en", "destination": "https://shared-album-case.vercel.app/en", "permanent": true },
+    { "source": "/en/:path*", "destination": "https://shared-album-case.vercel.app/en/:path*", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/fonts/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
       "source": "/assets/img/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/organizers",
-      "destination": "/",
-      "permanent": true
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     }
   ]
 }

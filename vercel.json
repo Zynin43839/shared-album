@@ -2,6 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/organizers", "destination": "/", "permanent": true },
+    { "source": "/en", "destination": "https://shared-album-case.vercel.app/en", "permanent": true },
+    { "source": "/en/:path*", "destination": "https://shared-album-case.vercel.app/en/:path*", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/fonts/(.*)",
