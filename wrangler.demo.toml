@@ -1,4 +1,4 @@
-# Public demo deployment: the same app, a separate bucket, a different palette.
+﻿# Public demo deployment: the same app, a separate bucket, a different palette.
 #
 # The portfolio links this one and never the event build. Nothing here is real
 # guest data, the code is published on purpose, and the archive cron is off
@@ -49,9 +49,12 @@ AUTH_FAIL_MAX = "30"
 AUTH_FAIL_WINDOW_S = "300"
 AUTH_BLOCK_S = "300"
 PUBLIC_MEDIA_BASE = ""
-THEME = "blossom"
+THEME = ""
 # one strip design for the whole event; see /lib/strip.js
 STRIP_THEME = "booth"
+# one booth skin for the whole event; the demo also lets visitors try all six
+BOOTH_SKIN = "classic"
+BOOTH_PICKER = "1"
 
 # no archive, no cron: a demo has nothing to send to Drive
 SYNC_MIN_BATCH = "1"
@@ -62,3 +65,5 @@ DRIVE_FOLDER_ID = ""
 
 [observability]
 enabled = true
+
+
