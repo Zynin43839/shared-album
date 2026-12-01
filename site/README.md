@@ -1,54 +1,41 @@
-# oranut-keepsake — the case-study site for The Shared Album
+# site — the Keepsake Studio sales page
 
-Static HTML, one stylesheet, one progressive-enhancement script. No build step, no
-framework, no dependency to upgrade.
+The page a client sees when they are deciding whether to buy. It is not the portfolio
+and not the app.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Thai page, the canonical URL |
-| `en/index.html` | English page, same blocks and same numbers |
-| `assets/css/site.css` | The only stylesheet |
-| `assets/js/site.js` | Copy buttons and the year; the page works without it |
-| `assets/fonts/` | The two shipped faces (serif for headings, sans for body) |
-| `assets/img/shots/` | Five screenshots taken from the running app at 1280x900 |
-| `assets/img/og.png` | Social card, cropped from the cover screenshot |
-| `vercel.json` | `cleanUrls`, trailing slash, cache headers, one redirect |
+| `index.html` | The sales page: configurator, packages, occasions, feature status, FAQ |
+| `assets/css/organizers.css` | The only stylesheet |
+| `assets/js/organizers.js` | The live strip configurator and the quote panel |
+| `assets/js/strip.js` | Copy of `public/lib/strip.js`; the gate fails if the two differ |
+| `assets/img/demo/` | Four photographs the configurator draws into the sample strip |
+| `vercel.json` | `cleanUrls`, cache headers, and `/organizers` redirecting to `/` |
 
-## Rules this page follows
+## Why it is separate from the portfolio
 
-1. **One fact, one page.** Numbers live here and nowhere else; the hub links here, the
-   product does not restate them.
-2. **No invented numbers.** Every figure names its source: the quality gate report, the
-   test suites, the uptime probe, git history.
-3. **State the limits.** Seven of them, each with the reason.
-4. **Repository link appears once**, in the documents block.
-5. **Thai and English are separate files** with `hreflang`, `canonical`, and the same
-   block counts. They are not word-for-word translations of each other's layout.
+The product is what a client buys, so it must be transferable: no personal name in the
+copy, in the pages or in the URL. The portfolio belongs to the person who built it and
+stays with them.
+
+| Site | Address | Owner |
+|---|---|---|
+| product | `keepsakestudio.vercel.app` | the buyer, once sold |
+| portfolio | `shared-album-case.vercel.app` | the author |
 
 ## Deploy
 
-The site is its own Vercel project (`oranut-keepsake`) with the repository root set to
-`site/` and the output directory left to auto-detect, so a push to `main` deploys it.
-
 ```powershell
-git push origin main        # what normally deploys it
-cd site && npx vercel --prod   # manual deploy, same project
+git push origin main          # the project builds from this folder
+cd site && npx vercel --prod  # manual deploy
 ```
 
-**Never link the production event album** (`shared-album.keepsakestudio.workers.dev`) or any
-event code from this site: the album belongs to the people in it. A demo deployment, if it
-ever exists, is a separate URL and the owner approves it first.
-
-## Updating a number
-
-1. Take the new value from its source (gate report, test run, probe output).
-2. Change it in **both** pages; the two files carry the same numbers in the same order.
-3. Run the gate:
+## Check it
 
 ```powershell
-python -m http.server 8099 --directory site
-node scripts/case_site_test.mjs
+python -m http.server 8100 --directory site
 ```
 
-The gate checks local references, image loading, 390px overflow, the 17px type floor,
-TH/EN block parity, and that the repository URL appears exactly once per page.
+Then open `http://127.0.0.1:8100/` and confirm: the configurator renders, each of the three
+occasion chips changes the heading and the sample values, and the download produces a
+600x1800 PNG.

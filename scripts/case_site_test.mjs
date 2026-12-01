@@ -5,8 +5,11 @@
  * 390px has no horizontal scroll, TH and EN carry the same block counts, and the
  * repository URL appears exactly once per page.
  *
- * Run against a static server:  python -m http.server 8099 --directory site
+ * Run against a static server:  python -m http.server 8099 --directory portfolio
  *   node scripts/case_site_test.mjs
+ *
+ * The portfolio and the product are separate sites: portfolio/ carries the case
+ * study in TH and EN, site/ carries the Keepsake Studio sales page.
  */
 import { chromium } from 'playwright-core';
 import path from 'node:path';
@@ -122,7 +125,8 @@ for (const p of PAGES) {
   await ctx.close();
 }
 
-// the organizer page ships a copy of the strip renderer; it must match the app's
+// the portfolio page ships a copy of the strip renderer; it must match the app's.
+// it lives in both site roots, so both copies are checked.
 {
   const fs = await import('node:fs');
   const cut = (p) => {
@@ -130,8 +134,11 @@ for (const p of PAGES) {
     const i = t.indexOf('const SERIF');
     return i === -1 ? t : t.slice(i);
   };
-  const same = cut('public/lib/strip.js') === cut('site/assets/js/strip.js');
-  check('the two copies of strip.js match', same, same ? 'identical' : 'edit both or copy again');
+  const reference = cut('public/lib/strip.js');
+  for (const copy of ['portfolio/assets/js/strip.js', 'site/assets/js/strip.js']) {
+    const ok = cut(copy) === reference;
+    check(`${copy} matches public/lib/strip.js`, ok, ok ? 'identical' : 'edit both or copy again');
+  }
 }
 
 const keys = Object.keys(counts.TH);

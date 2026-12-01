@@ -3,244 +3,254 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Shared Album — เคสระบบอัลบั้มรูปงานอีเวนต์ | Keepsake Studio</title>
-<meta name="description" content="เคสระบบอัลบั้มรูปงานอีเวนต์บน Cloudflare Workers: แขกอัปโหลดเองจากมือถือ เจ้าภาพดาวน์โหลดทั้งอัลบั้ม พร้อมตัวเลขที่วัดจริงและข้อจำกัดที่ยังไม่ได้ทำ">
-<link rel="canonical" href="https://oranut-keepsake.vercel.app/">
-<link rel="alternate" hreflang="th" href="https://oranut-keepsake.vercel.app/">
-<link rel="alternate" hreflang="en" href="https://oranut-keepsake.vercel.app/en/">
-<meta property="og:type" content="article">
-<meta property="og:title" content="The Shared Album — เคสระบบอัลบั้มรูปงานอีเวนต์">
-<meta property="og:description" content="แขกอัปโหลดเอง เจ้าภาพดาวน์โหลดทั้งอัลบั้ม: ตัวเลขที่วัดจริง ข้อจำกัดที่ยังไม่ได้ทำ และสถาปัตยกรรมบน Cloudflare Workers">
-<meta property="og:image" content="https://oranut-keepsake.vercel.app/assets/img/og.png">
-<meta property="og:locale" content="th_TH">
+<title>Keepsake Studio · อัลบั้มรวมภาพและสตริปสำหรับงานฉลอง</title>
+<meta name="description" content="อัลบั้มรวมภาพสำหรับงานแต่งงาน งานวันเกิด และงานปาร์ตี้ของบริษัท แขกสแกน QR เพื่อถ่ายภาพด้วยตนเองและรับสตริปกลับบ้าน ธีมและข้อความท้ายสตริปปรับได้จริง ทดลองและดาวน์โหลดตัวอย่างได้จากหน้านี้">
 <link rel="icon" href="/assets/img/shots/05-card.png">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/organizers.css">
 </head>
 <body>
-<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
 
-<header class="site-head">
-  <div class="wrap">
-    <a class="brand" href="/">Keepsake Studio <span>· เคสระบบ The Shared Album</span></a>
-    <nav class="site-nav" aria-label="สารบัญ">
-      <a href="#numbers">ตัวเลข</a>
-      <a href="#origin">ที่มา</a>
-      <a href="#walkthrough">การใช้งาน</a>
-      <a href="#security">ความปลอดภัย</a>
-      <a href="#architecture">สถาปัตยกรรม</a>
-      <a href="#limits">ข้อจำกัด</a>
-      <a href="#documents">เอกสาร</a>
-    </nav>
-    <a class="org" href="/organizers">สำหรับ organizer</a>
-    <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
-  </div>
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark">KS</span>
+    <span>Keepsake Studio</span>
+  </a>
+  <nav aria-label="เมนู">
+    <a href="#packages">แพ็กเกจ</a>
+    <a href="#occasions">งานที่รองรับ</a>
+    <a href="#status">สถานะฟีเจอร์</a>
+    <a href="#faq">คำถาม</a>
+  </nav>
+  <a class="pill solid js-quote" data-subject="ขอใบเสนอราคา Keepsake Studio" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Keepsake%20Studio">ขอใบเสนอราคา</a>
 </header>
 
-<main id="main">
+<main>
 
-<div class="hero wrap">
-  <div class="hero-grid">
-    <div>
-      <p class="kicker">เคสระบบ · Cloudflare Workers</p>
-      <h1>อัลบั้มรูปงานอีเวนต์ ที่แขกอัปโหลดเอง และเจ้าภาพดาวน์โหลดได้ทั้งอัลบั้ม</h1>
-      <p class="lede">แขกเปิดลิงก์เดียว ใส่ชื่อ แล้วถ่ายหรือเลือกภาพจากมือถือ ชื่อแขกติดไปกับภาพ เจ้าภาพเปิดอัลบั้มภายหลัง เห็นว่าภาพใดเป็นของใคร และดาวน์โหลดทั้งอัลบั้มกลับบ้านได้</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://demo.keepsakestudio.workers.dev/?e=demo-2027" target="_blank" rel="noopener">เปิดเดโม</a>
-        <a class="btn" href="#architecture">อ่านสถาปัตยกรรม</a>
-        <a class="btn" href="https://github.com/Zynin43839/shared-album/blob/main/output/presentation/shared-album-portfolio.pptx" target="_blank" rel="noopener">ดาวน์โหลดเด็ค (PPTX)</a>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">อัลบั้มรวมภาพสำหรับงานฉลอง</p>
+    <h1 id="heroTitle">แขกถ่ายภาพด้วยโทรศัพท์ของตน<br>คุณส่งมอบอัลบั้มและสตริป</h1>
+    <p class="lede" id="heroLede">แขกสแกน QR กรอกชื่อ แล้วถ่ายภาพด้วยตนเอง เจ้าภาพได้รับอัลบั้มรวมภาพและสตริปของแขกแต่ละคน ไม่ต้องติดตั้งแอปและไม่ต้องมีทีมประจำหน้างาน</p>
+
+    <div class="chips" role="group" aria-label="เลือกประเภทงานเพื่อดูตัวอย่าง">
+      <button class="chip is-on" type="button" data-preset="wedding" aria-pressed="true">งานแต่งงาน</button>
+      <button class="chip" type="button" data-preset="birthday" aria-pressed="false">งานวันเกิด</button>
+      <button class="chip" type="button" data-preset="party" aria-pressed="false">ปาร์ตี้บริษัท</button>
+    </div>
+
+    <form class="controls" id="controls" autocomplete="off">
+      <div class="field-row">
+        <label>ชื่อบนสตริป
+          <input id="names" type="text" maxlength="28" value="พิมพ์ชนก & สมชาย">
+        </label>
+        <label>วันที่จัดงาน
+          <input id="date" type="text" maxlength="12" value="14.02.2570">
+        </label>
       </div>
 
-      <div class="demo">
-        <h2>เดโมสาธารณะ (ธีมชมพู–เหลือง–เขียว)</h2>
-        <p>อัลบั้มตัวอย่างแยก deployment และแยก bucket จากงานจริง ภาพที่อยู่ในนั้นคือภาพประกอบของการ์ด ไม่ใช่ภาพถ่ายของแขก</p>
-        <div class="demo-row">
-          <code class="code" id="demo-code">demo-2027</code>
-          <button class="copy" type="button" data-copy="demo-2027" data-copied="คัดลอกแล้ว" data-failed="คัดลอกไม่ได้">คัดลอกรหัส</button>
-          <a href="https://demo.keepsakestudio.workers.dev/?e=demo-2027" target="_blank" rel="noopener">เปิดอัลบั้มเดโม</a>
-        </div>
+      <div class="field-row">
+        <label>ธีมสตริป
+          <select id="theme">
+            <option value="booth">01 · ตู้ถ่ายภาพ</option>
+            <option value="polaroid">02 · โพลารอยด์</option>
+            <option value="negative">03 · ฟิล์มเนกาทีฟ</option>
+            <option value="news">04 · หนังสือพิมพ์</option>
+            <option value="khanmak">05 · ขันหมาก</option>
+            <option value="neon">06 · นีออน</option>
+          </select>
+        </label>
+        <label>ข้อความท้ายสตริป
+          <input id="footer" type="text" maxlength="22" value="THE SHARED ALBUM">
+        </label>
       </div>
+
+      <p class="hint" id="hint">เมื่อแก้ไขช่องใด ตัวอย่างจะเปลี่ยนทันที</p>
+    </form>
+  </div>
+
+  <div class="preview">
+    <canvas id="strip" width="300" height="900" aria-label="ตัวอย่างสตริปที่ปรับได้"></canvas>
+    <div class="preview-actions">
+      <button type="button" class="pill solid" id="download">ดาวน์โหลดตัวอย่าง (PNG)</button>
     </div>
-
-    <figure class="shot-frame">
-      <img src="/assets/img/shots/01-cover.png" width="1280" height="900" alt="หน้าปกอัลบั้ม: ชื่องาน วันที่ และแท็บถ่ายรูป">
-      <figcaption>หน้าปกที่แขกเห็นก่อนถ่ายรูป</figcaption>
-    </figure>
-  </div>
-</div>
-
-<section class="block" id="numbers">
-  <div class="wrap">
-    <h2 class="title">ตัวเลขที่วัดได้</h2>
-    <p class="subtitle">ทุกค่ามาจากรายงานใน repo ไม่ใช่ประมาณการ วันที่วัดคือ 28 พฤศจิกายน 2569</p>
-    <ul class="metrics">
-      <li class="metric"><b>40</b><span>ข้อตรวจคุณภาพก่อน deploy</span><em>ผ่าน 40 ไม่มีข้อตก</em></li>
-      <li class="metric"><b>52</b><span>เทสต์อัตโนมัติ: 30 unit + 22 บนเบราว์เซอร์</span><em>รันทุก PR ก่อน merge</em></li>
-      <li class="metric"><b>7</b><span>จุดตรวจ uptime ทุก 30 นาที</span><em>ผ่าน 7/7 หลัง deploy ล่าสุด</em></li>
-      <li class="metric"><b>8</b><span>โมดูลหลังแยกไฟล์เดียว 3,398 เป็น 1,505 บรรทัด</span><em>ลด 56% โดยพฤติกรรมเดิม</em></li>
-      <li class="metric"><b>1,240×1,748</b><span>ขนาดการ์ดขอบคุณที่ดาวน์โหลดได้จริง</span><em>PNG 358 KB</em></li>
-    </ul>
+    <p class="preview-note">ไฟล์จริง 600 × 1800 px</p>
   </div>
 </section>
 
-<section class="block" id="origin">
-  <div class="wrap">
-    <h2 class="title">ที่มา</h2>
-    <p class="subtitle">ทำไมต้องมีอัลบั้มแยก เมื่อมีกลุ่มแชทอยู่แล้ว</p>
-    <p>ในงานอีเวนต์ ภาพถ่ายกระจายอยู่ในมือของแขกหลายร้อยคน กลุ่มแชทบีบอัดภาพจนพิมพ์ไม่ได้ และไม่มีใครมีภาพครบทั้งงาน เจ้าภาพจึงได้ภาพเฉพาะที่เพื่อนสนิทส่งให้ ส่วนภาพที่เหลือหายไปพร้อมกับโทรศัพท์เครื่องนั้น</p>
-    <p>ข้อจำกัดที่กำหนดรูปร่างของระบบ: งบประมาณระดับฟรีของ Cloudflare, wifi หน้างานที่ไม่แน่นอน, มือถือหลากหลายรุ่น และไม่มีระบบล็อกอิน เพราะแขกจะไม่สมัครบัญชีเพื่อแค่ฝากภาพหนึ่งภาพ ทางเข้าจึงเป็นรหัสอีเวนต์ลิงก์เดียว</p>
-    <p>งานนี้ทำคนเดียว ตั้งแต่เก็บความต้องการ เขียนเอกสาร 25 ฉบับ ออกแบบ API เขียน Worker และหน้าจอทั้งหมด ไปจนถึงชุดเทสต์และ pipeline deploy บทบาทคือ business analyst, system analyst และ developer ในคนเดียวกัน</p>
+<ul class="trust" aria-label="สรุปสั้น">
+  <li><b>6</b> ธีมสตริป</li>
+  <li><b>4</b> ภาพต่อสตริป</li>
+  <li><b>0</b> แอปที่แขกต้องติดตั้ง</li>
+  <li><b>12</b> เดือนที่เก็บอัลบั้ม</li>
+</ul>
+
+<section class="packages" id="packages">
+  <h2>แพ็กเกจ</h2>
+  <p class="sub">ราคาต่องาน ไม่มีค่าธรรมเนียมรายเดือน และเก็บอัลบั้มไว้ 12 เดือน</p>
+
+  <div class="cards">
+    <article class="plan">
+      <h3>Essential</h3>
+      <p class="price">฿1,490<small>/งาน</small></p>
+      <ul>
+        <li>1 งาน แขกไม่จำกัดจำนวนคน</li>
+        <li>อัลบั้มรวมภาพ ค้นหาด้วยชื่อแขก</li>
+        <li>สตริป 4 ภาพ สร้างจากภาพของแขกผู้นั้น</li>
+        <li>เลือกได้ 1 ธีม จาก 6 ธีม</li>
+        <li>ดาวน์โหลดสตริปและภาพเดี่ยว</li>
+        <li>QR สำหรับวางบนโต๊ะ ดาวน์โหลดเป็นไฟล์ PNG</li>
+      </ul>
+      <a class="plan-link js-quote" data-subject="ขอใบเสนอราคา Essential" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Essential">สอบถามแพ็กเกจนี้</a>
+    </article>
+
+    <article class="plan feature">
+      <p class="badge">แนะนำสำหรับผู้จัดงาน</p>
+      <h3>Signature</h3>
+      <p class="price">฿2,900<small>/งาน</small></p>
+      <ul>
+        <li>ทุกบริการใน Essential</li>
+        <li><b>ตั้งค่าให้เสร็จก่อนวันงาน ผู้จัดงานไม่ต้องดำเนินการเอง</b></li>
+        <li><b>ข้อความท้ายสตริปตามชื่อผู้จัดงาน</b></li>
+        <li>การ์ดขอบคุณ 1 รูปแบบ</li>
+        <li>แก้ไขข้อความได้จนถึงวันงาน</li>
+      </ul>
+      <a class="plan-link js-quote" data-subject="ขอใบเสนอราคา Signature" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Signature">สอบถามแพ็กเกจนี้</a>
+    </article>
+
+    <article class="plan">
+      <h3>Studio</h3>
+      <p class="price">฿2,500<small>/งาน ตั้งแต่ 3 งาน</small></p>
+      <ul>
+        <li>ทุกบริการใน Signature</li>
+        <li>ราคาต่อหน่วยลดลงตามจำนวนงาน</li>
+        <li>ตั้งค่าครั้งเดียวและใช้ได้กับทุกราน</li>
+        <li>เหมาจ่าย ฿19,000 ต่อปี สำหรับ 10 งาน</li>
+      </ul>
+      <a class="plan-link js-quote" data-subject="ขอใบเสนอราคา Studio" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Studio">สอบถามแพ็กเกจนี้</a>
+    </article>
   </div>
 </section>
 
-<section class="block" id="walkthrough">
-  <div class="wrap">
-    <h2 class="title">การใช้งานจริง</h2>
-    <p class="subtitle">สี่ขั้นจากมือถือของแขกถึงเครื่องของเจ้าภาพ ทุกภาพถ่ายจากแอปที่รันอยู่</p>
-    <ol class="steps">
-      <li><div><strong>เปิดลิงก์และใส่ชื่อ</strong> ชื่อใช้จัดกลุ่มภาพในอัลบั้ม ระบบตรวจว่าชื่อใช้งานได้ก่อนเปิดกล้อง</div></li>
-      <li><div><strong>เลือกหรือถ่ายภาพ แล้วตรวจก่อนส่ง</strong> แถบตรวจแสดงทุกไฟล์ที่เลือก ลบออกได้ และยังไม่มีอะไรถูกอัปโหลดจนกว่าจะกดยืนยัน</div></li>
-      <li><div><strong>เบราว์เซอร์เตรียมไฟล์เอง</strong> ย่อขนาด ลบข้อมูลตำแหน่งในภาพ แปลง HEIC เป็น JPEG แล้วส่งเข้าคิวที่เก็บในเครื่อง ปิดแท็บแล้วกลับมาส่งต่อได้</div></li>
-      <li><div><strong>เจ้าภาพเปิดอัลบั้มภายหลัง</strong> ค้นด้วยชื่อแขก เปิดภาพเต็มจอ และดาวน์โหลดภาพเดี่ยวพร้อมกรอบหรือทั้งอัลบั้ม</div></li>
-    </ol>
+<section class="occasions" id="occasions">
+  <h2>รองรับงานฉลองได้หลายประเภทด้วยระบบเดียว</h2>
+  <p class="sub">ระบบอัลบั้ม สตริป และคิวอัปโหลดเป็นชุดเดียวกันทั้งหมด ต่างกันเพียงธีมและข้อความ</p>
 
-    <div class="shots">
-      <figure class="shot">
-        <img src="/assets/img/shots/02-review.png" width="1280" height="900" alt="แท็บถ่ายรูปพร้อมแถบตรวจก่อนส่ง" loading="lazy">
-        <figcaption><b>แถบตรวจก่อนส่ง</b> — ไฟล์ที่เลือกยังไม่ถูกอัปโหลด ปุ่มลบทำงานได้ และชื่อที่กรอกผ่านการตรวจแล้ว</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/assets/img/shots/03-album.png" width="1280" height="900" alt="อัลบั้มกรองด้วยชื่อแขก" loading="lazy">
-        <figcaption><b>อัลบั้มกรองด้วยชื่อ</b> — ช่องค้นหากรองเหลือเฉพาะภาพของแขกคนนั้น พร้อมจำนวนที่ตรงกัน (ภาพในตัวอย่างคือภาพประกอบของการ์ด)</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/assets/img/shots/04-lightbox.png" width="1280" height="900" alt="ภาพเต็มจอพร้อมแถบเลือกกรอบ" loading="lazy">
-        <figcaption><b>ภาพเต็มจอและแถบเลือกกรอบ</b> — เลือกกรอบแล้วดาวน์โหลดเป็นภาพเดียว โดยกรอบวาดใน Canvas ไม่ใช่ CSS</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/assets/img/shots/05-card.png" width="1280" height="900" alt="แท็บการ์ดขอบคุณ" loading="lazy">
-        <figcaption><b>การ์ดขอบคุณ</b> — 1240×1748 สร้างในเบราว์เซอร์ หกกรอบ ข้อความจากเจ้าภาพ และภาพคู่บ่าวสาว</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="/assets/img/shots/01-cover.png" width="1280" height="900" alt="หน้าปกอัลบั้ม" loading="lazy">
-        <figcaption><b>หน้าปก</b> — ชื่องาน วันที่ และทางเข้าเดียวสำหรับแขก ไม่มีขั้นตอนสมัครบัญชี</figcaption>
-      </figure>
+  <div class="three">
+    <article>
+      <h3>งานแต่งงาน</h3>
+      <p>ธีมตู้ถ่ายภาพ โพลารอยด์ และขันหมาก เหมาะกับบรรยากาศพิธีการ</p>
+      <ul>
+        <li>สตริป 4 ภาพ พร้อมการ์ดขอบคุณ</li>
+        <li>QR สำหรับวางบนโต๊ะรับแขก</li>
+      </ul>
+    </article>
+    <article>
+      <h3>งานวันเกิด</h3>
+      <p>ธีมนีออนและหนังสือพิมพ์ รองรับชื่อเจ้าของวันเกิดหรือคำอวยพรที่ท้ายสตริป</p>
+      <ul>
+        <li>แขกถ่ายภาพได้ตลอดงานโดยไม่จำกัดจำนวนครั้ง</li>
+        <li>ข้อความท้ายสตริปเปลี่ยนตามธีมที่เลือก</li>
+      </ul>
+    </article>
+    <article>
+      <h3>งานปาร์ตี้บริษัท</h3>
+      <p>ธีมหนังสือพิมพ์และฟิล์มเนกาทีฟ ใช้เป็นของที่ระลึกสำหรับพนักงาน</p>
+      <ul>
+        <li>ข้อความท้ายสตริปเป็นชื่อบริษัทหรือชื่องาน</li>
+        <li>เหมาจ่ายรายปีสำหรับงานหลายรอบ</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="status" id="status">
+  <h2>สถานะการพัฒนาแต่ละฟีเจอร์</h2>
+  <p class="sub">หน้านี้ระบุฟีเจอร์ที่ใช้งานได้แล้วและฟีเจอร์ที่อยู่ระหว่างพัฒนา เพื่อให้ผู้จัดงานวางแผนได้ถูกต้อง</p>
+
+  <div class="two">
+    <div class="status-col is-ready">
+      <h3>ใช้งานได้แล้ว</h3>
+      <ul>
+        <li>อัลบั้มรวมภาพ แยกตามชื่อแขก</li>
+        <li>คิวอัปโหลดที่ส่งต่อได้เมื่อสัญญาณเครือข่ายกลับมา</li>
+        <li>สตริป 4 ภาพ 6 ธีม</li>
+        <li>ดาวน์โหลดภาพเดี่ยวพร้อมกรอบ</li>
+        <li>การ์ดขอบคุณ</li>
+        <li>QR ประจำงาน ดาวน์โหลดเป็นไฟล์ PNG</li>
+        <li>ข้อความท้ายสตริป สำหรับธีมตู้ถ่ายภาพ หนังสือพิมพ์ ขันหมาก และนีออน</li>
+      </ul>
     </div>
-  </div>
-</section>
-
-<section class="block" id="film">
-  <div class="wrap">
-    <h2 class="title">ฟิล์ม</h2>
-    <p class="subtitle">ยังไม่มีฟิล์ม และนี่คือเหตุผล</p>
-    <div class="note">
-      <p>ฟิล์มความยาว 2:30–3:00 ที่เดินตามเนื้อหาหน้านี้ยังไม่ได้ผลิต เพราะต้องเรนเดอร์ผ่าน toolchain แยกและใช้เวลามากกว่าตัวระบบ การเขียนฟิล์มปลอมหรือใส่เสียงที่ไม่มีต้นฉบับจะทำให้หน้าดูดีขึ้นแต่ตรวจสอบไม่ได้</p>
-      <p>สิ่งที่มีแทนตอนนี้: ภาพจากแอปจริงทั้งห้าใบด้านบน เด็ค PPTX ที่ดาวน์โหลดได้ และตัวแอปที่เปิดลองได้ทันที รายการนี้อยู่ในข้อจำกัดข้อที่ 6 ด้วย</p>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="security">
-  <div class="wrap">
-    <h2 class="title">ความปลอดภัยและการวัดผล</h2>
-    <p class="subtitle">ทุกแถวคือสิ่งที่วัดได้ ไม่ใช่คำโฆษณา วัดเมื่อ 28 พฤศจิกายน 2569 บน production</p>
-    <div class="table-wrap">
-      <table>
-        <caption>ตาราง 1 — สิ่งที่อ้างกับผลที่วัดได้ (28 พ.ย. 2569)</caption>
-        <thead>
-          <tr><th>สิ่งที่อ้าง</th><th>ผลที่วัดได้</th><th>วิธีวัด</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>รหัสอีเวนต์ผิดเข้าไม่ได้</td><td class="status">403</td><td>เรียก <code>/api/config</code> ด้วยรหัสที่ผิด</td></tr>
-          <tr><td>ไม่ส่งรหัสก็เข้าไม่ได้</td><td class="status">403</td><td>เรียก <code>/api/config</code> โดยไม่มีพารามิเตอร์</td></tr>
-          <tr><td>ไฟล์ที่ไม่มีอยู่ไม่คืนหน้าเว็บ</td><td class="status">404 ว่าง</td><td>เรียกไฟล์มีเดียที่ไม่มีอยู่ ตรวจว่าไม่มี HTML ติดมา</td></tr>
-          <tr><td>ภาพใหญ่เกินถูกปฏิเสธก่อนถึง R2</td><td class="status">12 MB</td><td>อัปโหลดไฟล์เกินเพดาน ตรวจข้อความปฏิเสธ</td></tr>
-          <tr><td>วิดีโอใหญ่เกินถูกปฏิเสธ</td><td class="status">80 MB</td><td>อัปโหลดไฟล์เกินเพดาน ตรวจข้อความปฏิเสธ</td></tr>
-          <tr><td>ปิดรับอัปโหลดตามเวลาที่ตั้ง</td><td class="status">21 ก.พ. 2570</td><td>เทียบเวลาปัจจุบันกับ <code>UPLOAD_UNTIL</code></td></tr>
-          <tr><td>เปิดหน้าได้แม้ไม่มีสัญญาณ</td><td class="status">ผ่าน</td><td>ตัดเน็ตแล้วโหลดหน้าใหม่ service worker ตอบจาก cache</td></tr>
-          <tr><td>ระบบยังทำงานหลัง deploy</td><td class="status">7/7</td><td>uptime probe เจ็ดจุด ทุก 30 นาที</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="architecture">
-  <div class="wrap">
-    <h2 class="title">สถาปัตยกรรม</h2>
-    <p class="subtitle">ห้าขั้นของข้อมูล และชั้นที่รับผิดชอบแต่ละส่วน</p>
-    <ol class="steps">
-      <li><div><strong>รับไฟล์</strong> Worker ตรวจรหัสอีเวนต์ เพดานขนาด และจำนวนผู้ใช้พร้อมกัน ก่อนแตะ storage</div></li>
-      <li><div><strong>เตรียมไฟล์ในเบราว์เซอร์</strong> ย่อภาพ ลบ EXIF แปลง HEIC สร้าง thumbnail และ poster ของวิดีโอ</div></li>
-      <li><div><strong>เก็บในคิวของเครื่อง</strong> IndexedDB เก็บไฟล์ต้นฉบับไว้ก่อนส่ง เพื่อให้ปิดแท็บแล้วกลับมาส่งต่อได้</div></li>
-      <li><div><strong>เก็บถาวรใน R2</strong> ไฟล์ภาพ วิดีโอ และ thumbnail อยู่ใต้ prefix เดียว พร้อม metadata ชื่อแขกและชนิดไฟล์</div></li>
-      <li><div><strong>อ่านกลับและดาวน์โหลด</strong> รายการแบ่งหน้า ค้นด้วยชื่อ และดาวน์โหลดเดี่ยวหรือทั้งอัลบั้ม</div></li>
-    </ol>
-    <div class="table-wrap">
-      <table>
-        <caption>ตาราง 2 — ชั้นของระบบ</caption>
-        <thead><tr><th>ชั้น</th><th>เทคโนโลยี</th><th>หน้าที่</th></tr></thead>
-        <tbody>
-          <tr><td>API และการรับไฟล์</td><td>Cloudflare Workers (worker.js ไฟล์เดียว)</td><td>ตรวจสิทธิ์ เพดานขนาด การแบ่งหน้า และการตอบ 403/404/429</td></tr>
-          <tr><td>Storage</td><td>Cloudflare R2</td><td>เก็บภาพ วิดีโอ และ thumbnail</td></tr>
-          <tr><td>การประสานงาน</td><td>Durable Objects (UploadGuard, SyncLock)</td><td>กันการอัปโหลดชนกัน และกันรอบ sync ซ้อนกัน</td></tr>
-          <tr><td>หน้าจอ</td><td>Vanilla JS แปดโมดูล, Canvas 2D</td><td>แถบตรวจ คิว อัลบั้ม lightbox และการ์ด</td></tr>
-          <tr><td>ทำงานออฟไลน์</td><td>Service Worker</td><td>precache shell และตอบจาก cache เมื่อไม่มีสัญญาณ</td></tr>
-          <tr><td>ส่งงาน</td><td>GitHub Actions + Workers Builds</td><td>เทสต์ทุก PR แล้ว deploy จาก branch production</td></tr>
-        </tbody>
-      </table>
+    <div class="status-col is-soon">
+      <h3>อยู่ระหว่างพัฒนา</h3>
+      <ul>
+        <li>ดาวน์โหลดทั้งอัลบั้มเป็นไฟล์ ZIP สำหรับเจ้าภาพ</li>
+        <li>โลโก้ผู้จัดงานบนสตริป</li>
+        <li>QR poster พร้อมพิมพ์ ปัจจุบันดาวน์โหลดได้เฉพาะ QR</li>
+      </ul>
+      <p class="status-note">หากฟีเจอร์ใดจำเป็นต่องาน แจ้งล่วงหน้าเพื่อจัดลำดับการพัฒนาได้</p>
     </div>
   </div>
 </section>
 
-<section class="block" id="limits">
-  <div class="wrap">
-    <h2 class="title">ข้อจำกัด</h2>
-    <p class="subtitle">สิ่งที่ยังไม่ได้ทำ พร้อมเหตุผล ไม่มีข้อไหนถูกซ่อนไว้ในเชิงอรรถ</p>
-    <ul class="limits">
-      <li><b>ยังไม่ได้ทดสอบกับแขกจริง 650 คน</b> — <span>ตัวเลข 650 มาจากแบบจำลองโควตา ไม่ใช่การวัดหน้างาน wifi ของสถานที่ยังไม่ถูกทดสอบ</span></li>
-      <li><b>UAT กับผู้ใช้สามคนและห้าเครื่องยังไม่เริ่ม</b> — <span>ชุดทดสอบพร้อมแล้ว แต่ต้องใช้คนและอุปกรณ์จริง</span></li>
-      <li><b>การเก็บสำรองไป Google Drive ยังไม่เคยรันครบวงจร</b> — <span>โค้ดมีอยู่ แต่ยังไม่ได้ตั้ง credential และโฟลเดอร์ จึงยังไม่ถือว่าทำงานได้</span></li>
-      <li><b>ไม่มีระบบลบหรือดูแลภาพจากฝั่งแขก</b> — <span>การลบทำที่ storage โดยเจ้าของระบบ ไม่มีปุ่มให้แขกแก้ไขภายหลัง</span></li>
-      <li><b>หนึ่งรหัสอีเวนต์ต่อหนึ่ง deployment</b> — <span>งานหลายงานพร้อมกันต้องแยก environment หรือแก้ค่ารหัส</span></li>
-      <li><b>ยังไม่มีฟิล์ม</b> — <span>เหตุผลอยู่ในหัวข้อฟิล์มด้านบน</span></li>
-      <li><b>รอบ sync บน free tier จำกัด 10 ไฟล์ต่อรอบ</b> — <span>เพดาน subrequest ของ Cloudflare เป็นตัวกำหนด ไม่ใช่โค้ด</span></li>
-    </ul>
+<section class="faq" id="faq">
+  <h2>คำถามที่ผู้จัดงานถามบ่อย</h2>
+  <details>
+    <summary>แขกต้องติดตั้งแอปหรือไม่</summary>
+    <p>ไม่ต้อง แขกสแกน QR หรือเปิดลิงก์ กรอกชื่อ แล้วถ่ายภาพผ่านกล้องในเบราว์เซอร์ ระบบจะเก็บไฟล์ภาพไว้ในเครื่องของแขกก่อน จากนั้นจึงอัปโหลดขึ้นอัลบั้ม</p>
+  </details>
+  <details>
+    <summary>หากสัญญาณเครือข่ายหน้างานไม่เสถียร ภาพจะสูญหายหรือไม่</summary>
+    <p>ไม่สูญหาย ระบบจัดเก็บไฟล์ไว้ในเครื่องก่อนอัปโหลด และจะส่งต่อเมื่อสัญญาณกลับมา แม้ปิดแท็บแล้วเปิดใหม่ ระบบก็ยังส่งต่อได้</p>
+  </details>
+  <details>
+    <summary>แขกได้รับสิ่งใดกลับบ้าน</summary>
+    <p>แขกได้รับสตริป 4 ภาพที่สร้างจากภาพของแขกผู้นั้น และภาพเดี่ยวพร้อมกรอบ ซึ่งดาวน์โหลดได้ทันทีหลังถ่าย</p>
+  </details>
+  <details>
+    <summary>เก็บอัลบั้มไว้นานเท่าใด</summary>
+    <p>12 เดือนนับจากวันงาน ระหว่างนั้นเจ้าภาพดาวน์โหลดเก็บรักษาเองได้ตลอด</p>
+  </details>
+  <details>
+    <summary>ภาพของแขกมีความเป็นส่วนตัวหรือไม่</summary>
+    <p>อัลบั้มเข้าถึงได้ด้วยรหัสงานเท่านั้น และมีข้อความแจ้งแขกก่อนอัปโหลดว่าภาพจะอยู่ในอัลบั้มของเจ้าภาพ</p>
+  </details>
+  <details>
+    <summary>ใช้งานกับงานนอกเหนือจากงานแต่งงานได้หรือไม่</summary>
+    <p>ได้ งานวันเกิด งานบริษัท และงานเปิดตัวสินค้าใช้ระบบเดียวกัน ต่างกันเพียงธีมและข้อความท้ายสตริป</p>
+  </details>
+</section>
+
+<section class="cta">
+  <h2>ทดลองกับงานจริง</h2>
+  <p>ส่งรายละเอียดงาน ซึ่งประกอบด้วยวันที่ สถานที่ และจำนวนแขกโดยประมาณ เพื่อรับใบเสนอราคาพร้อมข้อแนะนำด้านธีม</p>
+  <div class="cta-actions">
+    <a class="pill solid js-quote" data-subject="ขอใบเสนอราคา Keepsake Studio" href="mailto:oranut43939@gmail.com?subject=ขอใบเสนอราคา%20Keepsake%20Studio">ขอใบเสนอราคา</a>
+    <a class="ghost" href="https://demo.keepsakestudio.workers.dev/booth" target="_blank" rel="noopener">ดูเดโมตู้ถ่ายภาพ</a>
   </div>
 </section>
 
-<section class="block" id="documents">
-  <div class="wrap">
-    <h2 class="title">เอกสารและโค้ด</h2>
-    <p class="subtitle">ที่เดียวในหน้านี้ที่มีลิงก์ repository</p>
-    <ul class="docs">
-      <li>
-        <h3>โค้ดทั้งหมด</h3>
-        <p>Worker, หน้าจอ, โมดูลทั้งแปด และชุดเทสต์ทั้งหมดอยู่ใน repo เดียว</p>
-        <a href="https://github.com/Zynin43839/shared-album" target="_blank" rel="noopener">github.com/Zynin43839/shared-album</a>
-      </li>
-      <li>
-        <h3>เด็คและเอกสาร</h3>
-        <p>เด็คพอร์ตโฟลิโอ 25 ฉบับใน <code>docs/</code> และชุด UAT</p>
-        <a href="https://github.com/Zynin43839/shared-album/tree/main/docs" target="_blank" rel="noopener">เปิดโฟลเดอร์ docs</a>
-      </li>
-      <li>
-        <h3>เดโม</h3>
-        <p>deployment แยกสำหรับทดลอง ธีมชมพู–เหลือง–เขียว รหัส <code>demo-2027</code></p>
-        <a href="https://demo.keepsakestudio.workers.dev/?e=demo-2027" target="_blank" rel="noopener">เปิด The Shared Album (เดโม)</a>
-      </li>
-    </ul>
-  </div>
-</section>
+
+<dialog id="quoteDialog" class="quote-dialog" aria-labelledby="quoteTitle">
+  <form method="dialog">
+    <h2 id="quoteTitle">ขอใบเสนอราคา</h2>
+    <p>ส่งอีเมลถึง <code id="quoteMail">oranut43939@gmail.com</code> โดยระบุวันที่ สถานที่ และจำนวนแขกโดยประมาณ เพื่อรับใบเสนอราคาพร้อมข้อแนะนำด้านธีม</p>
+    <div class="quote-actions">
+      <button type="button" class="pill solid" id="quoteCopy">คัดลอกอีเมล</button>
+      <a class="pill" id="quoteGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=oranut43939@gmail.com" target="_blank" rel="noopener">เปิด Gmail</a>
+    </div>
+    <p class="quote-alt">หรือ <a id="quoteMailto" href="mailto:oranut43939@gmail.com">เปิดโปรแกรมอีเมลในเครื่อง</a> หากตั้งค่าไว้แล้ว</p>
+    <p class="quote-status" id="quoteStatus" role="status" aria-live="polite"></p>
+    <button type="submit" class="quote-close" aria-label="ปิด">ปิด</button>
+  </form>
+</dialog>
 
 </main>
 
 <footer class="site-foot">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Keepsake Studio · เคสระบบ The Shared Album</span>
-    <a href="/en/" hreflang="en" lang="en">Read in English</a>
-  </div>
+  <span>Keepsake Studio · The Shared Album</span>
+  <a href="/">กรณีศึกษาของระบบ</a>
 </footer>
 
-<script src="/assets/js/site.js" defer></script>
+<script type="module" src="/assets/js/organizers.js"></script>
 </body>
 </html>
