@@ -113,7 +113,7 @@ Workers Builds stopped firing. Work was merged to `main` but production kept ser
 while manual `wrangler deploy` runs pushed code the pipeline did not know about. Nothing was lost, but
 "which commit is live?" stopped being answerable from the repository alone.
 
-**The demo worker is separate.** `shared-album-demo` (wrangler.demo.toml) exists so the portfolio can
+**The demo worker is separate.** `keepsake-studio` (wrangler.demo.toml) exists so the portfolio can
 link a working app without exposing an event. Deploying it by hand at any time is expected.
 
 ## Variables a pipeline deploy needs (dashboard)
