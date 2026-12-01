@@ -63,7 +63,7 @@ Separating roles this way makes clear who actually accepts. The document author 
 ### 4.1 Components
 | Component | Value | Note |
 | --- | --- | --- |
-| Host | `https://shared-album.rj-wedding.workers.dev` | Real production, not localhost (the earlier host `shared-album.shared-album.workers.dev` appears only in evidence dated before 24 Nov 2026) |
+| Host | `https://shared-album.keepsakestudio.workers.dev` | Real production, not localhost (the earlier host `shared-album.shared-album.workers.dev` appears only in evidence dated before 24 Nov 2026) |
 | Event code | `demo-2027` | The code production uses, per [SECURITY](../../../docs/SECURITY.md), and it must be rotated before printing real materials per A-08 |
 | Build under test | The Worker deployed on the test day | The deploy date and time must be recorded in the results table |
 | Phones | iPhone Safari, iPhone LINE in-app, Android Chrome, Android LINE in-app | At least one per operating system, and at least one using LINE because it is the highest-risk case |

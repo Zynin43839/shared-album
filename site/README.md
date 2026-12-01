@@ -35,7 +35,7 @@ git push origin main        # what normally deploys it
 cd site && npx vercel --prod   # manual deploy, same project
 ```
 
-**Never link the production event album** (`shared-album.rj-wedding.workers.dev`) or any
+**Never link the production event album** (`shared-album.keepsakestudio.workers.dev`) or any
 event code from this site: the album belongs to the people in it. A demo deployment, if it
 ever exists, is a separate URL and the owner approves it first.
 

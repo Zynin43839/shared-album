@@ -66,7 +66,7 @@
 ### 4.1 องค์ประกอบ
 | องค์ประกอบ | ค่า | หมายเหตุ |
 | --- | --- | --- |
-| โฮสต์ | `https://shared-album.rj-wedding.workers.dev` | เป็น production จริง ไม่ใช่ localhost (ชื่อโฮสต์เดิม `shared-album.shared-album.workers.dev` ถูกใช้ในหลักฐานที่วัดก่อน 24 พ.ย. 2026) |
+| โฮสต์ | `https://shared-album.keepsakestudio.workers.dev` | เป็น production จริง ไม่ใช่ localhost (ชื่อโฮสต์เดิม `shared-album.shared-album.workers.dev` ถูกใช้ในหลักฐานที่วัดก่อน 24 พ.ย. 2026) |
 | รหัสงาน | `demo-2027` | รหัสที่ production ใช้อยู่ตาม [SECURITY](../../docs/SECURITY.md) และต้องหมุนก่อนพิมพ์สื่อจริงตาม A-08 |
 | บิลด์ที่ทดสอบ | Worker ที่ deploy อยู่ ณ วันทดสอบ | ต้องบันทึกวันและเวลา deploy ลงตารางผล |
 | มือถือ | iPhone Safari, iPhone LINE in-app, Android Chrome, Android LINE in-app | อย่างน้อยหนึ่งเครื่องต่อระบบปฏิบัติการ และต้องมีเครื่องที่ใช้ LINE เพราะเป็นกรณีเสี่ยงสูงสุด |

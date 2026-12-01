@@ -73,7 +73,7 @@ these runs read-only (`security_runner.mjs --prod` is; `prod_test.py --skip-uplo
 ## Promoting
 
 Merge the tested branch into `production`. Workers Builds deploys it and the live host changes.
-Then run the same three suites against `https://shared-album.rj-wedding.workers.dev` and record the new
+Then run the same three suites against `https://shared-album.keepsakestudio.workers.dev` and record the new
 version ID in `SESSION_HANDOFF.md` and `.qa/reports/`.
 
 ## Rolling back
