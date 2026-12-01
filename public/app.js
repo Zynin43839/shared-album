@@ -257,9 +257,19 @@ async function loadConfig() {
       return;
     }
     state.cfg = await r.json();
-    // the album belongs to the hosts: its palette is the event's, never a
-    // guest's pick from the booth page
-    const theme = state.cfg.theme;
+    // The event config owns the palette. The one exception is a visitor who just
+    // picked a theme on the booth page in this same tab: the booth writes its
+    // picker to sessionStorage, so they land on an album that matches what they
+    // saw. It applies only to them, and only on a themed build (cfg.theme set),
+    // so a shipped-palette event is never restyled by a guest.
+    const THEME_SETS = { origami: 'blossom', blossom: 'blossom', pastel: 'pastel', midnight: 'midnight', mono: 'mono' };
+    let picked = '';
+    try {
+      picked = sessionStorage.getItem('albumTheme') || '';
+    } catch {
+      /* private mode: no override */
+    }
+    const theme = state.cfg.theme ? THEME_SETS[picked] || state.cfg.theme : '';
     if (theme) {
       document.documentElement.dataset.theme = theme;
       // a themed build ships its own marks so no shared artwork leaks through

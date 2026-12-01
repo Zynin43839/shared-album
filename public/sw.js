@@ -1,9 +1,9 @@
-/**
+﻿/**
  * Service worker for the album shell and the photos.
  *
  * Goal: a guest who opens the album a second time should not pay Worker
  * requests again, even when the browser's own HTTP cache has evicted the files
- * (iOS does this aggressively â€” a 20 MB-ish window). Cache Storage is separate
+ * (iOS does this aggressively Ã¢â‚¬â€ a 20 MB-ish window). Cache Storage is separate
  * from the HTTP cache, so it survives that eviction.
  *
  * Rules:
@@ -16,7 +16,7 @@
  * first photo. See SHELL_FILES for why the files are kept.
  */
 
-const SHELL = 'wedding-shell-v19';
+const SHELL = 'wedding-shell-v20';
 const MEDIA = 'wedding-media-v3';
 const SHELL_FILES = [
   './',
@@ -41,7 +41,7 @@ const SHELL_FILES = [
   './art/divider.webp',
   // the thank-you card tab: the couple and the default ornament are precached
   // so the card works offline out of the box. The other five ornaments are
-  // 165 KB together and are cached the first time they are actually used —
+  // 165 KB together and are cached the first time they are actually used â€”
   // precaching all six cost every guest that bandwidth before they had seen a
   // single photo.
   './art/cards/couple-2.webp',
@@ -151,5 +151,6 @@ self.addEventListener('fetch', (event) => {
       })
   );
 });
+
 
 

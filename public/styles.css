@@ -1858,9 +1858,13 @@ html[data-theme="blossom"] {
 }
 
 [data-theme] .coverWash {
-  /* the demo's own origami paper field; nothing shared with an event build */
+  /* the demo's own origami paper field; nothing shared with an event build.
+     the veil is mixed from --paper so a dark theme stays dark */
   background:
-    linear-gradient(180deg, rgba(255, 248, 243, .18) 0%, rgba(255, 248, 243, .55) 72%, rgba(255, 248, 243, .85) 100%),
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--paper) var(--veil-1, 18%), transparent) 0%,
+      color-mix(in srgb, var(--paper) var(--veil-2, 55%), transparent) 72%,
+      color-mix(in srgb, var(--paper) var(--veil-3, 85%), transparent) 100%),
     url("/art/demo/wash.webp") center top / cover no-repeat;
   opacity: 1;
   mix-blend-mode: normal;
@@ -1886,6 +1890,99 @@ html[data-theme="blossom"] {
 }
 
 /* end blossom */
+
+/* ============================================================
+   Theme sets that mirror the booth picker (public/assets/booth.css)
+   The booth writes its choice to sessionStorage, so a visitor who picks
+   Midnight and then taps "เข้าอัลบั้ม" lands on a Midnight album.
+   The shipped palette (no data-theme) and blossom are unchanged.
+   ============================================================ */
+
+[data-theme="pastel"] {
+  --paper: #f8f7ff;
+  --paper-hi: #ffffff;
+  --paper-deep: #f6f3ff;
+  --wash: #cfd6f7;
+  --wash-deep: #a9b2ea;
+  --ink: #2b2a3d;
+  --ink-soft: #5f5d78;
+  --green: #6fa7a0;
+  --seal: #8f86d8;
+  --seal-ink: #6f66bf;
+  --gold: #e2b25a;
+  --rule: #e3ddf7;
+}
+html[data-theme="pastel"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(143, 134, 216, .05) 0 1px, transparent 1px 26px),
+    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
+    var(--paper);
+}
+
+[data-theme="midnight"] {
+  --paper: #121419;
+  --paper-hi: #1c1f27;
+  --paper-deep: #242833;
+  --wash: #3a2f3d;
+  --wash-deep: #221d26;
+  --ink: #f3efe7;
+  --ink-soft: #b6b0a5;
+  --green: #7fb08f;
+  --seal: #e0748f;
+  --seal-ink: #c05a75;
+  --gold: #d9b45c;
+  --rule: #2b3040;
+  /* the origami wash is drawn on white paper, so a dark theme has to bury it */
+  --veil-1: 78%;
+  --veil-2: 88%;
+  --veil-3: 94%;
+}
+html[data-theme="midnight"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 26px),
+    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
+    var(--paper);
+}
+
+[data-theme="mono"] {
+  --paper: #f5f5f3;
+  --paper-hi: #ffffff;
+  --paper-deep: #f2f2ef;
+  --wash: #d8d8d4;
+  --wash-deep: #bcbcb7;
+  --ink: #1a1a1a;
+  --ink-soft: #585856;
+  --green: #3a3a38;
+  --seal: #1a1a1a;
+  --seal-ink: #000000;
+  --gold: #6f6f6c;
+  --rule: #dcdcd8;
+}
+html[data-theme="mono"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(26, 26, 26, .04) 0 1px, transparent 1px 26px),
+    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
+    var(--paper);
+}
+
+/* the card surfaces that were hard-coded white, so a dark theme does not leave
+   white tiles floating on a dark page. #qrCanvas stays white: a QR needs it. */
+[data-theme="midnight"] .cardPickItem,
+[data-theme="midnight"] .cardTpl,
+[data-theme="midnight"] .cardMsg {
+  background: var(--paper-hi);
+}
+[data-theme="midnight"] .cardTpl[aria-checked="true"],
+[data-theme="midnight"] .cardMsg[aria-checked="true"],
+[data-theme="midnight"] .btn.sm[aria-pressed="true"] {
+  background: var(--paper-deep);
+}
+[data-theme="midnight"] .pendingBanner {
+  background: color-mix(in srgb, var(--gold) 14%, var(--paper-hi));
+}
+
+/* end booth theme sets */
+
 
 
 /* demo build: no shared floral art */
