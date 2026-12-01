@@ -29,7 +29,7 @@ without a signature and a screenshot is fabricating evidence.
 | 6 | Three testers | Day, time and own handset confirmed | BA/SA |
 | 7 | Consent | Testers accept that screenshots and their first name are recorded | BA/SA |
 
-Test host: `https://shared-album.rj-wedding.workers.dev`, event code `demo-2027`.
+Test host: `https://shared-album.keepsakestudio.workers.dev`, event code `demo-2027`.
 Never localhost: the behaviour under test is production behaviour.
 
 ## 3. The five-handset matrix

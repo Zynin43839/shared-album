@@ -44,7 +44,7 @@ The ornament SVGs are unchanged on purpose: they are content, not theme.
 ## Current state
 
 - Runs locally: `npx wrangler dev --port 8787` → `http://127.0.0.1:8787/?e=demo-code`.
-- Deployed to Cloudflare: `https://shared-album.rj-wedding.workers.dev` (version `68a43215`,
+- Deployed to Cloudflare: `https://shared-album.keepsakestudio.workers.dev` (version `68a43215`,
   24 Nov 2026) with `wrangler deploy -c wrangler.prod.toml`. The worker name, bucket and Drive
   folder in this fork are the author's own, not placeholders. Older evidence files in `docs/`
   still name the previous host `shared-album.shared-album.workers.dev`; those are dated records
@@ -86,7 +86,7 @@ The ornament SVGs are unchanged on purpose: they are content, not theme.
 
 | Item | Value |
 | --- | --- |
-| URL | https://shared-album.rj-wedding.workers.dev |
+| URL | https://shared-album.keepsakestudio.workers.dev |
 | Version ID | `68a43215-dfac-4981-9141-b218445af91c` |
 | Command | `wrangler deploy -c wrangler.prod.toml` |
 | Contract suite | `prod_test.py --skip-upload`: **31/31** |

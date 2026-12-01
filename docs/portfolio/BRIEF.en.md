@@ -2,7 +2,7 @@
 
 **Oranut Suphatamat (Dao)** · Business Analyst / Solution Architect
 
-A web album for a 650-guest celebration. Guests open one link, shoot in the browser, see a shared gallery, and download a thank-you card. It runs on the Cloudflare free tier and is live at `shared-album.rj-wedding.workers.dev`.
+A web album for a 650-guest celebration. Guests open one link, shoot in the browser, see a shared gallery, and download a thank-you card. It runs on the Cloudflare free tier and is live at `shared-album.keepsakestudio.workers.dev`.
 
 ## Problem and constraints
 
@@ -48,7 +48,7 @@ No database by design: the gallery is derived from `R2.list()` and key grouping,
 
 ## Production evidence
 
-- Live deploy: version `68a43215` at `https://shared-album.rj-wedding.workers.dev`
+- Live deploy: version `68a43215` at `https://shared-album.keepsakestudio.workers.dev`
 - `prod_test --skip-upload`: **31/31**
 - Headers/CSP/cache: **12/12** (CSP `base-uri 'none'`, self-hosted fonts, no Google request)
 - Fonts in a real browser: **9/9**, zero CSP violations

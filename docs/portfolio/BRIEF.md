@@ -2,7 +2,7 @@
 
 **Oranut Suphatamat (Dao)** · Business Analyst / Solution Architect
 
-เว็บอัลบั้มสำหรับงานเลี้ยง 650 คน ที่แขกเปิดลิงก์เดียว ถ่ายภาพในเบราว์เซอร์ เห็นภาพร่วมกัน และดาวน์โหลดการ์ดขอบคุณ ระบบทำงานจริงบน Cloudflare free tier และ deploy อยู่ที่ `shared-album.rj-wedding.workers.dev`
+เว็บอัลบั้มสำหรับงานเลี้ยง 650 คน ที่แขกเปิดลิงก์เดียว ถ่ายภาพในเบราว์เซอร์ เห็นภาพร่วมกัน และดาวน์โหลดการ์ดขอบคุณ ระบบทำงานจริงบน Cloudflare free tier และ deploy อยู่ที่ `shared-album.keepsakestudio.workers.dev`
 
 ## โจทย์และข้อจำกัด
 
@@ -48,7 +48,7 @@
 
 ## หลักฐานบน production
 
-- Deploy จริง: version `68a43215` ที่ `https://shared-album.rj-wedding.workers.dev`
+- Deploy จริง: version `68a43215` ที่ `https://shared-album.keepsakestudio.workers.dev`
 - `prod_test --skip-upload`: **31/31**
 - Header/CSP/cache: **12/12** (CSP `base-uri 'none'`, ฟอนต์ self-host, ไม่มีคำขอไป Google)
 - ฟอนต์ในเบราว์เซอร์จริง: **9/9**, CSP violation 0

@@ -104,7 +104,7 @@
 | ชั้น | ที่อยู่และองค์ประกอบ | ใช้กับระดับ | ข้อจำกัดที่ต้องรู้ |
 | --- | --- | --- | --- |
 | Local workerd | `http://127.0.0.1:8787` จาก `npm run dev` (wrangler dev โหมด local) พร้อม R2 และ Durable Object จำลองใน `.wrangler/`, รหัสงาน `demo-code` | 1, 2, 3, 4, 5, 6, 7 | สถานะหายเมื่อลบ `.wrangler/` และค่าคงที่บางตัวถูกหรี่ลงเพื่อให้เพดานเอื้อมถึงได้ เช่น `UPLOAD_MAX`, `READ_BUDGET_DAY`, `VIDEO_BUDGET_MB` |
-| Production | `https://shared-album.rj-wedding.workers.dev` รหัสงาน `demo-2027` ตามที่ [SECURITY](../../docs/SECURITY.md) ระบุว่ายังเป็นรหัสที่พิมพ์บนสื่อ | 2, 3, 5, 7 | ชุดส่วนใหญ่รันแบบอ่านอย่างเดียว การเขียนจะทิ้งวัตถุทดสอบและต้องลบด้วย `delete_test_items.py` หรือ `purge.py` |
+| Production | `https://shared-album.keepsakestudio.workers.dev` รหัสงาน `demo-2027` ตามที่ [SECURITY](../../docs/SECURITY.md) ระบุว่ายังเป็นรหัสที่พิมพ์บนสื่อ | 2, 3, 5, 7 | ชุดส่วนใหญ่รันแบบอ่านอย่างเดียว การเขียนจะทิ้งวัตถุทดสอบและต้องลบด้วย `delete_test_items.py` หรือ `purge.py` |
 | Browser engine | Chromium และ WebKit ผ่าน Playwright, โปรไฟล์มือถือ 11 แบบที่ 320 ถึง 430 px และ DPR 2 ถึง 3, เดสก์ท็อป 1280×860 | 4, 6, 7 | เป็นเบราว์เซอร์จำลอง ไม่ใช่มือถือจริง |
 | เครือข่าย | 3G 400 kbps RTT 400 ms, Slow 4G 1.6 Mbps, Fast 4G 9 Mbps, WiFi 30 Mbps ตาม `network_matrix.mjs` | 5, 6, 7 | เป็นการจำลองด้วย devtools ไม่ใช่ wifi ของสถานที่ |
 | มือถือจริง | iPhone Safari, iPhone LINE in-app, Android Chrome, Android LINE in-app, Samsung Internet (กลุ่ม M01 ถึง M10) | 7 (Demonstration) | ต้องมีคนถือเครื่องจริง และผลต้องบันทึกด้วยมือ |

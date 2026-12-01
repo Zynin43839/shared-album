@@ -95,7 +95,7 @@ The system uses seven levels, each with its own tools and environment. Levels 1 
 | Layer | Address and components | Used for levels | Limits to know |
 | --- | --- | --- | --- |
 | Local workerd | `http://127.0.0.1:8787` from `npm run dev` (wrangler dev in local mode) with simulated R2 and Durable Object in `.wrangler/`, event code `demo-code` | 1, 2, 3, 4, 5, 6, 7 | State is lost when `.wrangler/` is deleted, and some constants are lowered so that ceilings are reachable, for example `UPLOAD_MAX`, `READ_BUDGET_DAY`, `VIDEO_BUDGET_MB` |
-| Production | `https://shared-album.rj-wedding.workers.dev`, event code `demo-2027` which [SECURITY](../../../docs/SECURITY.md) records as still printed on materials | 2, 3, 5, 7 | Most suites run read-only. Writes leave test objects that must be removed with `delete_test_items.py` or `purge.py` |
+| Production | `https://shared-album.keepsakestudio.workers.dev`, event code `demo-2027` which [SECURITY](../../../docs/SECURITY.md) records as still printed on materials | 2, 3, 5, 7 | Most suites run read-only. Writes leave test objects that must be removed with `delete_test_items.py` or `purge.py` |
 | Browser engine | Chromium and WebKit through Playwright, 11 phone profiles between 320 and 430 px at DPR 2 to 3, and desktop 1280x860 | 4, 6, 7 | Simulated browsers, not real phones |
 | Network | 3G 400 kbps with 400 ms RTT, Slow 4G 1.6 Mbps, Fast 4G 9 Mbps, WiFi 30 Mbps per `network_matrix.mjs` | 5, 6, 7 | Simulated through devtools, not the venue wifi |
 | Real phones | iPhone Safari, iPhone LINE in-app, Android Chrome, Android LINE in-app, Samsung Internet (groups M01 to M10) | 7 (demonstration) | Requires a person holding the real device, and results must be recorded by hand |

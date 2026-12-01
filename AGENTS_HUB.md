@@ -9,7 +9,7 @@ album; the couple can export a ZIP and later push everything to their Google Pho
 | Status | Value |
 |---|---|
 | Runs locally | yes (`npm run dev`) |
-| Deployed | **yes** — https://shared-album.rj-wedding.workers.dev (version c0d7a155, 27 Nov 2026, deployed by Workers Builds on push to `production`) |
+| Deployed | **yes** — https://shared-album.keepsakestudio.workers.dev (version c0d7a155, 27 Nov 2026, deployed by Workers Builds on push to `production`) |
 | Source | https://github.com/Zynin43839/shared-album (public) |
 | Tested on a real phone | **no** — never done; this fork and the work behind it were tested in simulated browser profiles only |
 | Last verified test run | 2026-11-26: unit 30/30, UI 22/22, security 5/5 suites (42 cases), device matrix 11/11, fonts 9/9, text-200 6/6 (local workerd) |
@@ -41,7 +41,7 @@ Build). A manual `wrangler deploy -c wrangler.prod.toml` is an exception that mu
 SHA, worker version and what was verified. `keepsake-studio` is deployed by hand on purpose.
 
 **Portfolio hard rule (owner, 28 Nov 2026):** never publish the live event URL
-(`shared-album.rj-wedding.workers.dev`) or any event code on a portfolio surface. The album
+(`shared-album.keepsakestudio.workers.dev`) or any event code on a portfolio surface. The album
 belongs to the people in it. Use a separate demo deployment only, and ask the owner before
 adding any external link to a portfolio page.
 | `public/art/` | Shipped floral artwork (WebP, 56 KB total) |
