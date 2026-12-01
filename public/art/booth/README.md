@@ -6,15 +6,30 @@ broken image.
 
 ```
 public/art/booth/
-  classic/    mark.webp  sample-1.webp  sample-2.webp
-  instant/    mark.webp  sample-1.webp  sample-2.webp
-  darkroom/   mark.webp  sample-1.webp  sample-2.webp
-  newsstand/  mark.webp  sample-1.webp  sample-2.webp
-  khanmak/    mark.webp  sample-1.webp  sample-2.webp
-  arcade/     mark.webp  sample-1.webp  sample-2.webp
+  classic/    cover.webp  mark.webp  divider.webp  sample-1.webp  sample-2.webp
+  instant/    cover.webp  mark.webp  divider.webp  sample-1.webp  sample-2.webp
+  darkroom/   cover.webp  mark.webp  divider.webp  sample-1.webp  sample-2.webp
+  newsstand/  cover.webp  mark.webp  divider.webp  sample-1.webp  sample-2.webp
+  khanmak/    cover.webp  mark.webp  divider.webp  sample-1.webp  sample-2.webp
+  arcade/     cover.webp  mark.webp  divider.webp  sample-1.webp  sample-2.webp
 ```
 
-## mark.webp — the logo behind the components
+## cover.webp — the artwork behind the whole cover
+
+The large visual at the top of the event page: the emblem, the title, the date and the
+thanks line sit on top of it. It is the first thing a guest sees, so it carries the
+booth's identity more than any other image.
+
+| Property | Value |
+|---|---|
+| Size | 1200 × 900 px or larger, landscape |
+| Format | WebP at quality 80, or JPEG |
+| Content | art in that booth's palette, with quiet space in the middle where the emblem and title sit |
+| Veil | the app draws a paper-coloured veil over it, strongest at the bottom, so keep contrast in the upper third |
+
+If the file is missing, the shared demo wash shows instead, so nothing breaks.
+
+## mark.webp — the logo on the cover and behind the console
 
 Sits inside the booth console, behind the shutter and the two secondary buttons.
 
@@ -22,6 +37,7 @@ Sits inside the booth console, behind the shutter and the two secondary buttons.
 |---|---|
 | Size | 512 × 512 px, square |
 | Format | WebP with transparency (PNG also works, rename to `mark.webp` only if you convert) |
+| Placement | centred on the cover, and drawn faintly behind the console controls |
 | Content | one colour or one light tone, no background plate |
 | Safe area | keep the motif inside the middle 80 percent; the edges are cropped |
 | Rendered at | about 8 percent opacity, roughly 60 percent of the console width |
@@ -30,6 +46,16 @@ Because it is drawn at 8 percent, a detailed illustration turns to mud. A simple
 silhouette, monogram or single ornament reads best. The skin sets the colour, so a
 white or near-white mark works for the dark booths and a dark mark for the light ones;
 supply one file per booth and match its palette.
+
+## divider.webp — the small ornament under the thanks line
+
+| Property | Value |
+|---|---|
+| Size | 720 × 118 px, or the same ratio at twice the size |
+| Format | WebP with transparency |
+| Content | a thin horizontal ornament in the booth's palette |
+
+Missing file falls back to the shared ornament.
 
 ## sample-1.webp and sample-2.webp — what each booth produces
 

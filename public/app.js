@@ -1552,17 +1552,25 @@ function initInAppNotice() {
   });
 }
 
+function setArt(img, primary, fallback) {
+  if (!img) return;
+  // a missing file falls back once, so a booth without artwork still renders
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = fallback;
+  };
+  img.src = primary;
+}
+
 /**
  * Apply one of the six booth skins. The skin is the booth the guest walks into;
- * the strip theme is the picture they take home. Nothing here touches the strip.
+ * the strip theme is the picture they take home. The cover artwork, the mark and
+ * the divider all follow the booth, and each falls back when a file is absent.
  */
 function applyBooth(skin) {
   document.documentElement.dataset.booth = skin;
-  // a skinned build ships its own marks so no shared artwork leaks through
-  const mark = document.querySelector('.emblem');
-  const rule = document.querySelector('.divider');
-  if (mark) mark.src = '/art/demo/mark.png';
-  if (rule) rule.src = '/art/demo/divider.png';
+  setArt(document.querySelector('.emblem'), `/art/booth/${skin}/mark.webp`, '/art/demo/mark.png');
+  setArt(document.querySelector('.divider'), `/art/booth/${skin}/divider.webp`, '/art/demo/divider.png');
 }
 
 /**

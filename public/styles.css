@@ -69,6 +69,16 @@ body {
   overflow: hidden;
 }
 
+/* The booth's own cover artwork. It sits under the veil and above the shared
+   wash, so a missing file simply lets the wash show through. */
+.coverArt {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--booth-cover, none) center top / cover no-repeat;
+  pointer-events: none;
+}
+
 .coverWash {
   position: absolute;
   inset: 0;
@@ -78,7 +88,7 @@ body {
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .sprig {
@@ -98,7 +108,7 @@ body {
 .sprig.right { right: 2px; transform: scaleX(-1); }
 
 /* keep the copy above the artwork */
-.cover > :not(.coverWash):not(.sprig):not(.fontCtl) {
+.cover > :not(.coverWash):not(.coverArt):not(.sprig):not(.fontCtl) {
   position: relative;
   z-index: 2;
 }
@@ -1835,6 +1845,7 @@ input[type="text"]:focus {
 
 /* ── skin 1: classic curtain booth ─────────────────────────── */
 [data-booth="classic"] .boothShell {
+  --booth-cover: url("/art/booth/classic/cover.webp");
   --booth-mark: url("/art/booth/classic/mark.webp");
   --booth-edge: 14px;
   --booth-curtain: repeating-linear-gradient(90deg, #e58aa6 0 4px, #c9567c 4px 9px, #e58aa6 9px 14px);
@@ -1855,6 +1866,7 @@ input[type="text"]:focus {
 
 /* ── skin 2: instant print booth ───────────────────────────── */
 [data-booth="instant"] .boothShell {
+  --booth-cover: url("/art/booth/instant/cover.webp");
   --booth-mark: url("/art/booth/instant/mark.webp");
   --booth-edge: 0px;
   --booth-radius: 6px;
@@ -1877,6 +1889,7 @@ input[type="text"]:focus {
 
 /* ── skin 3: darkroom booth ────────────────────────────────── */
 [data-booth="darkroom"] .boothShell {
+  --booth-cover: url("/art/booth/darkroom/cover.webp");
   --booth-mark: url("/art/booth/darkroom/mark.webp");
   --booth-edge: 16px;
   --booth-curtain: repeating-linear-gradient(180deg, #efe9dd 0 10px, transparent 10px 26px);
@@ -1901,6 +1914,7 @@ input[type="text"]:focus {
 
 /* ── skin 4: newsstand booth ───────────────────────────────── */
 [data-booth="newsstand"] .boothShell {
+  --booth-cover: url("/art/booth/newsstand/cover.webp");
   --booth-mark: url("/art/booth/newsstand/mark.webp");
   --booth-edge: 0px;
   --booth-radius: 2px;
@@ -1930,6 +1944,7 @@ input[type="text"]:focus {
 
 /* ── skin 5: khanmak booth ─────────────────────────────────── */
 [data-booth="khanmak"] .boothShell {
+  --booth-cover: url("/art/booth/khanmak/cover.webp");
   --booth-mark: url("/art/booth/khanmak/mark.webp");
   --booth-edge: 10px;
   --booth-curtain: repeating-linear-gradient(180deg, #c9a34a 0 12px, #a8742a 12px 24px);
@@ -1953,6 +1968,7 @@ input[type="text"]:focus {
 
 /* ── skin 6: arcade booth ──────────────────────────────────── */
 [data-booth="arcade"] .boothShell {
+  --booth-cover: url("/art/booth/arcade/cover.webp");
   --booth-mark: url("/art/booth/arcade/mark.webp");
   --booth-edge: 8px;
   --booth-curtain: repeating-linear-gradient(180deg, #33e1ff 0 8px, transparent 8px 20px);
