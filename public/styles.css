@@ -1780,6 +1780,21 @@ input[type="text"]:focus {
 .boothShell::before { left: 0; }
 .boothShell::after { right: 0; }
 
+/* The client's own mark, behind the console controls. A missing file renders
+   nothing at all, so the app never shows a broken image while artwork lands. */
+.boothMark {
+  position: absolute;
+  inset: 6% 10%;
+  background: var(--booth-mark, none) center / contain no-repeat;
+  opacity: .08;
+  pointer-events: none;
+  z-index: 0;
+}
+.boothShell > :not(.boothMark) {
+  position: relative;
+  z-index: 1;
+}
+
 .boothSign {
   margin: 0 0 12px;
   text-align: center;
@@ -1820,6 +1835,7 @@ input[type="text"]:focus {
 
 /* ── skin 1: classic curtain booth ─────────────────────────── */
 [data-booth="classic"] .boothShell {
+  --booth-mark: url("/art/booth/classic/mark.webp");
   --booth-edge: 14px;
   --booth-curtain: repeating-linear-gradient(90deg, #e58aa6 0 4px, #c9567c 4px 9px, #e58aa6 9px 14px);
   --booth-edge-opacity: 1;
@@ -1839,6 +1855,7 @@ input[type="text"]:focus {
 
 /* ── skin 2: instant print booth ───────────────────────────── */
 [data-booth="instant"] .boothShell {
+  --booth-mark: url("/art/booth/instant/mark.webp");
   --booth-edge: 0px;
   --booth-radius: 6px;
   --booth-pad: 14px 18px 28px;
@@ -1860,6 +1877,7 @@ input[type="text"]:focus {
 
 /* ── skin 3: darkroom booth ────────────────────────────────── */
 [data-booth="darkroom"] .boothShell {
+  --booth-mark: url("/art/booth/darkroom/mark.webp");
   --booth-edge: 16px;
   --booth-curtain: repeating-linear-gradient(180deg, #efe9dd 0 10px, transparent 10px 26px);
   --booth-edge-opacity: .5;
@@ -1883,6 +1901,7 @@ input[type="text"]:focus {
 
 /* ── skin 4: newsstand booth ───────────────────────────────── */
 [data-booth="newsstand"] .boothShell {
+  --booth-mark: url("/art/booth/newsstand/mark.webp");
   --booth-edge: 0px;
   --booth-radius: 2px;
   --booth-pad: 16px 22px 22px;
@@ -1911,6 +1930,7 @@ input[type="text"]:focus {
 
 /* ── skin 5: khanmak booth ─────────────────────────────────── */
 [data-booth="khanmak"] .boothShell {
+  --booth-mark: url("/art/booth/khanmak/mark.webp");
   --booth-edge: 10px;
   --booth-curtain: repeating-linear-gradient(180deg, #c9a34a 0 12px, #a8742a 12px 24px);
   --booth-edge-opacity: .55;
@@ -1933,6 +1953,7 @@ input[type="text"]:focus {
 
 /* ── skin 6: arcade booth ──────────────────────────────────── */
 [data-booth="arcade"] .boothShell {
+  --booth-mark: url("/art/booth/arcade/mark.webp");
   --booth-edge: 8px;
   --booth-curtain: repeating-linear-gradient(180deg, #33e1ff 0 8px, transparent 8px 20px);
   --booth-edge-opacity: .35;

@@ -16,7 +16,7 @@
  * first photo. See SHELL_FILES for why the files are kept.
  */
 
-const SHELL = 'wedding-shell-v21';
+const SHELL = 'wedding-shell-v22';
 const MEDIA = 'wedding-media-v3';
 const SHELL_FILES = [
   './',
