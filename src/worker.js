@@ -1078,6 +1078,10 @@ async function handleConfig(env, url) {
       theme: env.THEME || '',
       // one strip theme per event: booth | polaroid | negative | news | khanmak | neon
       stripTheme: env.STRIP_THEME || '',
+      // one booth skin per event: classic | instant | darkroom | newsstand | khanmak | arcade
+      boothSkin: env.BOOTH_SKIN || '',
+      // demo builds only: let the visitor try every booth
+      boothPicker: String(env.BOOTH_PICKER || '') === '1',
       // the organiser's own line at the foot of the strip; '' keeps the theme default
       stripFooter: env.STRIP_FOOTER || ''
     },

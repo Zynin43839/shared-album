@@ -125,6 +125,8 @@ stops a deploy wiping them. The full list is in the section above; the two that 
 |---|---|---|
 | `THEME` | `blossom` | the demo palette; leave empty for an event build |
 | `STRIP_THEME` | `booth` | one strip and card design per event (`public/lib/strip.js`) |
+| `BOOTH_SKIN` | (empty) | the booth the guest walks into: `classic`, `instant`, `darkroom`, `newsstand`, `khanmak`, `arcade`. Empty keeps the shipped look |
+| `BOOTH_PICKER` | (empty) | `1` on a demo build only: shows the booth picker so a visitor can try all six |
 | `STRIP_FOOTER` | (empty) | the organiser's own line at the foot of the strip; empty keeps the theme default. Only `booth`, `news`, `khanmak` and `neon` have a slot |
 
 A missing `STRIP_THEME` is not fatal: the app falls back to `booth`. A missing `EVENT_CODE` is fatal:

@@ -210,9 +210,9 @@ function splitLines(ctx, text, maxWidth) {
  * Paint one card in the 1240×1748 space. The caller scales, so the thumbnail,
  * the preview and the downloaded PNG all come from this one function.
  */
-/** True when the deployment asked for the demo palette (see THEME in config). */
+/** True when the deployment asked for a booth skin (see BOOTH_SKIN in config). */
 function isDemoTheme() {
-  return document.documentElement.dataset.theme === 'blossom';
+  return Boolean(document.documentElement.dataset.booth);
 }
 
 /**

@@ -257,27 +257,21 @@ async function loadConfig() {
       return;
     }
     state.cfg = await r.json();
-    // The event config owns the palette. The one exception is a visitor who just
-    // picked a theme on the booth page in this same tab: the booth writes its
-    // picker to sessionStorage, so they land on an album that matches what they
-    // saw. It applies only to them, and only on a themed build (cfg.theme set),
-    // so a shipped-palette event is never restyled by a guest.
-    const THEME_SETS = { origami: 'blossom', blossom: 'blossom', pastel: 'pastel', midnight: 'midnight', mono: 'mono' };
+    // The event config owns which booth the guests walk into. A demo deployment
+    // can also let the visitor try the other booths, and that choice travels in
+    // sessionStorage so it survives a reload in the same tab. Booths are one
+    // axis; the strip theme, which is the picture that goes home, is another.
+    const SKINS = ['classic', 'instant', 'darkroom', 'newsstand', 'khanmak', 'arcade'];
     let picked = '';
     try {
-      picked = sessionStorage.getItem('albumTheme') || '';
+      picked = sessionStorage.getItem('albumBooth') || '';
     } catch {
       /* private mode: no override */
     }
-    const theme = state.cfg.theme ? THEME_SETS[picked] || state.cfg.theme : '';
-    if (theme) {
-      document.documentElement.dataset.theme = theme;
-      // a themed build ships its own marks so no shared artwork leaks through
-      const mark = document.querySelector('.emblem');
-      const rule = document.querySelector('.divider');
-      if (mark) mark.src = '/art/demo/mark.png';
-      if (rule) rule.src = '/art/demo/divider.png';
-    }
+    const canPick = Boolean(state.cfg.boothPicker);
+    const wanted = canPick && SKINS.includes(picked) ? picked : state.cfg.boothSkin;
+    if (wanted) applyBooth(SKINS.includes(wanted) ? wanted : 'classic');
+    if (canPick) mountBoothPicker(SKINS, $('#boothPicker'));
     $('#eventTitle').textContent = state.cfg.title;
     if (state.cfg.names) $('#eventNames').textContent = state.cfg.names;
 
@@ -1556,6 +1550,57 @@ function initInAppNotice() {
       toast('คัดลอกไม่ได้ แตะ ⋯ แล้วเลือก “เปิดในเบราว์เซอร์”', 6000);
     }
   });
+}
+
+/**
+ * Apply one of the six booth skins. The skin is the booth the guest walks into;
+ * the strip theme is the picture they take home. Nothing here touches the strip.
+ */
+function applyBooth(skin) {
+  document.documentElement.dataset.booth = skin;
+  // a skinned build ships its own marks so no shared artwork leaks through
+  const mark = document.querySelector('.emblem');
+  const rule = document.querySelector('.divider');
+  if (mark) mark.src = '/art/demo/mark.png';
+  if (rule) rule.src = '/art/demo/divider.png';
+}
+
+/**
+ * The demo build lets a visitor walk through every booth. The picker only exists
+ * when the deployment asks for it, so a real event never shows it.
+ */
+function mountBoothPicker(skins, host) {
+  if (!host) return;
+  const NAMES = {
+    classic: 'ตู้ม่านคลาสสิก',
+    instant: 'ตู้โพลารอยด์',
+    darkroom: 'ตู้ดาร์กรูม',
+    newsstand: 'ตู้หนังสือพิมพ์',
+    khanmak: 'ตู้ขันหมาก',
+    arcade: 'ตู้อาร์เคด',
+  };
+  host.innerHTML = '';
+  for (const skin of skins) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'boothChip';
+    b.dataset.skin = skin;
+    b.textContent = NAMES[skin] || skin;
+    b.setAttribute('aria-pressed', String(document.documentElement.dataset.booth === skin));
+    b.addEventListener('click', () => {
+      applyBooth(skin);
+      try {
+        sessionStorage.setItem('albumBooth', skin);
+      } catch {
+        /* private mode: the pick lasts only for this page */
+      }
+      for (const other of host.querySelectorAll('.boothChip')) {
+        other.setAttribute('aria-pressed', String(other === b));
+      }
+    });
+    host.appendChild(b);
+  }
+  host.hidden = false;
 }
 
 initInAppNotice();

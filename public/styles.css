@@ -1711,17 +1711,51 @@ input[type="text"]:focus {
   * { transition: none !important; animation: none !important; }
 }
 
-/* ─────────── booth console ───────────
-   The event link is what a guest opens, and it should read as a photo booth the
-   moment it loads: the same cream shell, curtain stripes and round shutter as
-   /booth. Colours come from the theme variables, so the console follows the
-   palette instead of pinning pink. */
+/* ─────────── booth picker (demo builds only) ─────────── */
+
+.boothPicker {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 18px;
+  margin: 0 auto;
+  max-width: 720px;
+  scrollbar-width: none;
+}
+.boothPicker::-webkit-scrollbar { display: none; }
+.boothPicker[hidden] { display: none; }
+
+.boothChip {
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  padding: 8px 13px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--paper-hi);
+  color: var(--ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.boothChip[aria-pressed="true"] {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* ─────────── the booth console ───────────
+   Six booths, one DOM. data-booth on <html> picks the skin, which is the booth a
+   client chose. The strip theme is a separate axis: that is the picture the guest
+   takes home. Mixing them up is easy, so the two names never share a variable. */
 
 .boothShell {
   position: relative;
   margin: 0 0 16px;
-  padding: 16px 26px 20px;
-  border-radius: 22px;
+  padding: var(--booth-pad, 16px 26px 20px);
+  border-radius: var(--booth-radius, 22px);
   border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   background:
     linear-gradient(180deg,
@@ -1738,9 +1772,9 @@ input[type="text"]:focus {
   content: "";
   position: absolute;
   inset-block: 0;
-  width: 12px;
-  background: repeating-linear-gradient(90deg, var(--wash) 0 5px, var(--wash-deep) 5px 12px);
-  opacity: .85;
+  width: var(--booth-edge, 12px);
+  background: var(--booth-curtain, repeating-linear-gradient(90deg, var(--wash) 0 5px, var(--wash-deep) 5px 12px));
+  opacity: var(--booth-edge-opacity, .85);
   pointer-events: none;
 }
 .boothShell::before { left: 0; }
@@ -1760,7 +1794,7 @@ input[type="text"]:focus {
   justify-items: center;
 }
 
-/* the shutter: a round button, like the one on the booth */
+/* the shutter: the one control a guest looks for */
 .boothShell .actions .btn.primary {
   flex-direction: column;
   gap: 3px;
@@ -1778,13 +1812,150 @@ input[type="text"]:focus {
 .boothShell .actions .btn.primary svg { width: 26px; height: 26px; }
 .boothShell .actions .btn.primary:active { transform: translateY(2px); }
 
-/* the shutter stays the hero while the name is still empty: the gate has to be
-   visible, but a booth should not open looking switched off */
+/* the shutter stays the hero while the name is still empty */
 .boothShell .actions.isLocked { opacity: 1; }
 .boothShell .actions.isLocked .btn.primary { opacity: .8; }
 
-/* the two secondary actions stay full width under the shutter */
 .boothShell .actions .btn:not(.primary) { width: 100%; }
+
+/* ── skin 1: classic curtain booth ─────────────────────────── */
+[data-booth="classic"] .boothShell {
+  --booth-edge: 14px;
+  --booth-curtain: repeating-linear-gradient(90deg, #e58aa6 0 4px, #c9567c 4px 9px, #e58aa6 9px 14px);
+  --booth-edge-opacity: 1;
+  --booth-radius: 20px;
+  --booth-pad: 18px 30px 22px;
+  background: linear-gradient(180deg, #fdf3e7 0%, #f3e0cd 100%);
+}
+[data-booth="classic"] .boothSign {
+  font-family: var(--serif);
+  letter-spacing: .3em;
+  color: #8a5a2b;
+}
+[data-booth="classic"] .boothShell .actions .btn.primary {
+  border: 6px solid #d9d3c8;
+  box-shadow: inset 0 0 0 2px #fff, 0 6px 0 -2px #b9b2a6, 0 16px 26px -14px rgba(0, 0, 0, .5);
+}
+
+/* ── skin 2: instant print booth ───────────────────────────── */
+[data-booth="instant"] .boothShell {
+  --booth-edge: 0px;
+  --booth-radius: 6px;
+  --booth-pad: 14px 18px 28px;
+  background: #fffdf9;
+  box-shadow: 0 2px 0 #e6dfd1, 0 16px 30px -20px rgba(0, 0, 0, .4);
+}
+[data-booth="instant"] .boothSign {
+  font-family: var(--sans);
+  letter-spacing: .26em;
+  color: #8a8578;
+}
+[data-booth="instant"] .boothShell .actions .btn.primary {
+  border-radius: 18px;
+  width: 96px;
+  height: 96px;
+  min-height: 96px;
+  box-shadow: 0 3px 0 #d8cbb6, 0 10px 18px -12px rgba(0, 0, 0, .45);
+}
+
+/* ── skin 3: darkroom booth ────────────────────────────────── */
+[data-booth="darkroom"] .boothShell {
+  --booth-edge: 16px;
+  --booth-curtain: repeating-linear-gradient(180deg, #efe9dd 0 10px, transparent 10px 26px);
+  --booth-edge-opacity: .5;
+  --booth-radius: 4px;
+  --booth-pad: 18px 32px 22px;
+  background: linear-gradient(180deg, #1d1a16 0%, #14110e 100%);
+  border-color: #3a2f22;
+  box-shadow: inset 0 0 40px rgba(224, 154, 60, .12), 0 18px 34px -22px #000;
+}
+[data-booth="darkroom"] .boothSign {
+  font-family: ui-monospace, "Courier New", monospace;
+  letter-spacing: .42em;
+  color: #e09a3c;
+}
+[data-booth="darkroom"] .boothShell .actions .btn.primary {
+  border: 3px solid #e09a3c;
+  background: #2a2116;
+  color: #f2c98a;
+  box-shadow: 0 0 22px rgba(224, 154, 60, .35);
+}
+
+/* ── skin 4: newsstand booth ───────────────────────────────── */
+[data-booth="newsstand"] .boothShell {
+  --booth-edge: 0px;
+  --booth-radius: 2px;
+  --booth-pad: 16px 22px 22px;
+  background: #f3ecdc;
+  border: 3px double #1b1a17;
+  box-shadow: none;
+}
+[data-booth="newsstand"] .boothSign {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .18em;
+  color: #1b1a17;
+  border-bottom: 1px solid #1b1a17;
+  padding-bottom: 8px;
+}
+[data-booth="newsstand"] .boothShell .actions .btn.primary {
+  border-radius: 4px;
+  width: 116px;
+  height: 92px;
+  min-height: 92px;
+  background: #1b1a17;
+  color: #f3ecdc;
+  box-shadow: 0 4px 0 #6f6a5e;
+}
+
+/* ── skin 5: khanmak booth ─────────────────────────────────── */
+[data-booth="khanmak"] .boothShell {
+  --booth-edge: 10px;
+  --booth-curtain: repeating-linear-gradient(180deg, #c9a34a 0 12px, #a8742a 12px 24px);
+  --booth-edge-opacity: .55;
+  --booth-radius: 10px;
+  --booth-pad: 20px 30px 24px;
+  background: #fbf1dc;
+  border: 2px solid #c9a34a;
+  box-shadow: inset 0 0 0 6px #fbf1dc, inset 0 0 0 7px #e3d3ae, 0 14px 30px -22px rgba(59, 47, 29, .6);
+}
+[data-booth="khanmak"] .boothSign {
+  font-family: var(--serif);
+  letter-spacing: .4em;
+  color: #a8742a;
+}
+[data-booth="khanmak"] .boothShell .actions .btn.primary {
+  border: 4px solid #c9a34a;
+  background: #a8742a;
+  box-shadow: inset 0 0 0 3px #fbf1dc, 0 6px 0 -2px #8c5f1e;
+}
+
+/* ── skin 6: arcade booth ──────────────────────────────────── */
+[data-booth="arcade"] .boothShell {
+  --booth-edge: 8px;
+  --booth-curtain: repeating-linear-gradient(180deg, #33e1ff 0 8px, transparent 8px 20px);
+  --booth-edge-opacity: .35;
+  --booth-radius: 14px;
+  --booth-pad: 18px 26px 24px;
+  background:
+    repeating-linear-gradient(0deg, rgba(51, 225, 255, .06) 0 1px, transparent 1px 22px),
+    linear-gradient(180deg, #101728 0%, #0a0e17 100%);
+  border: 1px solid #33e1ff;
+  box-shadow: inset 0 0 32px rgba(51, 225, 255, .18), 0 0 26px -6px rgba(255, 79, 154, .35);
+}
+[data-booth="arcade"] .boothSign {
+  font-family: ui-monospace, "Courier New", monospace;
+  letter-spacing: .5em;
+  color: #33e1ff;
+  text-shadow: 0 0 12px rgba(51, 225, 255, .8);
+}
+[data-booth="arcade"] .boothShell .actions .btn.primary {
+  border: 2px solid #ff4f9a;
+  background: #1a1030;
+  color: #ffd7e6;
+  box-shadow: 0 0 26px rgba(255, 79, 154, .55), inset 0 0 18px rgba(255, 79, 154, .3);
+}
 
 /* ─────────── thank-you card tab ─────────── */
 .cardPick { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -1905,36 +2076,139 @@ input[type="text"]:focus {
 }
 
 /* ============================================================
-   Theme: blossom (pink, yellow, green) - the public demo build only
-   Set THEME=blossom on that deployment; the shipped palette is untouched.
+   Six booth skins. data-booth on <html> is the booth a client picked,
+   which is a different choice from the strip theme that goes home.
+   The shipped palette (no data-booth) is untouched.
    ============================================================ */
 
-[data-theme="blossom"] {
+/* classic curtain booth, the default */
+[data-booth="classic"] {
   --paper: #fff8f3;
   --paper-hi: #ffffff;
-  --paper-deep: #fdeee6;
-  --wash: #ffe1e8;
-  --wash-deep: #ffcfd9;
-  --ink: #22302a;
-  --ink-soft: #4b5f55;
+  --paper-deep: #f3e6d8;
+  --wash: #f3b9c9;
+  --wash-deep: #e58aa6;
+  --ink: #2b2118;
+  --ink-soft: #6b5a49;
   --green: #2f6b4f;
-  --seal: #d2507d;
-  --seal-ink: #ad3a63;
+  --seal: #b23a5b;
+  --seal-ink: #942f4b;
   --gold: #c9930f;
-  --rule: #f1ded5;
+  --rule: #ead7c6;
 }
-
-[data-theme="blossom"] html,
-html[data-theme="blossom"] {
+html[data-booth="classic"] {
   background:
-    repeating-linear-gradient(0deg, rgba(47, 107, 79, .05) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(0deg, rgba(178,58,91,.05) 0 1px, transparent 1px 26px),
     radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
     var(--paper);
 }
-
-[data-theme] .coverWash {
-  /* the demo's own origami paper field; nothing shared with an event build.
-     the veil is mixed from --paper so a dark theme stays dark */
+/* instant print booth */
+[data-booth="instant"] {
+  --paper: #f4f1e8;
+  --paper-hi: #ffffff;
+  --paper-deep: #e8e2d3;
+  --wash: #dfe6ee;
+  --wash-deep: #c3ccd8;
+  --ink: #23262b;
+  --ink-soft: #5c636e;
+  --green: #4a6b52;
+  --seal: #d2762a;
+  --seal-ink: #b3611f;
+  --gold: #d9a441;
+  --rule: #ddd6c4;
+}
+html[data-booth="instant"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(210,118,42,.05) 0 1px, transparent 1px 26px),
+    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
+    var(--paper);
+}
+/* darkroom booth */
+[data-booth="darkroom"] {
+  --paper: #12100e;
+  --paper-hi: #1c1916;
+  --paper-deep: #231f1a;
+  --wash: #3a2f22;
+  --wash-deep: #221b13;
+  --ink: #f2e9dc;
+  --ink-soft: #bcae9a;
+  --green: #7fae86;
+  --seal: #e09a3c;
+  --seal-ink: #c07f28;
+  --gold: #d8a94e;
+  --rule: #342d25;
+}
+html[data-booth="darkroom"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(224,154,60,.05) 0 1px, transparent 1px 26px),
+    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
+    var(--paper);
+}
+/* newsstand booth */
+[data-booth="newsstand"] {
+  --paper: #f3ecdc;
+  --paper-hi: #fbf6ea;
+  --paper-deep: #e9dfc9;
+  --wash: #ddd2b8;
+  --wash-deep: #c9bda0;
+  --ink: #1b1a17;
+  --ink-soft: #4b4740;
+  --green: #3c3a34;
+  --seal: #9c2b23;
+  --seal-ink: #7f221c;
+  --gold: #8a7a55;
+  --rule: #d6c9ad;
+}
+html[data-booth="newsstand"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(27,26,23,.045) 0 1px, transparent 1px 26px),
+    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
+    var(--paper);
+}
+/* khanmak booth */
+[data-booth="khanmak"] {
+  --paper: #fbf1dc;
+  --paper-hi: #fffaf0;
+  --paper-deep: #f3e4c4;
+  --wash: #e8cf94;
+  --wash-deep: #d4b467;
+  --ink: #3b2f1d;
+  --ink-soft: #7a6a4a;
+  --green: #6b6a3a;
+  --seal: #a8742a;
+  --seal-ink: #8c5f1e;
+  --gold: #c9a34a;
+  --rule: #e3d3ae;
+}
+html[data-booth="khanmak"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(201,163,74,.07) 0 1px, transparent 1px 26px),
+    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
+    var(--paper);
+}
+/* arcade booth */
+[data-booth="arcade"] {
+  --paper: #0a0e17;
+  --paper-hi: #121826;
+  --paper-deep: #161d2e;
+  --wash: #1e3a5f;
+  --wash-deep: #12233a;
+  --ink: #eaf6ff;
+  --ink-soft: #9fb6cc;
+  --green: #36d6a0;
+  --seal: #ff4f9a;
+  --seal-ink: #d63b7f;
+  --gold: #33e1ff;
+  --rule: #22304a;
+}
+html[data-booth="arcade"] {
+  background:
+    repeating-linear-gradient(0deg, rgba(51,225,255,.05) 0 1px, transparent 1px 26px),
+    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
+    var(--paper);
+}
+/* shared across skins: the demo's paper field, the marks and the type sizes */
+[data-booth] .coverWash {
   background:
     linear-gradient(180deg,
       color-mix(in srgb, var(--paper) var(--veil-1, 18%), transparent) 0%,
@@ -1945,144 +2219,54 @@ html[data-theme="blossom"] {
   mix-blend-mode: normal;
 }
 
-[data-theme="blossom"] .coverThanks,
-[data-theme="blossom"] .date {
-  color: var(--ink-soft);
-}
+[data-booth] .coverThanks,
+[data-booth] .date { color: var(--ink-soft); }
 
-[data-theme="blossom"] .tab.active::after {
+[data-booth] .tab.active::after {
   background: linear-gradient(90deg, var(--seal), var(--gold), var(--green));
 }
 
-[data-theme="blossom"] .btn.primary:active {
-  background: #8f2f52;
-  border-color: #8f2f52;
-}
+[data-booth] .btn.primary:active { filter: brightness(.88); }
 
-[data-theme="blossom"] .divider,
-[data-theme="blossom"] .hair {
-  opacity: .9;
-}
+[data-booth] .divider,
+[data-booth] .hair { opacity: .9; }
 
-/* end blossom */
+[data-booth] .sprig { display: none; }
 
-/* ============================================================
-   Theme sets that mirror the booth picker (public/assets/booth.css)
-   The booth writes its choice to sessionStorage, so a visitor who picks
-   Midnight and then taps "เข้าอัลบั้ม" lands on a Midnight album.
-   The shipped palette (no data-theme) and blossom are unchanged.
-   ============================================================ */
+[data-booth] .emblem { width: 132px; height: 132px; }
 
-[data-theme="pastel"] {
-  --paper: #f8f7ff;
-  --paper-hi: #ffffff;
-  --paper-deep: #f6f3ff;
-  --wash: #cfd6f7;
-  --wash-deep: #a9b2ea;
-  --ink: #2b2a3d;
-  --ink-soft: #5f5d78;
-  --green: #6fa7a0;
-  --seal: #8f86d8;
-  --seal-ink: #6f66bf;
-  --gold: #e2b25a;
-  --rule: #e3ddf7;
-}
-html[data-theme="pastel"] {
-  background:
-    repeating-linear-gradient(0deg, rgba(143, 134, 216, .05) 0 1px, transparent 1px 26px),
-    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
-    var(--paper);
-}
+[data-booth] .divider { width: 420px; height: auto; }
 
-[data-theme="midnight"] {
-  --paper: #121419;
-  --paper-hi: #1c1f27;
-  --paper-deep: #242833;
-  --wash: #3a2f3d;
-  --wash-deep: #221d26;
-  --ink: #f3efe7;
-  --ink-soft: #b6b0a5;
-  --green: #7fb08f;
-  --seal: #e0748f;
-  --seal-ink: #c05a75;
-  --gold: #d9b45c;
-  --rule: #2b3040;
-  /* the origami wash is drawn on white paper, so a dark theme has to bury it */
+/* the dark booths bury the light paper art instead of washing it out */
+[data-booth="darkroom"],
+[data-booth="arcade"] {
   --veil-1: 78%;
   --veil-2: 88%;
   --veil-3: 94%;
 }
-html[data-theme="midnight"] {
-  background:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 26px),
-    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
-    var(--paper);
-}
 
-[data-theme="mono"] {
-  --paper: #f5f5f3;
-  --paper-hi: #ffffff;
-  --paper-deep: #f2f2ef;
-  --wash: #d8d8d4;
-  --wash-deep: #bcbcb7;
-  --ink: #1a1a1a;
-  --ink-soft: #585856;
-  --green: #3a3a38;
-  --seal: #1a1a1a;
-  --seal-ink: #000000;
-  --gold: #6f6f6c;
-  --rule: #dcdcd8;
-}
-html[data-theme="mono"] {
-  background:
-    repeating-linear-gradient(0deg, rgba(26, 26, 26, .04) 0 1px, transparent 1px 26px),
-    radial-gradient(900px 420px at 50% -180px, var(--wash) 0%, transparent 62%),
-    var(--paper);
-}
+/* surfaces that were hard-coded white, so a dark booth does not leave white
+   tiles floating on a black page. #qrCanvas stays white: a QR needs it. */
+[data-booth="darkroom"] .cardPickItem,
+[data-booth="darkroom"] .cardTpl,
+[data-booth="darkroom"] .cardMsg,
+[data-booth="arcade"] .cardPickItem,
+[data-booth="arcade"] .cardTpl,
+[data-booth="arcade"] .cardMsg { background: var(--paper-hi); }
 
-/* the card surfaces that were hard-coded white, so a dark theme does not leave
-   white tiles floating on a dark page. #qrCanvas stays white: a QR needs it. */
-[data-theme="midnight"] .cardPickItem,
-[data-theme="midnight"] .cardTpl,
-[data-theme="midnight"] .cardMsg {
-  background: var(--paper-hi);
-}
-[data-theme="midnight"] .cardTpl[aria-checked="true"],
-[data-theme="midnight"] .cardMsg[aria-checked="true"],
-[data-theme="midnight"] .btn.sm[aria-pressed="true"] {
-  background: var(--paper-deep);
-}
-[data-theme="midnight"] .pendingBanner {
+[data-booth="darkroom"] .cardTpl[aria-checked="true"],
+[data-booth="darkroom"] .cardMsg[aria-checked="true"],
+[data-booth="darkroom"] .btn.sm[aria-pressed="true"],
+[data-booth="arcade"] .cardTpl[aria-checked="true"],
+[data-booth="arcade"] .cardMsg[aria-checked="true"],
+[data-booth="arcade"] .btn.sm[aria-pressed="true"] { background: var(--paper-deep); }
+
+[data-booth="darkroom"] .pendingBanner,
+[data-booth="arcade"] .pendingBanner {
   background: color-mix(in srgb, var(--gold) 14%, var(--paper-hi));
 }
 
-/* end booth theme sets */
-
-
-
-/* demo build: no shared floral art */
-[data-theme] .sprig {
-  display: none;
-}
-
-[data-theme="blossom"] .emblem {
-  width: 132px;
-  height: 132px;
-}
-
-[data-theme="blossom"] .divider {
-  width: 420px;
-  height: auto;
-}
-
-
-
-/* QR card: the organiser prints this and stands it on the table */
-.qrBox {
-  margin: 10px auto 4px;
-  max-width: 640px;
-  padding: 0 18px;
-}
+/* end booth skins */
 .qrBox summary {
   cursor: pointer;
   font-size: 15px;
